@@ -42,12 +42,12 @@ trait StageFlow
      * Indica si un registro en esta etapa ya pasó por $stage.
      * Ejemplo: un caso analizado alcanzó también registrado y clasificado.
      */
-    public function hasReached(self $stage): bool
+    public function hasReached(StepFlow $stage): bool
     {
         return $this->position() >= $stage->position();
     }
 
-    private function position(): int
+    public function position(): int
     {
         return array_search($this, self::cases(), true);
     }
