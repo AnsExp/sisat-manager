@@ -1,417 +1,2587 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Correcciones · 10.b Análisis de datos de las condiciones de trabajo y salud en el trabajo</title>
-<style>
-    :root { --ink:#1d2433; --muted:#5b6475; --line:#d9dee7; --soft:#f4f6f9; --accent:#1f5fae; --ok:#e6f4ea; --warn:#fff4dc; --bad:#fdecec; }
-    * { box-sizing: border-box; }
-    body { margin:0; font:15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:#fff; }
-    main { max-width: 980px; margin: 0 auto; padding: 32px 24px 80px; }
-    h1 { font-size: 26px; line-height:1.25; margin: 0 0 6px; }
-    h2 { font-size: 20px; margin: 44px 0 10px; padding-top: 12px; border-top: 2px solid var(--line); }
-    h3 { font-size: 16px; margin: 26px 0 8px; }
-    p, li { max-width: 78ch; }
-    .meta { color: var(--muted); font-size: 13px; }
-    nav { background: var(--soft); border:1px solid var(--line); border-radius: 8px; padding: 12px 20px; margin: 20px 0; }
-    nav ol { margin: 4px 0; padding-left: 20px; columns: 2; column-gap: 32px; }
-    a { color: var(--accent); }
-    table { width:100%; border-collapse: collapse; margin: 10px 0 16px; font-size: 13.5px; }
-    th, td { border:1px solid var(--line); padding: 6px 8px; text-align:left; vertical-align: top; }
-    th { background: var(--soft); font-weight: 600; }
-    td.n, th.n { text-align: right; white-space: nowrap; }
-    .box { border-left: 4px solid var(--accent); background: var(--soft); padding: 10px 14px; margin: 14px 0; border-radius: 0 6px 6px 0; }
-    .box.warn { border-color:#c98a00; background: var(--warn); }
-    .box.bad { border-color:#b42318; background: var(--bad); }
-    .box.ok { border-color:#1e7a3a; background: var(--ok); }
-    .box > :first-child { margin-top: 0; } .box > :last-child { margin-bottom: 0; }
-    .example { border:1px dashed #9aa5b8; border-radius: 8px; padding: 4px 16px 10px; margin: 14px 0; }
-    .example > .tag { display:inline-block; font-size: 12px; font-weight: 600; color:#fff; background:#5b6475; padding: 1px 8px; border-radius: 10px; margin-top: 10px; }
-    code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: 13px; }
-    .formula { font-family: ui-monospace, Consolas, monospace; background: var(--soft); padding: 8px 12px; border-radius: 6px; display: block; margin: 8px 0; font-size: 13.5px; }
-    .tight li { margin: 2px 0; }
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Correcciones · 10.b Análisis de datos de las condiciones de trabajo y salud en el trabajo</title>
+    <style>
+        :root {
+            --ink: #1d2433;
+            --muted: #5b6475;
+            --line: #d9dee7;
+            --soft: #f4f6f9;
+            --accent: #1f5fae;
+            --ok: #e6f4ea;
+            --warn: #fff4dc;
+            --bad: #fdecec;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font: 15px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--ink);
+            background: #fff;
+        }
+
+        main {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 32px 24px 80px;
+        }
+
+        h1 {
+            font-size: 26px;
+            line-height: 1.25;
+            margin: 0 0 6px;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 44px 0 10px;
+            padding-top: 12px;
+            border-top: 2px solid var(--line);
+        }
+
+        h3 {
+            font-size: 16px;
+            margin: 26px 0 8px;
+        }
+
+        p,
+        li {
+            max-width: 78ch;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        nav {
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 12px 20px;
+            margin: 20px 0;
+        }
+
+        nav ol {
+            margin: 4px 0;
+            padding-left: 20px;
+            columns: 2;
+            column-gap: 32px;
+        }
+
+        a {
+            color: var(--accent);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0 16px;
+            font-size: 13.5px;
+        }
+
+        th,
+        td {
+            border: 1px solid var(--line);
+            padding: 6px 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: var(--soft);
+            font-weight: 600;
+        }
+
+        td.n,
+        th.n {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .box {
+            border-left: 4px solid var(--accent);
+            background: var(--soft);
+            padding: 10px 14px;
+            margin: 14px 0;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .box.warn {
+            border-color: #c98a00;
+            background: var(--warn);
+        }
+
+        .box.bad {
+            border-color: #b42318;
+            background: var(--bad);
+        }
+
+        .box.ok {
+            border-color: #1e7a3a;
+            background: var(--ok);
+        }
+
+        .box> :first-child {
+            margin-top: 0;
+        }
+
+        .box> :last-child {
+            margin-bottom: 0;
+        }
+
+        .example {
+            border: 1px dashed #9aa5b8;
+            border-radius: 8px;
+            padding: 4px 16px 10px;
+            margin: 14px 0;
+        }
+
+        .example>.tag {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            color: #fff;
+            background: #5b6475;
+            padding: 1px 8px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        code {
+            background: var(--soft);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        .formula {
+            font-family: ui-monospace, Consolas, monospace;
+            background: var(--soft);
+            padding: 8px 12px;
+            border-radius: 6px;
+            display: block;
+            margin: 8px 0;
+            font-size: 13.5px;
+        }
+
+        .tight li {
+            margin: 2px 0;
+        }
+
+        /* ── Formularios de ejemplo ── */
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 18px;
+            align-items: center;
+            font-size: 13px;
+            margin: 10px 0 18px;
+        }
+
+        .src {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 0 7px;
+            border-radius: 10px;
+            line-height: 18px;
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+        .src.dig {
+            background: #eceff4;
+            color: #3b4456;
+        }
+
+        .src.imp {
+            background: #e3edfb;
+            color: #1f5fae;
+        }
+
+        .src.calc {
+            background: #e3f3e8;
+            color: #1e7a3a;
+        }
+
+        .src.req {
+            background: #fdecec;
+            color: #b42318;
+        }
+
+        .fcard {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            margin: 22px 0;
+            box-shadow: 0 1px 3px rgba(20, 30, 50, .06);
+            overflow: hidden;
+        }
+
+        .fhead {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+            padding: 12px 16px;
+            background: linear-gradient(#fafbfd, #f2f5f9);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .fnum {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            border-radius: 6px;
+            padding: 2px 9px;
+            font-size: 13px;
+        }
+
+        .fhead h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .fhead .who {
+            margin-left: auto;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .fbody {
+            padding: 14px 16px 16px;
+        }
+
+        .fbody>p.hint {
+            margin: 0 0 12px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .fgrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 12px 16px;
+            margin-bottom: 14px;
+        }
+
+        .fld {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .fld>span {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #33405a;
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .fld small {
+            font-size: 11.5px;
+            color: var(--muted);
+            font-weight: 400;
+        }
+
+        .fld.wide {
+            grid-column: 1 / -1;
+        }
+
+        input,
+        select,
+        textarea {
+            font: inherit;
+            font-size: 13.5px;
+            border: 1px solid #c5ccd8;
+            border-radius: 6px;
+            padding: 6px 8px;
+            background: #fff;
+            color: var(--ink);
+            width: 100%;
+        }
+
+        textarea {
+            min-height: 64px;
+            resize: vertical;
+        }
+
+        input.imp,
+        select.imp {
+            background: #f3f7fd;
+            border-color: #c9d9f1;
+        }
+
+        input.calc,
+        output.calc {
+            background: #f0f8f2;
+            border: 1px solid #c6e3cf;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-weight: 600;
+            color: #1e5c30;
+            display: block;
+            min-height: 33px;
+        }
+
+        .ftable {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 12px;
+            font-size: 13px;
+        }
+
+        .ftable th {
+            background: #f6f8fb;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .ftable th,
+        .ftable td {
+            border: 1px solid var(--line);
+            padding: 4px 5px;
+        }
+
+        .ftable td input,
+        .ftable td select {
+            padding: 4px 6px;
+            font-size: 13px;
+        }
+
+        .ftable td output.calc {
+            padding: 4px 6px;
+            min-height: 0;
+            font-size: 13px;
+        }
+
+        .subt {
+            font-size: 13px;
+            font-weight: 700;
+            margin: 14px 0 4px;
+            color: #33405a;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .factions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            padding-top: 6px;
+            border-top: 1px solid var(--line);
+            margin-top: 6px;
+        }
+
+        .btn {
+            font: inherit;
+            font-size: 13px;
+            border: 1px solid #c5ccd8;
+            background: #fff;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .btn.primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .btn[disabled] {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        .btn.add {
+            font-size: 12px;
+            padding: 3px 10px;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 1px 9px;
+        }
+
+        .pill.ok {
+            background: var(--ok);
+            color: #1e7a3a;
+        }
+
+        .pill.warn {
+            background: var(--warn);
+            color: #8a5a00;
+        }
+
+        .pill.bad {
+            background: var(--bad);
+            color: #b42318;
+        }
+
+        .chk {
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            padding: 6px 8px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            margin: 5px 0;
+            font-size: 13.5px;
+        }
+
+        .chk input {
+            width: auto;
+            margin-top: 4px;
+        }
+
+        .chk .pill {
+            margin-left: auto;
+        }
+
+        .inline-note {
+            font-size: 12.5px;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 4px 0 10px;
+        }
+
+        .inline-note.warn {
+            background: var(--warn);
+        }
+
+        .inline-note.info {
+            background: #eef4fc;
+        }
+
+        .flow {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            margin: 12px 0 4px;
+            font-size: 13px;
+        }
+
+        .flow a {
+            text-decoration: none;
+            background: var(--soft);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 3px 9px;
+            color: var(--ink);
+        }
+
+        .flow a b {
+            color: var(--accent);
+        }
+
+        .flow i {
+            color: var(--muted);
+            font-style: normal;
+        }
+
+        .newlink {
+            display: block;
+            background: #eef4fc;
+            border: 1px solid #c9d9f1;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+    </style>
 </head>
+
 <body>
-<main>
+    <main>
 
-<h1>10.b · Análisis de datos de las condiciones de trabajo y salud en el trabajo</h1>
-<p class="meta">Documento de correcciones e instrucciones para la actividad de referencia
-<code>monitoring_evaluation/health_work_data_analysis</code>. No reemplaza la maqueta: explica qué información se debe reunir,
-cómo analizarla, qué forma debe tener el informe y cómo avanzar en el ítem hasta cumplirlo. Base normativa: Acuerdo Ministerial MSP 00004-2026,
-Art. 5 (enfoque sistémico), Art. 15 (Tabla 1), Art. 16 (Tabla 2), Art. 44 y 45 (información y confidencialidad), Art. 46 (indicadores y mejora continua).</p>
+        <h1>10.b · Análisis de datos de las condiciones de trabajo y salud en el trabajo</h1>
+        <p class="meta">Documento de correcciones e instrucciones para la actividad de referencia
+            <code>monitoring_evaluation/health_work_data_analysis</code>. No reemplaza la maqueta: explica qué
+            información se debe reunir,
+            cómo analizarla, qué forma debe tener el informe y cómo avanzar en el ítem hasta cumplirlo. Base normativa:
+            Acuerdo Ministerial MSP 00004-2026,
+            Art. 5 (enfoque sistémico), Art. 15 (Tabla 1), Art. 16 (Tabla 2), Art. 44 y 45 (información y
+            confidencialidad), Art. 46 (indicadores y mejora continua).
+        </p>
 
-<nav>
-<b>Contenido</b>
-<ol>
-    <li><a href="#resumen">El ítem en una frase</a></li>
-    <li><a href="#correcciones">Correcciones a la referencia</a></li>
-    <li><a href="#limites">Qué es y qué no es 10.b</a></li>
-    <li><a href="#entradas">Qué información se ingresa</a></li>
-    <li><a href="#analisis">Cómo se analiza (con ejemplo)</a></li>
-    <li><a href="#priorizacion">Cómo se definen las prioridades</a></li>
-    <li><a href="#formato">Formato del informe</a></li>
-    <li><a href="#avance">Cómo avanzar en el ítem paso a paso</a></li>
-    <li><a href="#indicador">Cómo se mide el indicador</a></li>
-    <li><a href="#errores">Errores frecuentes</a></li>
-    <li><a href="#glosario">Glosario</a></li>
-</ol>
-</nav>
+        <nav>
+            <b>Contenido</b>
+            <ol>
+                <li><a href="#resumen">El ítem en una frase</a></li>
+                <li><a href="#correcciones">Correcciones a la referencia</a></li>
+                <li><a href="#limites">Qué es y qué no es 10.b</a></li>
+                <li><a href="#entradas">Qué información se ingresa</a></li>
+                <li><a href="#analisis">Cómo se analiza (con ejemplo)</a></li>
+                <li><a href="#priorizacion">Cómo se definen las prioridades</a></li>
+                <li><a href="#formato">Formato del informe</a></li>
+                <li><a href="#avance">Cómo avanzar en el ítem paso a paso</a></li>
+                <li><a href="#indicador">Cómo se mide el indicador</a></li>
+                <li><a href="#errores">Errores frecuentes</a></li>
+                <li><a href="#glosario">Glosario</a></li>
+            </ol>
+            <a class="newlink" href="#formularios">▶ Formularios de ejemplo (F1 a F9): qué datos pide cada pantalla de
+                la actividad, llenados con un caso de muestra</a>
+        </nav>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="resumen">1. El ítem en una frase</h2>
-<p>Una vez al año, el monitor de SHT y el profesional de la salud <b>ponen lado a lado, para cada grupo de exposición similar (GES), lo que se sabe
-de los riesgos del puesto y lo que se sabe de la salud de quienes lo ocupan</b>, comprueban si los daños esperados por esa exposición aparecen más
-que en los grupos no expuestos, y con eso deciden qué intervenir primero.</p>
-<div class="box">
-<p>La pregunta que el informe debe responder es: <b>«¿En qué grupos de trabajadores las condiciones de trabajo están dañando su salud, cuánto, y qué
-vamos a hacer al respecto?»</b> Si al terminar el informe esa pregunta no tiene respuesta clara, el informe no cumple, aunque tenga todas las secciones.</p>
-</div>
-<p>Esto es exactamente lo que pide el Art. 5: que «en el análisis y en las intervenciones del proceso salud-enfermedad se incorporen las condiciones
-de trabajo, condiciones de salud y de vida extra laboral». 10.b es el lugar donde ese principio se cumple de forma documentada.</p>
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="resumen">1. El ítem en una frase</h2>
+        <p>Una vez al año, el monitor de SHT y el profesional de la salud <b>ponen lado a lado, para cada grupo de
+                exposición similar (GES), lo que se sabe
+                de los riesgos del puesto y lo que se sabe de la salud de quienes lo ocupan</b>, comprueban si los daños
+            esperados por esa exposición aparecen más
+            que en los grupos no expuestos, y con eso deciden qué intervenir primero.</p>
+        <div class="box">
+            <p>La pregunta que el informe debe responder es: <b>«¿En qué grupos de trabajadores las condiciones de
+                    trabajo están dañando su salud, cuánto, y qué
+                    vamos a hacer al respecto?»</b> Si al terminar el informe esa pregunta no tiene respuesta clara, el
+                informe no cumple, aunque tenga todas las secciones.</p>
+        </div>
+        <p>Esto es exactamente lo que pide el Art. 5: que «en el análisis y en las intervenciones del proceso
+            salud-enfermedad se incorporen las condiciones
+            de trabajo, condiciones de salud y de vida extra laboral». 10.b es el lugar donde ese principio se cumple de
+            forma documentada.</p>
 
-<table>
-    <tr><th>Dato</th><th>Valor</th></tr>
-    <tr><td>Responsables</td><td>Monitor o técnico SHT <b>y</b> profesionales de la salud (ambos, código MS). No hay apoyo: los dos firman.</td></tr>
-    <tr><td>Categorías obligadas</td><td><b>Solo categoría V</b> (gran empresa, 200 trabajadores o más). En la Tabla 2 la categoría IV lo tiene excluido (<code>ALL_EXCEPT:10.b,10.c</code>). Conviene mostrarlo así en la pantalla para que las empresas I–IV no lo vean como pendiente.</td></tr>
-    <tr><td>Periodicidad</td><td>Anual, con datos del año calendario cerrado (1 de enero a 31 de diciembre).</td></tr>
-    <tr><td>Producto</td><td>Un informe integrado anual, firmado por ambos responsables, con anexos de tablas.</td></tr>
-</table>
+        <table>
+            <tr>
+                <th>Dato</th>
+                <th>Valor</th>
+            </tr>
+            <tr>
+                <td>Responsables</td>
+                <td>Monitor o técnico SHT <b>y</b> profesionales de la salud (ambos, código MS). No hay apoyo: los dos
+                    firman.</td>
+            </tr>
+            <tr>
+                <td>Categorías obligadas</td>
+                <td><b>Solo categoría V</b> (gran empresa, 200 trabajadores o más). En la Tabla 2 la categoría IV lo
+                    tiene excluido (<code>ALL_EXCEPT:10.b,10.c</code>). Conviene mostrarlo así en la pantalla para que
+                    las empresas I–IV no lo vean como pendiente.</td>
+            </tr>
+            <tr>
+                <td>Periodicidad</td>
+                <td>Anual, con datos del año calendario cerrado (1 de enero a 31 de diciembre).</td>
+            </tr>
+            <tr>
+                <td>Producto</td>
+                <td>Un informe integrado anual, firmado por ambos responsables, con anexos de tablas.</td>
+            </tr>
+        </table>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="correcciones">2. Correcciones a la referencia actual</h2>
-<p>La referencia muestra cinco casillas por informe (<i>Condiciones de trabajo por área, Condiciones de salud por GES, Relación exposición – salud,
-Prioridades de intervención, Firmas de ambos responsables</i>). Esto deja sin resolver las tres dudas que usted planteó: qué se ingresa, en qué formato
-sale y cómo se avanza. Estos son los puntos a corregir:</p>
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="correcciones">2. Correcciones a la referencia actual</h2>
+        <p>La referencia muestra cinco casillas por informe (<i>Condiciones de trabajo por área, Condiciones de salud
+                por GES, Relación exposición – salud,
+                Prioridades de intervención, Firmas de ambos responsables</i>). Esto deja sin resolver las tres dudas
+            que usted planteó: qué se ingresa, en qué formato
+            sale y cómo se avanza. Estos son los puntos a corregir:</p>
 
-<table>
-    <thead><tr><th>#</th><th>Qué dice o hace la referencia</th><th>Problema</th><th>Corrección</th></tr></thead>
-    <tbody>
-    <tr><td>1</td><td>Solo casillas de verificación por sección.</td>
-        <td>Marcar una casilla no prueba que el análisis se hizo. No se ingresa ningún dato, así que no hay nada que cruzar.</td>
-        <td>Cada sección debe tener <b>datos de entrada concretos</b> (ver <a href="#entradas">sección 4</a>) y criterios mínimos verificables (ver <a href="#formato">sección 7</a>). La casilla se marca sola cuando los criterios se cumplen.</td></tr>
-    <tr><td>2</td><td>«Condiciones de trabajo <b>por área</b>» y «Condiciones de salud <b>por GES</b>».</td>
-        <td>Se usan dos unidades de análisis distintas. No se puede cruzar un dato por área con otro por GES: un área puede tener varios GES con exposiciones muy diferentes (p. ej. en «Producción», prensas y control de calidad).</td>
-        <td>Usar <b>el GES como unidad única</b> en todo el informe. Los GES ya se definen en 2.3.b. El área puede aparecer como columna descriptiva.</td></tr>
-    <tr><td>3</td><td>No aparecen las condiciones extralaborales.</td>
-        <td>El Art. 5 las exige explícitamente. Sin ellas no se puede saber si un daño se debe al trabajo o a la edad, el tabaquismo, etc.</td>
-        <td>Agregar una sección <b>«Condiciones extralaborales y factores individuales por GES»</b> (edad, sexo, antigüedad, hábitos, comorbilidades) usada para interpretar, no para culpar.</td></tr>
-    <tr><td>4</td><td>«Firmas de ambos responsables» como una de las 5 secciones de contenido.</td>
-        <td>La firma no es contenido; es un requisito de emisión. Además infla el indicador: un informe sin análisis pero firmado ya tiene 20 %.</td>
-        <td>Sacar la firma de las secciones y dejarla como <b>condición para emitir</b>. Agregar en su lugar la sección <b>«Conclusiones y plan de acción»</b>.</td></tr>
-    <tr><td>5</td><td>El indicador 10.b.1 dice «contenidos elaborados / 5», pero la pantalla calcula «informes emitidos / informes vencidos».</td>
-        <td>La ficha y el cálculo miden cosas diferentes.</td>
-        <td>Elegir uno y aplicarlo en los dos lugares. Recomendación en <a href="#indicador">sección 9</a>.</td></tr>
-    <tr><td>6</td><td>Los pasos dicen «Cruzar datos… Analizar por GES y por área… Concluir prioridades».</td>
-        <td>No dice <b>cómo</b> se cruza ni con qué criterio se prioriza; cada profesional lo interpretará distinto.</td>
-        <td>Usar el método de <a href="#analisis">sección 5</a> (pares exposición → efecto, prevalencias, razón de prevalencias) y la matriz de <a href="#priorizacion">sección 6</a>.</td></tr>
-    <tr><td>7</td><td>Al emitir se pide «Entregado a: Gerencia general».</td>
-        <td>Falta indicar a dónde van las conclusiones. Un informe que no genera acciones no cierra el ciclo.</td>
-        <td>Al emitir, cada prioridad debe quedar enlazada a una acción en 10.a, 4.a, 2.3.f, 10.c o en el Plan Anual (T.1).</td></tr>
-    <tr><td>8</td><td>No se menciona confidencialidad.</td>
-        <td>Un cruce por GES pequeño puede identificar a un trabajador (p. ej. «1 caso de hepatopatía en el GES de 4 personas de laboratorio»).</td>
-        <td>El informe solo contiene datos <b>agregados y anonimizados</b> (Art. 44 num. 3, Art. 45). Ver regla de celdas pequeñas en <a href="#analisis">sección 5</a>.</td></tr>
-    </tbody>
-</table>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Qué dice o hace la referencia</th>
+                    <th>Problema</th>
+                    <th>Corrección</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Solo casillas de verificación por sección.</td>
+                    <td>Marcar una casilla no prueba que el análisis se hizo. No se ingresa ningún dato, así que no hay
+                        nada que cruzar.</td>
+                    <td>Cada sección debe tener <b>datos de entrada concretos</b> (ver <a href="#entradas">sección
+                            4</a>) y criterios mínimos verificables (ver <a href="#formato">sección 7</a>). La casilla
+                        se marca sola cuando los criterios se cumplen.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>«Condiciones de trabajo <b>por área</b>» y «Condiciones de salud <b>por GES</b>».</td>
+                    <td>Se usan dos unidades de análisis distintas. No se puede cruzar un dato por área con otro por
+                        GES: un área puede tener varios GES con exposiciones muy diferentes (p. ej. en «Producción»,
+                        prensas y control de calidad).</td>
+                    <td>Usar <b>el GES como unidad única</b> en todo el informe. Los GES ya se definen en 2.3.b. El área
+                        puede aparecer como columna descriptiva.</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>No aparecen las condiciones extralaborales.</td>
+                    <td>El Art. 5 las exige explícitamente. Sin ellas no se puede saber si un daño se debe al trabajo o
+                        a la edad, el tabaquismo, etc.</td>
+                    <td>Agregar una sección <b>«Condiciones extralaborales y factores individuales por GES»</b> (edad,
+                        sexo, antigüedad, hábitos, comorbilidades) usada para interpretar, no para culpar.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>«Firmas de ambos responsables» como una de las 5 secciones de contenido.</td>
+                    <td>La firma no es contenido; es un requisito de emisión. Además infla el indicador: un informe sin
+                        análisis pero firmado ya tiene 20 %.</td>
+                    <td>Sacar la firma de las secciones y dejarla como <b>condición para emitir</b>. Agregar en su lugar
+                        la sección <b>«Conclusiones y plan de acción»</b>.</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>El indicador 10.b.1 dice «contenidos elaborados / 5», pero la pantalla calcula «informes
+                        emitidos / informes vencidos».</td>
+                    <td>La ficha y el cálculo miden cosas diferentes.</td>
+                    <td>Elegir uno y aplicarlo en los dos lugares. Recomendación en <a href="#indicador">sección 9</a>.
+                    </td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Los pasos dicen «Cruzar datos… Analizar por GES y por área… Concluir prioridades».</td>
+                    <td>No dice <b>cómo</b> se cruza ni con qué criterio se prioriza; cada profesional lo interpretará
+                        distinto.</td>
+                    <td>Usar el método de <a href="#analisis">sección 5</a> (pares exposición → efecto, prevalencias,
+                        razón de prevalencias) y la matriz de <a href="#priorizacion">sección 6</a>.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Al emitir se pide «Entregado a: Gerencia general».</td>
+                    <td>Falta indicar a dónde van las conclusiones. Un informe que no genera acciones no cierra el
+                        ciclo.</td>
+                    <td>Al emitir, cada prioridad debe quedar enlazada a una acción en 10.a, 4.a, 2.3.f, 10.c o en el
+                        Plan Anual (T.1).</td>
+                </tr>
+                <tr>
+                    <td>8</td>
+                    <td>No se menciona confidencialidad.</td>
+                    <td>Un cruce por GES pequeño puede identificar a un trabajador (p. ej. «1 caso de hepatopatía en el
+                        GES de 4 personas de laboratorio»).</td>
+                    <td>El informe solo contiene datos <b>agregados y anonimizados</b> (Art. 44 num. 3, Art. 45). Ver
+                        regla de celdas pequeñas en <a href="#analisis">sección 5</a>.</td>
+                </tr>
+            </tbody>
+        </table>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="limites">3. Qué es y qué no es 10.b</h2>
-<p>Una fuente habitual de confusión es que varios ítems parecen hacer «lo mismo». La diferencia está en <b>qué cruzan</b> y <b>en qué eje</b>:</p>
-<table>
-    <thead><tr><th>Ítem</th><th>Qué hace</th><th>En qué se diferencia de 10.b</th></tr></thead>
-    <tbody>
-    <tr><td>2.1.a / 2.1.d</td><td>Identifican peligros y miden agentes.</td><td>Solo condiciones de trabajo. Son <b>fuente</b> de 10.b.</td></tr>
-    <tr><td>2.2.b – 2.2.f</td><td>Evaluaciones médicas (ingreso, periódica, reintegro, retiro).</td><td>Solo salud, por trabajador. Son <b>fuente</b> de 10.b.</td></tr>
-    <tr><td>2.3.h</td><td>Informe epidemiológico de hallazgos de las evaluaciones de salud al empleador.</td><td>Describe la salud de la población. 10.b lo <b>relaciona</b> con la exposición.</td></tr>
-    <tr><td>7.b</td><td>Análisis de hallazgos clínicos asociados con exposiciones específicas.</td><td>Es por caso individual (¿este trabajador tiene un daño por su exposición?). 10.b es poblacional (¿este grupo tiene más daño que otro?).</td></tr>
-    <tr><td>10.d</td><td>Tendencias e indicadores, semestral.</td><td>Mira el <b>tiempo</b> (¿subió o bajó?). 10.b mira la <b>relación</b> exposición–salud en un período.</td></tr>
-    <tr><td>10.c</td><td>Investigación epidemiológica con protocolo.</td><td>Si 10.b encuentra una asociación que no se puede explicar con los datos de rutina, la deriva a 10.c como pregunta de investigación.</td></tr>
-    <tr><td>10.a / T.1</td><td>Programa de mejora y Plan Anual.</td><td><b>Destino</b> de las prioridades que 10.b concluye.</td></tr>
-    </tbody>
-</table>
-<div class="box ok"><p>Regla práctica: si una tabla del informe solo tiene datos de riesgo, o solo datos de salud, todavía no es 10.b. El valor del ítem está en las
-tablas donde <b>ambos aparecen en la misma fila</b>.</p></div>
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="limites">3. Qué es y qué no es 10.b</h2>
+        <p>Una fuente habitual de confusión es que varios ítems parecen hacer «lo mismo». La diferencia está en <b>qué
+                cruzan</b> y <b>en qué eje</b>:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Ítem</th>
+                    <th>Qué hace</th>
+                    <th>En qué se diferencia de 10.b</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>2.1.a / 2.1.d</td>
+                    <td>Identifican peligros y miden agentes.</td>
+                    <td>Solo condiciones de trabajo. Son <b>fuente</b> de 10.b.</td>
+                </tr>
+                <tr>
+                    <td>2.2.b – 2.2.f</td>
+                    <td>Evaluaciones médicas (ingreso, periódica, reintegro, retiro).</td>
+                    <td>Solo salud, por trabajador. Son <b>fuente</b> de 10.b.</td>
+                </tr>
+                <tr>
+                    <td>2.3.h</td>
+                    <td>Informe epidemiológico de hallazgos de las evaluaciones de salud al empleador.</td>
+                    <td>Describe la salud de la población. 10.b lo <b>relaciona</b> con la exposición.</td>
+                </tr>
+                <tr>
+                    <td>7.b</td>
+                    <td>Análisis de hallazgos clínicos asociados con exposiciones específicas.</td>
+                    <td>Es por caso individual (¿este trabajador tiene un daño por su exposición?). 10.b es poblacional
+                        (¿este grupo tiene más daño que otro?).</td>
+                </tr>
+                <tr>
+                    <td>10.d</td>
+                    <td>Tendencias e indicadores, semestral.</td>
+                    <td>Mira el <b>tiempo</b> (¿subió o bajó?). 10.b mira la <b>relación</b> exposición–salud en un
+                        período.</td>
+                </tr>
+                <tr>
+                    <td>10.c</td>
+                    <td>Investigación epidemiológica con protocolo.</td>
+                    <td>Si 10.b encuentra una asociación que no se puede explicar con los datos de rutina, la deriva a
+                        10.c como pregunta de investigación.</td>
+                </tr>
+                <tr>
+                    <td>10.a / T.1</td>
+                    <td>Programa de mejora y Plan Anual.</td>
+                    <td><b>Destino</b> de las prioridades que 10.b concluye.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="box ok">
+            <p>Regla práctica: si una tabla del informe solo tiene datos de riesgo, o solo datos de salud, todavía no es
+                10.b. El valor del ítem está en las
+                tablas donde <b>ambos aparecen en la misma fila</b>.</p>
+        </div>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="entradas">4. Qué información se ingresa</h2>
-<p>Casi nada se digita desde cero: la mayoría de los datos ya existen en otros ítems del SISAT. El trabajo de 10.b es <b>reunirlos por GES</b> y
-completar lo que falte. Son cinco bloques.</p>
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="entradas">4. Qué información se ingresa</h2>
+        <p>Casi nada se digita desde cero: la mayoría de los datos ya existen en otros ítems del SISAT. El trabajo de
+            10.b es <b>reunirlos por GES</b> y
+            completar lo que falte. Son cinco bloques.</p>
 
-<h3>Bloque 0 · Parámetros del informe (se digitan)</h3>
-<table>
-    <thead><tr><th>Campo</th><th>Ejemplo</th><th>Para qué sirve</th></tr></thead>
-    <tbody>
-    <tr><td>Período analizado</td><td>01/01/2025 – 31/12/2025</td><td>Todos los datos deben referirse al mismo período.</td></tr>
-    <tr><td>Fecha de corte de datos</td><td>15/01/2026</td><td>Lo registrado después no entra; permite reproducir el informe.</td></tr>
-    <tr><td>Población promedio del período</td><td>320 trabajadores</td><td>Denominador de tasas generales.</td></tr>
-    <tr><td>Lista de GES vigentes y su n</td><td>GES-01 Prensas (85) … GES-05 Administración (60)</td><td>Unidad de análisis. Viene de 2.3.b.</td></tr>
-    <tr><td>Grupo de referencia (no expuesto)</td><td>GES-05 Administración</td><td>Grupo contra el cual se compara. Debe estar libre del agente que se analiza.</td></tr>
-    <tr><td>Elaborado por</td><td>Monitor SHT + Médico ocupacional</td><td>Responsables MS.</td></tr>
-    </tbody>
-</table>
+        <h3>Bloque 0 · Parámetros del informe (se digitan)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Campo</th>
+                    <th>Ejemplo</th>
+                    <th>Para qué sirve</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Período analizado</td>
+                    <td>01/01/2025 – 31/12/2025</td>
+                    <td>Todos los datos deben referirse al mismo período.</td>
+                </tr>
+                <tr>
+                    <td>Fecha de corte de datos</td>
+                    <td>15/01/2026</td>
+                    <td>Lo registrado después no entra; permite reproducir el informe.</td>
+                </tr>
+                <tr>
+                    <td>Población promedio del período</td>
+                    <td>320 trabajadores</td>
+                    <td>Denominador de tasas generales.</td>
+                </tr>
+                <tr>
+                    <td>Lista de GES vigentes y su n</td>
+                    <td>GES-01 Prensas (85) … GES-05 Administración (60)</td>
+                    <td>Unidad de análisis. Viene de 2.3.b.</td>
+                </tr>
+                <tr>
+                    <td>Grupo de referencia (no expuesto)</td>
+                    <td>GES-05 Administración</td>
+                    <td>Grupo contra el cual se compara. Debe estar libre del agente que se analiza.</td>
+                </tr>
+                <tr>
+                    <td>Elaborado por</td>
+                    <td>Monitor SHT + Médico ocupacional</td>
+                    <td>Responsables MS.</td>
+                </tr>
+            </tbody>
+        </table>
 
-<h3>Bloque A · Condiciones de trabajo por GES (responsable: monitor SHT)</h3>
-<table>
-    <thead><tr><th>Dato</th><th>Fuente en el SISAT</th><th>Formato esperado</th></tr></thead>
-    <tbody>
-    <tr><td>Peligros significativos y nivel de riesgo</td><td>2.1.a Línea base de peligros</td><td>Peligro · método · nivel (moderado / importante / intolerable)</td></tr>
-    <tr><td>Mediciones de agentes</td><td>2.1.d Higiene del trabajo, 9.c Registros de exposición</td><td>Agente · valor medido · unidad · VLP · <b>% del VLP</b> · fecha</td></tr>
-    <tr><td>Características del agente</td><td>2.3.c Agentes de exposición</td><td>Vía de entrada · efecto esperado en la salud</td></tr>
-    <tr><td>Controles existentes y su eficacia</td><td>2.1.b EPP, 2.1.c Sistemas de control, 4.a Jerarquía de controles</td><td>Control · nivel de jerarquía · ¿eficaz? (sí/no/parcial)</td></tr>
-    <tr><td>Factores ergonómicos y psicosociales</td><td>2.1.a, 1.d Diagnóstico de salud mental</td><td>Método (p. ej. NIOSH, REBA, FPSICO) · resultado · % del GES en riesgo alto</td></tr>
-    </tbody>
-</table>
+        <h3>Bloque A · Condiciones de trabajo por GES (responsable: monitor SHT)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Fuente en el SISAT</th>
+                    <th>Formato esperado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Peligros significativos y nivel de riesgo</td>
+                    <td>2.1.a Línea base de peligros</td>
+                    <td>Peligro · método · nivel (moderado / importante / intolerable)</td>
+                </tr>
+                <tr>
+                    <td>Mediciones de agentes</td>
+                    <td>2.1.d Higiene del trabajo, 9.c Registros de exposición</td>
+                    <td>Agente · valor medido · unidad · VLP · <b>% del VLP</b> · fecha</td>
+                </tr>
+                <tr>
+                    <td>Características del agente</td>
+                    <td>2.3.c Agentes de exposición</td>
+                    <td>Vía de entrada · efecto esperado en la salud</td>
+                </tr>
+                <tr>
+                    <td>Controles existentes y su eficacia</td>
+                    <td>2.1.b EPP, 2.1.c Sistemas de control, 4.a Jerarquía de controles</td>
+                    <td>Control · nivel de jerarquía · ¿eficaz? (sí/no/parcial)</td>
+                </tr>
+                <tr>
+                    <td>Factores ergonómicos y psicosociales</td>
+                    <td>2.1.a, 1.d Diagnóstico de salud mental</td>
+                    <td>Método (p. ej. NIOSH, REBA, FPSICO) · resultado · % del GES en riesgo alto</td>
+                </tr>
+            </tbody>
+        </table>
 
-<h3>Bloque B · Condiciones de salud por GES (responsable: profesional de la salud)</h3>
-<table>
-    <thead><tr><th>Dato</th><th>Fuente en el SISAT</th><th>Formato esperado</th></tr></thead>
-    <tbody>
-    <tr><td>Trabajadores evaluados en el año</td><td>2.2.d Evaluación periódica</td><td>n evaluados / n del GES (cobertura %)</td></tr>
-    <tr><td>Hallazgos de exámenes dirigidos</td><td>2.2.a Matriz de exámenes, 2.2.d</td><td>Examen · n alterados · % (p. ej. audiometría con trauma acústico)</td></tr>
-    <tr><td>Morbilidad atendida</td><td>9.b Registros de atenciones</td><td>Diagnóstico agrupado por CIE-10 · n de trabajadores con ≥1 atención</td></tr>
-    <tr><td>Ausentismo por enfermedad</td><td>9.b, certificados (Art. 38)</td><td>Días perdidos · n episodios · diagnóstico principal</td></tr>
-    <tr><td>Accidentes de trabajo</td><td>9.e, 5.a</td><td>n AT · días perdidos · tipo de lesión</td></tr>
-    <tr><td>Enfermedades profesionales</td><td>9.d, 7.d</td><td>n presuntas · n calificadas · diagnóstico</td></tr>
-    <tr><td>Aptitud</td><td>2.2.b</td><td>n aptos · aptos con restricción · no aptos</td></tr>
-    <tr><td>Casos en PMEE</td><td>2.3.f</td><td>Programa · n en seguimiento</td></tr>
-    </tbody>
-</table>
+        <h3>Bloque B · Condiciones de salud por GES (responsable: profesional de la salud)</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Dato</th>
+                    <th>Fuente en el SISAT</th>
+                    <th>Formato esperado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Trabajadores evaluados en el año</td>
+                    <td>2.2.d Evaluación periódica</td>
+                    <td>n evaluados / n del GES (cobertura %)</td>
+                </tr>
+                <tr>
+                    <td>Hallazgos de exámenes dirigidos</td>
+                    <td>2.2.a Matriz de exámenes, 2.2.d</td>
+                    <td>Examen · n alterados · % (p. ej. audiometría con trauma acústico)</td>
+                </tr>
+                <tr>
+                    <td>Morbilidad atendida</td>
+                    <td>9.b Registros de atenciones</td>
+                    <td>Diagnóstico agrupado por CIE-10 · n de trabajadores con ≥1 atención</td>
+                </tr>
+                <tr>
+                    <td>Ausentismo por enfermedad</td>
+                    <td>9.b, certificados (Art. 38)</td>
+                    <td>Días perdidos · n episodios · diagnóstico principal</td>
+                </tr>
+                <tr>
+                    <td>Accidentes de trabajo</td>
+                    <td>9.e, 5.a</td>
+                    <td>n AT · días perdidos · tipo de lesión</td>
+                </tr>
+                <tr>
+                    <td>Enfermedades profesionales</td>
+                    <td>9.d, 7.d</td>
+                    <td>n presuntas · n calificadas · diagnóstico</td>
+                </tr>
+                <tr>
+                    <td>Aptitud</td>
+                    <td>2.2.b</td>
+                    <td>n aptos · aptos con restricción · no aptos</td>
+                </tr>
+                <tr>
+                    <td>Casos en PMEE</td>
+                    <td>2.3.f</td>
+                    <td>Programa · n en seguimiento</td>
+                </tr>
+            </tbody>
+        </table>
 
-<h3>Bloque C · Condiciones extralaborales y factores individuales por GES (profesional de la salud)</h3>
-<p>Se reportan como promedios o porcentajes del GES, nunca por persona: edad media y % ≥ 40 años, % mujeres, antigüedad media en el puesto, % fumadores,
-% con IMC ≥ 30, % con hipertensión o diabetes, % con segundo empleo o actividad extralaboral de riesgo (si se conoce). Fuente: historia clínica
-ocupacional (2.2.b–2.2.d) y 1.c / 1.d.</p>
+        <h3>Bloque C · Condiciones extralaborales y factores individuales por GES (profesional de la salud)</h3>
+        <p>Se reportan como promedios o porcentajes del GES, nunca por persona: edad media y % ≥ 40 años, % mujeres,
+            antigüedad media en el puesto, % fumadores,
+            % con IMC ≥ 30, % con hipertensión o diabetes, % con segundo empleo o actividad extralaboral de riesgo (si
+            se conoce). Fuente: historia clínica
+            ocupacional (2.2.b–2.2.d) y 1.c / 1.d.</p>
 
-<h3>Bloque D · Pares exposición → efecto (ambos, se definen una vez y se revisan cada año)</h3>
-<p>Es la «tabla puente» que dice qué daño de salud se espera encontrar si un agente está afectando. Sin ella no se sabe qué cruzar con qué.</p>
-<table>
-    <thead><tr><th>Agente / factor (Bloque A)</th><th>Efecto esperado</th><th>Cómo se observa (Bloque B)</th></tr></thead>
-    <tbody>
-    <tr><td>Ruido &gt; 85 dB(A)</td><td>Hipoacusia inducida por ruido</td><td>Audiometría alterada; CIE-10 H83.3, H90.3</td></tr>
-    <tr><td>Manipulación manual de cargas, posturas forzadas</td><td>Trastornos musculoesqueléticos</td><td>Atenciones y ausentismo por M54 (dorsalgia), M65, M75</td></tr>
-    <tr><td>Polvo de sílice, humos metálicos</td><td>Enfermedad respiratoria</td><td>Espirometría restrictiva/obstructiva; Rx tórax OIT</td></tr>
-    <tr><td>Solventes (tolueno, xileno)</td><td>Efecto hepático y neurológico</td><td>Pruebas hepáticas, síntomas neurológicos, indicadores biológicos</td></tr>
-    <tr><td>Factores psicosociales en riesgo alto</td><td>Estrés, ansiedad, depresión</td><td>Atenciones por F41, F43, F32; tamizajes de salud mental</td></tr>
-    <tr><td>Calor, trabajo a la intemperie</td><td>Golpe de calor, deshidratación, lesiones cutáneas</td><td>Atenciones por T67, L56</td></tr>
-    <tr><td>Conducción, trabajo en altura, máquinas</td><td>Lesiones traumáticas</td><td>AT por tipo de lesión (9.e)</td></tr>
-    </tbody>
-</table>
+        <h3>Bloque D · Pares exposición → efecto (ambos, se definen una vez y se revisan cada año)</h3>
+        <p>Es la «tabla puente» que dice qué daño de salud se espera encontrar si un agente está afectando. Sin ella no
+            se sabe qué cruzar con qué.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Agente / factor (Bloque A)</th>
+                    <th>Efecto esperado</th>
+                    <th>Cómo se observa (Bloque B)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Ruido &gt; 85 dB(A)</td>
+                    <td>Hipoacusia inducida por ruido</td>
+                    <td>Audiometría alterada; CIE-10 H83.3, H90.3</td>
+                </tr>
+                <tr>
+                    <td>Manipulación manual de cargas, posturas forzadas</td>
+                    <td>Trastornos musculoesqueléticos</td>
+                    <td>Atenciones y ausentismo por M54 (dorsalgia), M65, M75</td>
+                </tr>
+                <tr>
+                    <td>Polvo de sílice, humos metálicos</td>
+                    <td>Enfermedad respiratoria</td>
+                    <td>Espirometría restrictiva/obstructiva; Rx tórax OIT</td>
+                </tr>
+                <tr>
+                    <td>Solventes (tolueno, xileno)</td>
+                    <td>Efecto hepático y neurológico</td>
+                    <td>Pruebas hepáticas, síntomas neurológicos, indicadores biológicos</td>
+                </tr>
+                <tr>
+                    <td>Factores psicosociales en riesgo alto</td>
+                    <td>Estrés, ansiedad, depresión</td>
+                    <td>Atenciones por F41, F43, F32; tamizajes de salud mental</td>
+                </tr>
+                <tr>
+                    <td>Calor, trabajo a la intemperie</td>
+                    <td>Golpe de calor, deshidratación, lesiones cutáneas</td>
+                    <td>Atenciones por T67, L56</td>
+                </tr>
+                <tr>
+                    <td>Conducción, trabajo en altura, máquinas</td>
+                    <td>Lesiones traumáticas</td>
+                    <td>AT por tipo de lesión (9.e)</td>
+                </tr>
+            </tbody>
+        </table>
 
-<div class="box warn"><p><b>Si un dato no existe</b> (por ejemplo, no hubo medición de ruido en el año), no se deja la celda vacía ni se omite el GES:
-se escribe «sin medición en el período» y eso mismo se convierte en una prioridad del informe. La falta de datos también es un hallazgo.</p></div>
+        <div class="box warn">
+            <p><b>Si un dato no existe</b> (por ejemplo, no hubo medición de ruido en el año), no se deja la celda vacía
+                ni se omite el GES:
+                se escribe «sin medición en el período» y eso mismo se convierte en una prioridad del informe. La falta
+                de datos también es un hallazgo.</p>
+        </div>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="analisis">5. Cómo se analiza (con ejemplo completo)</h2>
-<p>El análisis tiene cuatro operaciones sencillas. No requiere software estadístico; basta una hoja de cálculo.</p>
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="formularios">4.1 Formularios de ejemplo</h2>
+        <p>Estos son los formularios que la actividad debería pedir, en el orden en que se llenan. Están completos con
+            el caso de muestra de la empresa
+            ficticia (GES-01 Prensas). Cada campo indica de dónde sale el dato. Los campos verdes se calculan solos:
+            puede cambiar los números para ver
+            cómo se recalculan. Los botones son ilustrativos y no guardan nada.</p>
 
-<h3>5.1 Calcular la prevalencia del efecto en cada GES</h3>
-<span class="formula">Prevalencia (%) = trabajadores del GES con el efecto ÷ trabajadores del GES evaluados × 100</span>
-<p>Se usa «trabajadores con el efecto», no «atenciones»: una persona que consultó 5 veces por lumbalgia cuenta como 1.</p>
+        <div class="legend">
+            <span><span class="src dig">Digitado</span> lo escribe el responsable</span>
+            <span><span class="src imp">Importado · 2.1.d</span> viene de otro ítem del SISAT; se revisa, no se vuelve a
+                escribir</span>
+            <span><span class="src calc">Calculado</span> lo calcula el sistema</span>
+            <span><span class="src req">Obligatorio</span> sin él no se puede avanzar</span>
+        </div>
 
-<h3>5.2 Comparar con el grupo de referencia (razón de prevalencias)</h3>
-<span class="formula">Razón de prevalencias (RP) = prevalencia en el GES expuesto ÷ prevalencia en el grupo de referencia</span>
-<table class="tight">
-    <tr><th>RP</th><th>Lectura sugerida</th></tr>
-    <tr><td>≈ 1</td><td>El expuesto no tiene más daño que el no expuesto. La exposición no muestra efecto visible (o el control funciona).</td></tr>
-    <tr><td>1,5 – 2</td><td>Señal débil. Vigilar y revisar con más datos el próximo año.</td></tr>
-    <tr><td>&gt; 2</td><td>Señal clara. Si además la exposición supera el VLP o el riesgo es importante/intolerable, es candidata a prioridad.</td></tr>
-    </table>
-<p>Si el grupo de referencia tiene 0 casos, la RP no se puede calcular: se informan ambas prevalencias y se interpreta la diferencia directamente.</p>
+        <div class="flow">
+            <a href="#f1"><b>F1</b> Parámetros</a><i>→</i>
+            <a href="#f2"><b>F2</b> Cond. de trabajo</a><i>+</i>
+            <a href="#f3"><b>F3</b> Cond. de salud</a><i>+</i>
+            <a href="#f4"><b>F4</b> Extralaborales</a><i>→</i>
+            <a href="#f5"><b>F5</b> Pares exposición–efecto</a><i>→</i>
+            <a href="#f6"><b>F6</b> Análisis del par</a><i>→</i>
+            <a href="#f7"><b>F7</b> Priorización</a><i>→</i>
+            <a href="#f8"><b>F8</b> Plan de acción</a><i>→</i>
+            <a href="#f9"><b>F9</b> Emisión</a>
+        </div>
+        <p class="meta">F2, F3 y F4 se llenan <b>una vez por cada GES</b>. F6 y F7 se llenan <b>una vez por cada par</b>
+            exposición → efecto.</p>
 
-<h3>5.3 Descartar explicaciones extralaborales (estratificar)</h3>
-<p>Si el GES expuesto es mayor, fuma más o tiene más antigüedad que el de referencia, la diferencia podría deberse a eso. Se repite la comparación
-separando por el factor (por ejemplo, &lt; 40 años y ≥ 40 años). Si la RP se mantiene alta en ambos estratos, la asociación con el trabajo se sostiene.</p>
+        <!-- F1 -->
+        <div class="fcard" id="f1">
+            <div class="fhead"><span class="fnum">F1</span>
+                <h3>Parámetros del informe</h3><span class="pill warn">Etapa 1 · Preparar</span><span
+                    class="who">Monitor SHT + profesional de la salud</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Fija las reglas del informe antes de reunir datos. Si cambian a mitad de camino, los
+                    cálculos dejan de ser comparables.</p>
+                <div class="fgrid">
+                    <label class="fld"><span>Período desde <span class="src req">Obligatorio</span></span><input
+                            type="date" value="2025-01-01"></label>
+                    <label class="fld"><span>Período hasta <span class="src req">Obligatorio</span></span><input
+                            type="date" value="2025-12-31"></label>
+                    <label class="fld"><span>Fecha de corte de datos <span class="src dig">Digitado</span></span><input
+                            type="date" value="2026-01-15"><small>Lo registrado después de esta fecha no
+                            entra.</small></label>
+                    <label class="fld"><span>Población promedio del período <span class="src imp">Importado ·
+                                nómina</span></span><input class="imp" type="number" value="320"></label>
+                    <label class="fld"><span>Categoría SISAT <span class="src calc">Calculado</span></span><output
+                            class="calc">V · Gran empresa (aplica 10.b)</output></label>
+                </div>
+                <div class="subt">Grupos de exposición similar del período <span class="src imp">Importado ·
+                        2.3.b</span></div>
+                <table class="ftable">
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Nombre del GES</th>
+                            <th>Área</th>
+                            <th>N.º trabajadores</th>
+                            <th>Agentes principales</th>
+                            <th>Grupo de referencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GES-01</td>
+                            <td>Prensas</td>
+                            <td>Producción</td>
+                            <td>85</td>
+                            <td>Ruido, vibración, posturas</td>
+                            <td><input type="radio" name="ref" style="width:auto"></td>
+                        </tr>
+                        <tr>
+                            <td>GES-02</td>
+                            <td>Bodega</td>
+                            <td>Logística</td>
+                            <td>40</td>
+                            <td>Manipulación de cargas</td>
+                            <td><input type="radio" name="ref" style="width:auto"></td>
+                        </tr>
+                        <tr>
+                            <td>GES-03</td>
+                            <td>Pintura</td>
+                            <td>Producción</td>
+                            <td>22</td>
+                            <td>Tolueno, xileno</td>
+                            <td><input type="radio" name="ref" style="width:auto"></td>
+                        </tr>
+                        <tr>
+                            <td>GES-04</td>
+                            <td>Mantenimiento</td>
+                            <td>Mantenimiento</td>
+                            <td>33</td>
+                            <td>Ruido, humos de soldadura</td>
+                            <td><input type="radio" name="ref" style="width:auto"></td>
+                        </tr>
+                        <tr>
+                            <td>GES-05</td>
+                            <td>Administración</td>
+                            <td>Oficinas</td>
+                            <td>60</td>
+                            <td>Psicosocial, pantallas</td>
+                            <td><input type="radio" name="ref" style="width:auto" checked></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-note info">El grupo de referencia debe estar libre de los agentes que se van a
+                    analizar (ruido, cargas, químicos). Para el factor psicosocial se elegirá otra comparación en F6.
+                </div>
+                <div class="fgrid">
+                    <label class="fld"><span>Monitor o técnico SHT <span
+                                class="src req">Obligatorio</span></span><select>
+                            <option>Ing. Ana Torres · Monitor SHT</option>
+                        </select></label>
+                    <label class="fld"><span>Profesional de la salud <span
+                                class="src req">Obligatorio</span></span><select>
+                            <option>Dr. Luis Paredes · Médico ocupacional</option>
+                        </select></label>
+                </div>
+                <div class="factions"><button class="btn">Guardar borrador</button><button class="btn primary">Continuar
+                        a F2</button></div>
+            </div>
+        </div>
 
-<h3>5.4 Aplicar la regla de celdas pequeñas</h3>
-<p>Regla práctica sugerida: cuando un GES tenga menos de 10 trabajadores o una celda tenga entre 1 y 4 casos, se reporta «&lt; 5» o se agrupa con
-otro GES de exposición parecida, para que no se pueda identificar a nadie. El detalle individual queda solo en el expediente (Art. 39, 45).</p>
+        <!-- F2 -->
+        <div class="fcard" id="f2">
+            <div class="fhead"><span class="fnum">F2</span>
+                <h3>Condiciones de trabajo del GES</h3><span class="pill warn">Etapa 2 · Reunir</span><span
+                    class="who">Monitor SHT</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Bloque A. Se llena una ficha por GES. Los datos ya existen en los ítems 2.1.x: aquí se
+                    revisan y se completan.</p>
+                <div class="fgrid">
+                    <label class="fld"><span>GES <span class="src req">Obligatorio</span></span><select>
+                            <option>GES-01 · Prensas (85 trabajadores)</option>
+                        </select></label>
+                    <label class="fld"><span>Puestos incluidos <span class="src imp">Importado ·
+                                2.3.b</span></span><input class="imp"
+                            value="Operador de prensa, ayudante de prensa"></label>
+                    <label class="fld"><span>Jornada y tiempo de exposición <span
+                                class="src dig">Digitado</span></span><input value="8 h/día, 5 días/semana"></label>
+                </div>
 
-<div class="example">
-<span class="tag">Ejemplo · Empresa ficticia, categoría V, 320 trabajadores, año 2025</span>
+                <div class="subt">1. Peligros significativos <span class="src imp">Importado · 2.1.a</span></div>
+                <table class="ftable">
+                    <thead>
+                        <tr>
+                            <th>Peligro / factor</th>
+                            <th>Método de evaluación</th>
+                            <th>Nivel de riesgo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input class="imp" value="Ruido continuo de prensas"></td>
+                            <td><input class="imp" value="Dosimetría"></td>
+                            <td><select class="imp">
+                                    <option>Moderado</option>
+                                    <option selected>Importante</option>
+                                    <option>Intolerable</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="Atrapamiento en matrices"></td>
+                            <td><input class="imp" value="Matriz IPER"></td>
+                            <td><select class="imp">
+                                    <option>Moderado</option>
+                                    <option selected>Importante</option>
+                                    <option>Intolerable</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="Posturas forzadas de miembro superior"></td>
+                            <td><input class="imp" value="REBA"></td>
+                            <td><select class="imp">
+                                    <option selected>Moderado</option>
+                                    <option>Importante</option>
+                                    <option>Intolerable</option>
+                                </select></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-<p><b>Paso 1 · Matriz integrada por GES</b> (lo que se arma al juntar los bloques A, B y C):</p>
-<table>
-    <thead><tr><th>GES</th><th class="n">n</th><th>Exposición principal (A)</th><th>% VLP / nivel</th><th>Efecto observado (B)</th><th class="n">Casos</th><th class="n">Prev.</th><th>Extralaboral (C)</th></tr></thead>
-    <tbody>
-    <tr><td>GES-01 Prensas</td><td class="n">85</td><td>Ruido LAeq,8h 91 dB(A)</td><td>Supera VLP 85 dB(A); riesgo importante</td><td>Audiometría con trauma acústico</td><td class="n">14</td><td class="n">16,5 %</td><td>Edad media 41; 56 % ≥ 40 años</td></tr>
-    <tr><td>GES-02 Bodega</td><td class="n">40</td><td>Levantamiento de cargas, índice NIOSH 2,1</td><td>Riesgo importante</td><td>≥ 1 atención por M54.5 lumbalgia</td><td class="n">9</td><td class="n">22,5 %</td><td>Edad media 34; 20 % IMC ≥ 30</td></tr>
-    <tr><td>GES-03 Pintura</td><td class="n">22</td><td>Tolueno + xileno (índice de mezcla)</td><td>35 % del VLP; moderado</td><td>Pruebas hepáticas alteradas</td><td class="n">&lt; 5</td><td class="n">—</td><td>Edad media 38</td></tr>
-    <tr><td>GES-04 Mantenimiento</td><td class="n">33</td><td>Ruido 84 dB(A), soldadura</td><td>Sin medición de humos 2025</td><td>Espirometría</td><td class="n">—</td><td class="n">—</td><td>18 % fumadores</td></tr>
-    <tr><td>GES-05 Administración <i>(referencia)</i></td><td class="n">60</td><td>Psicosocial: carga de trabajo</td><td>38 % en riesgo alto (FPSICO)</td><td>Audiometría con trauma acústico (evaluados 58)</td><td class="n">2</td><td class="n">3,4 %</td><td>Edad media 39</td></tr>
-    <tr><td></td><td></td><td></td><td></td><td>≥ 1 atención por lumbalgia</td><td class="n">4</td><td class="n">6,7 %</td><td></td></tr>
-    <tr><td></td><td></td><td></td><td></td><td>≥ 1 atención por F41/F43</td><td class="n">6</td><td class="n">10,0 %</td><td></td></tr>
-    </tbody>
-</table>
+                <div class="subt">2. Mediciones de agentes <span class="src imp">Importado · 2.1.d / 9.c</span> <span
+                        class="src calc">% VLP y situación: calculado</span></div>
+                <table class="ftable" id="tblMed">
+                    <thead>
+                        <tr>
+                            <th>Agente</th>
+                            <th>Valor medido</th>
+                            <th>Unidad</th>
+                            <th>VLP</th>
+                            <th>% del VLP</th>
+                            <th>Situación</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input class="imp" value="Ruido LAeq,8h"></td>
+                            <td><input class="imp" type="number" step="0.1" value="91" data-v></td>
+                            <td><input class="imp" value="dB(A)" data-u></td>
+                            <td><input class="imp" type="number" step="0.1" value="85" data-l></td>
+                            <td><output class="calc" data-p></output></td>
+                            <td><output class="calc" data-s></output></td>
+                            <td><input class="imp" type="date" value="2025-05-14"></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="Vibración mano-brazo A(8)"></td>
+                            <td><input class="imp" type="number" step="0.1" value="2.1" data-v></td>
+                            <td><input class="imp" value="m/s²" data-u></td>
+                            <td><input class="imp" type="number" step="0.1" value="5" data-l></td>
+                            <td><output class="calc" data-p></output></td>
+                            <td><output class="calc" data-s></output></td>
+                            <td><input class="imp" type="date" value="2025-05-14"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-note info">Para el ruido en dB(A) no se calcula porcentaje (la escala es
+                    logarítmica): se compara el valor directamente con el VLP.</div>
+                <label class="chk"><input type="checkbox"> <span><b>No hubo medición de algún agente relevante en el
+                            período.</b> Si se marca, se pide indicar el agente y el motivo, y el caso pasa como «brecha
+                        de información» a F7.</span></label>
 
-<p><b>Paso 2 · Razones de prevalencia</b></p>
-<table>
-    <thead><tr><th>Par exposición → efecto</th><th>Expuesto</th><th>Referencia</th><th class="n">RP</th><th>Lectura</th></tr></thead>
-    <tbody>
-    <tr><td>Ruido → hipoacusia</td><td>GES-01: 14/85 = 16,5 %</td><td>GES-05: 2/58 = 3,4 %</td><td class="n">4,8</td><td>Señal clara, y la exposición supera el VLP.</td></tr>
-    <tr><td>Cargas → lumbalgia</td><td>GES-02: 9/40 = 22,5 %</td><td>GES-05: 4/60 = 6,7 %</td><td class="n">3,4</td><td>Señal clara; 64 días perdidos en el GES.</td></tr>
-    <tr><td>Solventes → efecto hepático</td><td>GES-03: &lt; 5 casos</td><td>—</td><td class="n">—</td><td>Exposición bajo el VLP y pocos casos: control eficaz; mantener vigilancia.</td></tr>
-    <tr><td>Humos de soldadura → respiratorio</td><td>GES-04: sin medición</td><td>—</td><td class="n">—</td><td>No se puede concluir: falta el dato de exposición.</td></tr>
-    </tbody>
-</table>
+                <div class="subt">3. Controles existentes y su eficacia <span class="src imp">Importado · 2.1.b / 2.1.c
+                        / 4.a</span> <span class="src dig">Eficacia: digitado</span></div>
+                <table class="ftable">
+                    <thead>
+                        <tr>
+                            <th>Control</th>
+                            <th>Nivel de jerarquía</th>
+                            <th>¿Es eficaz?</th>
+                            <th>Evidencia de eficacia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input class="imp" value="Protector auditivo tipo copa NRR 25"></td>
+                            <td><select class="imp">
+                                    <option>Ingeniería</option>
+                                    <option>Administrativo</option>
+                                    <option selected>EPP</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Sí</option>
+                                    <option selected>Parcial</option>
+                                    <option>No</option>
+                                </select></td>
+                            <td><input value="Uso observado 60 %; sin prueba de ajuste"></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="Guardas fijas en prensas"></td>
+                            <td><select class="imp">
+                                    <option selected>Ingeniería</option>
+                                    <option>Administrativo</option>
+                                    <option>EPP</option>
+                                </select></td>
+                            <td><select>
+                                    <option selected>Sí</option>
+                                    <option>Parcial</option>
+                                    <option>No</option>
+                                </select></td>
+                            <td><input value="Inspección 2.1.c sin hallazgos"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="factions"><button class="btn add">+ Agregar fila</button><button
+                        class="btn">Guardar</button><button class="btn primary">Marcar GES-01 como completo</button>
+                </div>
+            </div>
+        </div>
 
-<p><b>Paso 3 · Estratificar por edad (ruido)</b>, porque el GES-01 es mayor que la referencia:</p>
-<table>
-    <thead><tr><th>Estrato</th><th>GES-01 Prensas</th><th>GES-05 Administración</th><th class="n">RP</th></tr></thead>
-    <tbody>
-    <tr><td>&lt; 40 años</td><td>3/37 = 8,1 %</td><td>0/28 = 0 %</td><td class="n">no calculable</td></tr>
-    <tr><td>≥ 40 años</td><td>11/48 = 22,9 %</td><td>2/30 = 6,7 %</td><td class="n">3,4</td></tr>
-    </tbody>
-</table>
-<p>La diferencia se mantiene en ambos grupos de edad: la edad no explica el exceso de hipoacusia. La asociación con el ruido se sostiene.</p>
+        <!-- F3 -->
+        <div class="fcard" id="f3">
+            <div class="fhead"><span class="fnum">F3</span>
+                <h3>Condiciones de salud del GES</h3><span class="pill warn">Etapa 3 · Reunir</span><span
+                    class="who">Profesional de la salud</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Bloque B. Una ficha por GES, solo con números agregados. Se cuentan <b>trabajadores</b>,
+                    no atenciones: una persona con 5 consultas por lumbalgia cuenta como 1.</p>
+                <div class="fgrid">
+                    <label class="fld"><span>GES</span><select>
+                            <option>GES-01 · Prensas (85 trabajadores)</option>
+                        </select></label>
+                    <label class="fld"><span>Trabajadores del GES <span class="src imp">Importado ·
+                                F1</span></span><input class="imp" type="number" value="85" id="h_n"></label>
+                    <label class="fld"><span>Evaluados en el período <span class="src imp">Importado ·
+                                2.2.d</span></span><input class="imp" type="number" value="85" id="h_ev"></label>
+                    <label class="fld"><span>Cobertura de evaluación <span
+                                class="src calc">Calculado</span></span><output class="calc"
+                            id="h_cov"></output></label>
+                </div>
 
-<p><b>Paso 4 · Redacción de la conclusión</b> (así debe quedar escrita en el informe):</p>
-<div class="box">
-<p>«En el GES-01 Prensas (85 trabajadores), con exposición a ruido de 91 dB(A) que supera el VLP, la prevalencia de trauma acústico en audiometría fue
-de 16,5 %, 4,8 veces la del grupo administrativo no expuesto (3,4 %). La diferencia persiste al separar por edad (RP 3,4 en mayores de 40 años), por lo
-que se atribuye a la exposición laboral. Los protectores auditivos actuales no están siendo eficaces (2.1.b). Se considera <b>prioridad 1</b>.»</p>
-</div>
-</div>
+                <div class="subt">1. Exámenes dirigidos al riesgo <span class="src imp">Importado · 2.2.a / 2.2.d</span>
+                    <span class="src calc">%: calculado</span></div>
+                <table class="ftable" id="tblEx">
+                    <thead>
+                        <tr>
+                            <th>Examen</th>
+                            <th>Riesgo que vigila</th>
+                            <th>Evaluados</th>
+                            <th>Con alteración</th>
+                            <th>% alterados</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input class="imp" value="Audiometría tonal"></td>
+                            <td><input class="imp" value="Ruido"></td>
+                            <td><input class="imp" type="number" value="85" data-d></td>
+                            <td><input class="imp" type="number" value="14" data-c></td>
+                            <td><output class="calc" data-r></output></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="Espirometría"></td>
+                            <td><input class="imp" value="Polvo / humos"></td>
+                            <td><input class="imp" type="number" value="30" data-d></td>
+                            <td><input class="imp" type="number" value="1" data-c></td>
+                            <td><output class="calc" data-r></output></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="priorizacion">6. Cómo se definen las prioridades</h2>
-<p>«Concluir prioridades» necesita un criterio común, si no, cada año se prioriza por intuición. Se sugiere puntuar cada par exposición → efecto con
-seis criterios de 1 a 3 y ordenar por el total:</p>
-<table>
-    <thead><tr><th>Criterio</th><th>1</th><th>2</th><th>3</th></tr></thead>
-    <tbody>
-    <tr><td>Exposición (A)</td><td>&lt; 50 % VLP / riesgo bajo</td><td>50–100 % VLP / moderado</td><td>&gt; VLP / importante o intolerable</td></tr>
-    <tr><td>Fuerza de asociación (RP)</td><td>&lt; 1,5</td><td>1,5 – 2</td><td>&gt; 2</td></tr>
-    <tr><td>Magnitud (prevalencia en el GES)</td><td>&lt; 5 %</td><td>5 – 15 %</td><td>&gt; 15 %</td></tr>
-    <tr><td>Gravedad del daño</td><td>Reversible y leve</td><td>Reversible con ausentismo</td><td>Irreversible o invalidante</td></tr>
-    <tr><td>Trabajadores expuestos</td><td>&lt; 10</td><td>10 – 50</td><td>&gt; 50</td></tr>
-    <tr><td>Falta de control eficaz</td><td>Control eficaz</td><td>Parcial</td><td>Sin control o solo EPP ineficaz</td></tr>
-    </tbody>
-</table>
+                <div class="subt">2. Morbilidad y ausentismo <span class="src imp">Importado · 9.b, certificados de
+                        reposo</span></div>
+                <table class="ftable" id="tblMorb">
+                    <thead>
+                        <tr>
+                            <th>Grupo diagnóstico (CIE-10)</th>
+                            <th>Trabajadores con ≥ 1 atención</th>
+                            <th>% del GES</th>
+                            <th>Días de ausencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><input class="imp" value="H83.3 Efectos del ruido sobre el oído interno"></td>
+                            <td><input class="imp" type="number" value="14" data-c></td>
+                            <td><output class="calc" data-r></output></td>
+                            <td><input class="imp" type="number" value="0"></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="M54 Dorsalgia"></td>
+                            <td><input class="imp" type="number" value="6" data-c></td>
+                            <td><output class="calc" data-r></output></td>
+                            <td><input class="imp" type="number" value="20"></td>
+                        </tr>
+                        <tr>
+                            <td><input class="imp" value="M65 Sinovitis y tenosinovitis"></td>
+                            <td><input class="imp" type="number" value="3" data-c></td>
+                            <td><output class="calc" data-r></output></td>
+                            <td><input class="imp" type="number" value="9"></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-<div class="example">
-<span class="tag">Ejemplo · Priorización 2025</span>
-<table>
-    <thead><tr><th>Par</th><th class="n">Expos.</th><th class="n">RP</th><th class="n">Magn.</th><th class="n">Grav.</th><th class="n">Expuestos</th><th class="n">Control</th><th class="n">Total</th><th>Prioridad</th></tr></thead>
-    <tbody>
-    <tr><td>Ruido → hipoacusia (GES-01)</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n"><b>18</b></td><td>1</td></tr>
-    <tr><td>Cargas → lumbalgia (GES-02)</td><td class="n">3</td><td class="n">3</td><td class="n">3</td><td class="n">2</td><td class="n">2</td><td class="n">2</td><td class="n"><b>15</b></td><td>2</td></tr>
-    <tr><td>Psicosocial → ansiedad (GES-05)*</td><td class="n">3</td><td class="n">—</td><td class="n">2</td><td class="n">2</td><td class="n">3</td><td class="n">3</td><td class="n"><b>13</b></td><td>3</td></tr>
-    <tr><td>Humos → respiratorio (GES-04)</td><td colspan="7">Sin dato de exposición → acción inmediata: medir</td><td>Brecha de información</td></tr>
-    <tr><td>Solventes → hepático (GES-03)</td><td class="n">2</td><td class="n">1</td><td class="n">1</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n"><b>10</b></td><td>Mantener</td></tr>
-    </tbody>
-</table>
-<p class="meta">* Administración es la referencia para agentes físicos y de carga, pero tiene su propia exposición psicosocial. Para ese par se necesita otro grupo de comparación (por ejemplo, el promedio de la empresa) o derivarlo a 10.c.</p>
-</div>
+                <div class="subt">3. Accidentes, enfermedades profesionales, aptitud y PMEE</div>
+                <div class="fgrid">
+                    <label class="fld"><span>Accidentes de trabajo <span class="src imp">Importado ·
+                                9.e</span></span><input class="imp" type="number" value="3"></label>
+                    <label class="fld"><span>Días perdidos por AT <span class="src imp">Importado ·
+                                9.e</span></span><input class="imp" type="number" value="27"></label>
+                    <label class="fld"><span>EP presuntas / calificadas <span class="src imp">Importado ·
+                                9.d</span></span><input class="imp" value="2 / 0"></label>
+                    <label class="fld"><span>Aptos / con restricción / no aptos <span class="src imp">Importado ·
+                                2.2.b</span></span><input class="imp" value="80 / 5 / 0"></label>
+                    <label class="fld"><span>Trabajadores en PMEE <span class="src imp">Importado ·
+                                2.3.f</span></span><input class="imp" value="14 en PMEE auditivo"></label>
+                </div>
+                <div class="inline-note warn">Las celdas con 1 a 4 casos se muestran como «&lt; 5 (protegido)» en el
+                    informe, para que nadie pueda ser identificado. El número real queda solo en el expediente.</div>
+                <div class="factions"><button class="btn">Guardar</button><button class="btn primary">Marcar GES-01 como
+                        completo</button></div>
+            </div>
+        </div>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="formato">7. Formato del informe</h2>
-<p>Documento PDF firmado, de 8 a 15 páginas más anexos en hoja de cálculo. Estructura recomendada, con lo mínimo que debe contener cada sección
-para darse por elaborada:</p>
-<table>
-    <thead><tr><th>Sección</th><th>Contenido mínimo (criterio verificable)</th><th>Extensión</th></tr></thead>
-    <tbody>
-    <tr><td>Portada</td><td>Empresa, categoría, período, fecha de corte, elaborado por (monitor + profesional de la salud), destinatarios.</td><td>1 pág.</td></tr>
-    <tr><td>1. Resumen ejecutivo</td><td>Las 3 a 5 prioridades en una frase cada una, con cifra. Debe poder leerlo el gerente sin leer el resto.</td><td>½ pág.</td></tr>
-    <tr><td>2. Población y método</td><td>Lista de GES con n; grupo de referencia; fuentes usadas (ítems del SISAT); cobertura de evaluaciones (%); limitaciones (datos faltantes).</td><td>1 pág.</td></tr>
-    <tr><td>3. Condiciones de trabajo por GES</td><td>Para <b>cada</b> GES: peligros significativos, mediciones con % VLP, controles y su eficacia. GES sin medición declarados.</td><td>2–3 pág.</td></tr>
-    <tr><td>4. Condiciones de salud por GES</td><td>Para <b>cada</b> GES: cobertura, hallazgos de exámenes dirigidos, morbilidad, ausentismo, AT, EP. Solo datos agregados.</td><td>2–3 pág.</td></tr>
-    <tr><td>5. Condiciones extralaborales</td><td>Perfil por GES (edad, sexo, antigüedad, hábitos, comorbilidades) y cuáles se usaron para estratificar.</td><td>1 pág.</td></tr>
-    <tr><td>6. Relación exposición – salud</td><td>Tabla de pares exposición → efecto con prevalencias y RP; estratificación cuando corresponda; interpretación de cada par.</td><td>2 pág.</td></tr>
-    <tr><td>7. Prioridades de intervención</td><td>Matriz de priorización completa y lista ordenada. Brechas de información incluidas.</td><td>1 pág.</td></tr>
-    <tr><td>8. Conclusiones y plan de acción</td><td>Cada prioridad con: acción, ítem del SISAT que la ejecuta, responsable, plazo, indicador de seguimiento.</td><td>1 pág.</td></tr>
-    <tr><td>Firmas</td><td>Monitor SHT y profesional de la salud (no es sección de contenido, es condición de emisión).</td><td>—</td></tr>
-    <tr><td>Anexos</td><td>Hoja de cálculo con la matriz integrada y los cálculos; ninguna lista nominal de trabajadores.</td><td>—</td></tr>
-    </tbody>
-</table>
+        <!-- F4 -->
+        <div class="fcard" id="f4">
+            <div class="fhead"><span class="fnum">F4</span>
+                <h3>Condiciones extralaborales y factores individuales del GES</h3><span class="pill warn">Etapa 3 ·
+                    Reunir</span><span class="who">Profesional de la salud</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Bloque C. Sirve para comprobar si una diferencia de salud se explica por la edad, los
+                    hábitos o las enfermedades previas, y no por el trabajo. Solo promedios y porcentajes del grupo. La
+                    mayoría viene de la historia clínica ocupacional (2.2.b – 2.2.d).</p>
+                <div class="fgrid">
+                    <label class="fld"><span>Edad media (años)</span><input class="imp" type="number"
+                            value="41"></label>
+                    <label class="fld"><span>% con 40 años o más</span><input class="imp" type="number"
+                            value="56"></label>
+                    <label class="fld"><span>% mujeres</span><input class="imp" type="number" value="8"></label>
+                    <label class="fld"><span>Antigüedad media en el puesto (años)</span><input class="imp" type="number"
+                            value="12"></label>
+                    <label class="fld"><span>% fumadores</span><input class="imp" type="number" value="21"></label>
+                    <label class="fld"><span>% con IMC ≥ 30</span><input class="imp" type="number" value="24"></label>
+                    <label class="fld"><span>% con hipertensión o diabetes</span><input class="imp" type="number"
+                            value="15"></label>
+                    <label class="fld"><span>Exposición extralaboral relevante <span
+                                class="src dig">Digitado</span></span><input
+                            value="Uso frecuente de audífonos; 3 con segundo empleo en talleres"></label>
+                    <label class="fld wide"><span>Factores a usar para estratificar en F6 <span
+                                class="src dig">Digitado</span></span>
+                        <select multiple size="3">
+                            <option selected>Edad (&lt; 40 / ≥ 40)</option>
+                            <option>Tabaquismo</option>
+                            <option>IMC ≥ 30</option>
+                        </select>
+                        <small>Se elige el factor en el que este GES más se diferencia del grupo de referencia. Aquí:
+                            edad media 41 frente a 39 y 56 % de 40 años o más.</small></label>
+                </div>
+                <div class="factions"><button class="btn primary">Guardar</button></div>
+            </div>
+        </div>
 
-<div class="example">
-<span class="tag">Ejemplo · Sección 8, plan de acción</span>
-<table>
-    <thead><tr><th>Prioridad</th><th>Acción</th><th>Se ejecuta en</th><th>Responsable</th><th>Plazo</th><th>Cómo se verá el efecto</th></tr></thead>
-    <tbody>
-    <tr><td>1 · Ruido GES-01</td><td>Encerramiento acústico de prensas 3 y 4; cambio de protector auditivo con prueba de ajuste.</td><td>4.a / 2.1.b</td><td>Monitor SHT</td><td>30/06/2026</td><td>LAeq &lt; 85 dB(A) en remedición; sin nuevos casos en audiometría 2026.</td></tr>
-    <tr><td>1 · Ruido GES-01</td><td>Incluir a los 14 casos en PMEE auditivo.</td><td>2.3.f</td><td>Médico ocupacional</td><td>31/03/2026</td><td>100 % con audiometría de control.</td></tr>
-    <tr><td>2 · Cargas GES-02</td><td>Ayudas mecánicas (transpaleta eléctrica), rediseño de pesos por bulto, pausas activas.</td><td>4.a / 10.a</td><td>Monitor SHT</td><td>31/08/2026</td><td>Índice NIOSH &lt; 1; prevalencia de lumbalgia &lt; 10 %.</td></tr>
-    <tr><td>3 · Psicosocial GES-05</td><td>Intervención de carga de trabajo; programa de salud mental.</td><td>8.d</td><td>Psicólogo</td><td>30/09/2026</td><td>Riesgo alto &lt; 20 % en reevaluación.</td></tr>
-    <tr><td>Brecha · GES-04</td><td>Medir humos de soldadura.</td><td>2.1.d</td><td>Monitor SHT</td><td>28/02/2026</td><td>Medición disponible para el informe 2026.</td></tr>
-    </tbody>
-</table>
-</div>
+        <!-- F5 -->
+        <div class="fcard" id="f5">
+            <div class="fhead"><span class="fnum">F5</span>
+                <h3>Pares exposición → efecto a analizar</h3><span class="pill warn">Etapa 1 · Preparar</span><span
+                    class="who">Ambos</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Bloque D. Define <b>qué se va a cruzar con qué</b>. Cada fila se convierte después en un
+                    análisis F6. Se propone a partir de los agentes de F2 y de la tabla de la sección 4, y se revisa
+                    cada año.</p>
+                <table class="ftable">
+                    <thead>
+                        <tr>
+                            <th>Agente o factor (F2)</th>
+                            <th>GES expuesto</th>
+                            <th>Efecto esperado</th>
+                            <th>Indicador de salud (F3)</th>
+                            <th>Comparar con</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Ruido</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-01 Prensas</option>
+                                </select></td>
+                            <td><input value="Hipoacusia inducida por ruido"></td>
+                            <td><select>
+                                    <option>Audiometría alterada</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-05 Administración</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Manipulación de cargas</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-02 Bodega</option>
+                                </select></td>
+                            <td><input value="Lumbalgia"></td>
+                            <td><select>
+                                    <option>Trabajadores con atención M54</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-05 Administración</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Tolueno + xileno</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-03 Pintura</option>
+                                </select></td>
+                            <td><input value="Efecto hepático"></td>
+                            <td><select>
+                                    <option>Pruebas hepáticas alteradas</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-05 Administración</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Humos de soldadura</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-04 Mantenimiento</option>
+                                </select></td>
+                            <td><input value="Enfermedad respiratoria"></td>
+                            <td><select>
+                                    <option>Espirometría alterada</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-05 Administración</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Psicosocial: carga de trabajo</option>
+                                </select></td>
+                            <td><select>
+                                    <option>GES-05 Administración</option>
+                                </select></td>
+                            <td><input value="Estrés / ansiedad"></td>
+                            <td><select>
+                                    <option>Trabajadores con atención F41/F43</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Promedio del resto de la empresa</option>
+                                </select></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="factions"><button class="btn add">+ Agregar par</button><button class="btn primary">Guardar
+                        pares</button></div>
+            </div>
+        </div>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="avance">8. Cómo avanzar en el ítem paso a paso</h2>
-<p>En lugar de cinco casillas, el ítem avanza por <b>etapas</b>. Cada etapa tiene quién la hace, qué deja como evidencia y qué la da por terminada.
-Los meses son una sugerencia que permite que las prioridades alimenten el Plan Anual (T.1) y el reporte a la Autoridad Sanitaria (T.3).</p>
-<table>
-    <thead><tr><th>#</th><th>Etapa</th><th>Quién</th><th>Cuándo (sugerido)</th><th>Qué se hace</th><th>Se da por terminada cuando…</th></tr></thead>
-    <tbody>
-    <tr><td>1</td><td>Preparar</td><td>Ambos</td><td>Primera semana de enero</td><td>Fijar período, fecha de corte, lista de GES y grupo de referencia; revisar la tabla de pares exposición → efecto.</td><td>Bloque 0 y Bloque D completos.</td></tr>
-    <tr><td>2</td><td>Reunir condiciones de trabajo</td><td>Monitor</td><td>Enero</td><td>Llenar el Bloque A desde 2.1.a, 2.1.d, 2.1.b, 2.1.c, 2.3.c.</td><td>Todos los GES tienen exposición o la leyenda «sin medición».</td></tr>
-    <tr><td>3</td><td>Reunir condiciones de salud</td><td>Prof. salud</td><td>Enero</td><td>Llenar los Bloques B y C desde 2.2.x, 9.b, 9.d, 9.e, 2.3.f; agrupar CIE-10.</td><td>Todos los GES tienen cobertura y hallazgos; celdas pequeñas protegidas.</td></tr>
-    <tr><td>4</td><td>Cruzar y analizar</td><td>Ambos, en reunión</td><td>Primera quincena de febrero</td><td>Calcular prevalencias y RP, estratificar cuando corresponda, interpretar cada par.</td><td>Cada par tiene una conclusión escrita (incluso «sin efecto»).</td></tr>
-    <tr><td>5</td><td>Priorizar y planificar</td><td>Ambos</td><td>Febrero</td><td>Puntuar la matriz y redactar el plan de acción.</td><td>Cada prioridad tiene acción, ítem destino, responsable y plazo.</td></tr>
-    <tr><td>6</td><td>Emitir</td><td>Ambos</td><td>Hasta fin de febrero</td><td>Firmar y entregar a la gerencia y al comité/delegado de SST.</td><td>PDF firmado + constancia de recepción cargados.</td></tr>
-    <tr><td>7</td><td>Trasladar</td><td>Ambos</td><td>Marzo</td><td>Crear las acciones en 10.a, 4.a, 2.3.f, 8.d o T.1 según corresponda; derivar a 10.c lo que requiera investigación.</td><td>Todas las prioridades enlazadas a una acción.</td></tr>
-    </tbody>
-</table>
-<div class="box"><p><b>Al año siguiente</b>, la sección 2 del nuevo informe debe empezar revisando el plan de acción anterior: ¿se hizo la acción? ¿bajó la
-prevalencia o la exposición? Así 10.b se convierte en un ciclo y no en un documento suelto. (La tendencia en el tiempo de los indicadores se
-detalla en 10.d; aquí basta con verificar las prioridades del año anterior.)</p></div>
+        <!-- F6 -->
+        <div class="fcard" id="f6">
+            <div class="fhead"><span class="fnum">F6</span>
+                <h3>Análisis del par exposición → efecto</h3><span class="pill warn">Etapa 4 · Cruzar y
+                    analizar</span><span class="who">Ambos, en reunión</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Es el corazón del ítem. Junta en una sola pantalla el dato de exposición (F2), el de
+                    salud (F3) y el extralaboral (F4), y obliga a escribir una conclusión.</p>
+                <div class="fgrid">
+                    <label class="fld"><span>Par</span><select>
+                            <option>Ruido → hipoacusia · GES-01 vs GES-05</option>
+                        </select></label>
+                    <label class="fld"><span>Exposición <span class="src imp">Importado · F2</span></span><output
+                            class="calc"
+                            style="background:#f3f7fd;border-color:#c9d9f1;color:var(--ink);font-weight:500">91 dB(A) ·
+                            supera el VLP · control parcial</output></label>
+                </div>
+                <div class="subt">1. Comparación con el grupo de referencia <span class="src imp">Importado · F3</span>
+                    <span class="src calc">Prevalencia y RP: calculado</span></div>
+                <table class="ftable" id="tblRP">
+                    <thead>
+                        <tr>
+                            <th>Grupo</th>
+                            <th>Con el efecto</th>
+                            <th>Evaluados</th>
+                            <th>Prevalencia</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>GES-01 Prensas (expuesto)</td>
+                            <td><input type="number" class="imp" value="14" id="e_c"></td>
+                            <td><input type="number" class="imp" value="85" id="e_d"></td>
+                            <td><output class="calc" id="e_p"></output></td>
+                        </tr>
+                        <tr>
+                            <td>GES-05 Administración (referencia)</td>
+                            <td><input type="number" class="imp" value="2" id="r_c"></td>
+                            <td><input type="number" class="imp" value="58" id="r_d"></td>
+                            <td><output class="calc" id="r_p"></output></td>
+                        </tr>
+                        <tr>
+                            <td colspan="3" style="text-align:right"><b>Razón de prevalencias (RP)</b></td>
+                            <td><output class="calc" id="rp"></output></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="indicador">9. Cómo se mide el indicador</h2>
-<p>La ficha actual es: <b>10.b.1 · % de contenidos del informe integrado anual</b> = contenidos elaborados ÷ contenidos exigidos (5) × 100, meta 100 %.</p>
-<p>Correcciones propuestas para que el número refleje trabajo real:</p>
-<ol>
-    <li><b>Cambiar los contenidos exigidos a los 8 de la sección 7</b> (secciones 1 a 8), sin contar la firma. La firma pasa a ser condición para emitir.</li>
-    <li><b>Un contenido cuenta como «elaborado» solo si cumple su criterio mínimo</b> (columna «Contenido mínimo» de la sección 7), no porque alguien marcó la casilla.</li>
-    <li><b>Alinear el cálculo de la pantalla con la ficha.</b> Hoy la pantalla mide informes emitidos a tiempo. Si se quiere medir también la oportunidad, que sea un indicador aparte.</li>
-    <li><b>Opcional, indicador de efecto:</b> <code>10.b.2 · % de prioridades del informe con acción registrada</code> = prioridades con acción enlazada en 10.a / 4.a / 2.3.f / 8.d / T.1 ÷ prioridades definidas × 100, meta 100 %. Mide que el informe sirvió para algo.</li>
-</ol>
-<div class="example">
-<span class="tag">Ejemplo de cálculo</span>
-<p>Informe 2025 con secciones 1 a 7 completas y la sección 8 con plan de acción para 3 de las 4 prioridades (criterio no cumplido):</p>
-<span class="formula">10.b.1 = 7 ÷ 8 × 100 = 87,5 %  → no cumple la meta de 100 %; no se puede emitir.</span>
-<p>Después de completar la acción faltante y emitir:</p>
-<span class="formula">10.b.1 = 8 ÷ 8 × 100 = 100 %     10.b.2 = 4 ÷ 4 × 100 = 100 %</span>
-</div>
+                <div class="subt">2. Estratificación por factor extralaboral <span class="src imp">Factor elegido en F4:
+                        edad</span></div>
+                <table class="ftable" id="tblStrat">
+                    <thead>
+                        <tr>
+                            <th>Estrato</th>
+                            <th>Expuesto: casos / evaluados</th>
+                            <th>Referencia: casos / evaluados</th>
+                            <th>RP del estrato</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>&lt; 40 años</td>
+                            <td>
+                                <div style="display:flex;gap:4px"><input type="number" value="3" data-ec><input
+                                        type="number" value="37" data-ed></div>
+                            </td>
+                            <td>
+                                <div style="display:flex;gap:4px"><input type="number" value="0" data-rc><input
+                                        type="number" value="28" data-rd></div>
+                            </td>
+                            <td><output class="calc" data-srp></output></td>
+                        </tr>
+                        <tr>
+                            <td>≥ 40 años</td>
+                            <td>
+                                <div style="display:flex;gap:4px"><input type="number" value="11" data-ec><input
+                                        type="number" value="48" data-ed></div>
+                            </td>
+                            <td>
+                                <div style="display:flex;gap:4px"><input type="number" value="2" data-rc><input
+                                        type="number" value="30" data-rd></div>
+                            </td>
+                            <td><output class="calc" data-srp></output></td>
+                        </tr>
+                    </tbody>
+                </table>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="errores">10. Errores frecuentes</h2>
-<table>
-    <thead><tr><th>Error</th><th>Por qué está mal</th><th>Qué hacer</th></tr></thead>
-    <tbody>
-    <tr><td>Pegar el informe de higiene y el informe epidemiológico uno detrás del otro.</td><td>No hay cruce; es 2.1.d + 2.3.h, no 10.b.</td><td>Cada conclusión debe citar un dato de exposición y uno de salud en la misma frase.</td></tr>
-    <tr><td>Contar atenciones en vez de personas.</td><td>Un trabajador con muchas consultas infla la prevalencia.</td><td>Contar trabajadores con ≥ 1 atención por el diagnóstico.</td></tr>
-    <tr><td>Analizar por área.</td><td>Mezcla expuestos con no expuestos y diluye la señal.</td><td>Analizar por GES.</td></tr>
-    <tr><td>No tener grupo de comparación.</td><td>Un 16 % de hipoacusia no dice nada si no se sabe cuánto hay en no expuestos.</td><td>Definir el grupo de referencia en la etapa 1.</td></tr>
-    <tr><td>Atribuir todo al trabajo (o todo a la persona).</td><td>Ignora el Art. 5.</td><td>Revisar el Bloque C y estratificar.</td></tr>
-    <tr><td>Omitir los GES sin datos.</td><td>Oculta brechas.</td><td>Declararlos y convertirlos en prioridad de información.</td></tr>
-    <tr><td>Incluir nombres, cédulas o casos identificables.</td><td>Viola la confidencialidad (Art. 44, 45).</td><td>Solo agregados; celdas &lt; 5 protegidas.</td></tr>
-    <tr><td>Prioridades sin responsable ni plazo.</td><td>No se ejecutan y el informe del año siguiente repite lo mismo.</td><td>Sección 8 obligatoria y enlazada a otros ítems.</td></tr>
-    </tbody>
-</table>
+                <div class="fgrid">
+                    <label class="fld"><span>Conclusión del par <span class="src req">Obligatorio</span></span>
+                        <select>
+                            <option selected>Asociación con el trabajo confirmada</option>
+                            <option>Señal débil: vigilar</option>
+                            <option>Sin efecto visible (control eficaz)</option>
+                            <option>No concluyente por falta de datos</option>
+                            <option>Derivar a investigación (10.c)</option>
+                        </select></label>
+                    <label class="fld"><span>Sugerencia del sistema <span
+                                class="src calc">Calculado</span></span><output class="calc" id="sug"></output></label>
+                    <label class="fld wide"><span>Interpretación <span class="src req">Obligatorio</span> <small>Debe
+                                citar el dato de exposición y el de salud en la misma frase.</small></span>
+                        <textarea>Con ruido de 91 dB(A), por encima del VLP, la prevalencia de trauma acústico en prensas (16,5 %) es 4,8 veces la de administración (3,4 %). La diferencia se mantiene en mayores de 40 años (RP 3,4) y aparece también en menores de 40, por lo que la edad no la explica. El protector auditivo actual no es eficaz.</textarea></label>
+                </div>
+                <div class="factions"><button class="btn">Guardar</button><button class="btn primary">Pasar a
+                        priorización (F7)</button></div>
+            </div>
+        </div>
 
-<!-- ───────────────────────────────────────────── -->
-<h2 id="glosario">11. Glosario</h2>
-<table>
-    <tbody>
-    <tr><th>GES</th><td>Grupo de exposición similar: trabajadores con el mismo perfil de exposición (mismos agentes, intensidad y tiempo). Se define en 2.3.b.</td></tr>
-    <tr><th>VLP</th><td>Valor límite permisible del agente. «% del VLP» = valor medido ÷ VLP × 100.</td></tr>
-    <tr><th>Prevalencia</th><td>Proporción de trabajadores de un grupo que tienen el efecto en el período.</td></tr>
-    <tr><th>Razón de prevalencias (RP)</th><td>Cuántas veces más frecuente es el efecto en el grupo expuesto que en el de referencia.</td></tr>
-    <tr><th>Grupo de referencia</th><td>GES sin el agente analizado, usado para comparar.</td></tr>
-    <tr><th>Estratificar</th><td>Repetir la comparación por separado dentro de subgrupos (p. ej. por edad) para descartar que otro factor explique la diferencia.</td></tr>
-    <tr><th>Condiciones de trabajo</th><td>Art. 3 num. 5: locales y equipos, agentes físicos, químicos y biológicos y sus niveles, procedimientos de uso, y organización del trabajo, incluidos factores ergonómicos y psicosociales.</td></tr>
-    <tr><th>Condición de salud</th><td>Art. 3 num. 4: estado individual o colectivo de calidad de vida y bienestar del trabajador.</td></tr>
-    <tr><th>Condiciones extralaborales</th><td>Art. 3 num. 6: entorno familiar, social y económico, uso del tiempo libre, redes de apoyo, vivienda.</td></tr>
-    </tbody>
-</table>
+        <!-- F7 -->
+        <div class="fcard" id="f7">
+            <div class="fhead"><span class="fnum">F7</span>
+                <h3>Priorización del par</h3><span class="pill warn">Etapa 5 · Priorizar</span><span
+                    class="who">Ambos</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Se puntúa cada criterio de 1 a 3 (ver la matriz de la sección 6). El sistema sugiere el
+                    puntaje de los criterios que ya conoce por F2, F3 y F6; el equipo lo confirma o lo corrige.</p>
+                <table class="ftable" id="tblPri">
+                    <thead>
+                        <tr>
+                            <th>Criterio</th>
+                            <th>Dato de soporte</th>
+                            <th style="width:150px">Puntaje</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Exposición</td>
+                            <td>91 dB(A), supera el VLP (F2)</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Fuerza de asociación</td>
+                            <td>RP 4,8 (F6)</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Magnitud</td>
+                            <td>Prevalencia 16,5 % (F6)</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Gravedad del daño</td>
+                            <td>Hipoacusia: irreversible</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Trabajadores expuestos</td>
+                            <td>85 (F1)</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td>Falta de control eficaz</td>
+                            <td>Solo EPP, eficacia parcial (F2)</td>
+                            <td><select data-sc>
+                                    <option>1</option>
+                                    <option>2</option>
+                                    <option selected>3</option>
+                                </select></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:right"><b>Total</b></td>
+                            <td><output class="calc" id="pri_t"></output></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" style="text-align:right"><b>Nivel sugerido</b></td>
+                            <td><output class="calc" id="pri_l"></output></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="fgrid">
+                    <label class="fld"><span>Orden de prioridad asignado <span
+                                class="src req">Obligatorio</span></span><select>
+                            <option selected>1</option>
+                            <option>2</option>
+                            <option>3</option>
+                            <option>4</option>
+                            <option>Mantener vigilancia</option>
+                        </select></label>
+                    <label class="fld"><span>Justificación si se aparta del nivel sugerido <span
+                                class="src dig">Digitado</span></span><input
+                            placeholder="Ej.: se sube por denuncia del comité de SST"></label>
+                </div>
+                <div class="factions"><button class="btn primary">Guardar prioridad</button></div>
+            </div>
+        </div>
 
-<p class="meta" style="margin-top:40px">Los datos de los ejemplos son ficticios y solo ilustran el método. Las reglas de celdas pequeñas, los cortes de RP, la matriz de
-priorización y el calendario son recomendaciones de trabajo; no están fijados en el Acuerdo Ministerial.</p>
+        <!-- F8 -->
+        <div class="fcard" id="f8">
+            <div class="fhead"><span class="fnum">F8</span>
+                <h3>Plan de acción</h3><span class="pill warn">Etapa 5 y 7 · Planificar y trasladar</span><span
+                    class="who">Ambos</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Cada prioridad de F7 debe tener al menos una acción. Al emitir el informe, cada fila se
+                    crea automáticamente como acción en el ítem destino.</p>
+                <table class="ftable">
+                    <thead>
+                        <tr>
+                            <th>Prioridad</th>
+                            <th>Acción</th>
+                            <th>Ítem destino</th>
+                            <th>Responsable</th>
+                            <th>Plazo</th>
+                            <th>Cómo se verá el efecto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>1 · Ruido GES-01</option>
+                                </select></td>
+                            <td><input value="Encerramiento acústico de prensas 3 y 4"></td>
+                            <td><select>
+                                    <option selected>4.a Jerarquía de controles</option>
+                                    <option>10.a Mejora continua</option>
+                                    <option>2.3.f PMEE</option>
+                                    <option>8.d Salud mental</option>
+                                    <option>10.c Investigación</option>
+                                    <option>T.1 Plan anual</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Monitor SHT</option>
+                                </select></td>
+                            <td><input type="date" value="2026-06-30"></td>
+                            <td><input value="LAeq &lt; 85 dB(A) en remedición"></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>1 · Ruido GES-01</option>
+                                </select></td>
+                            <td><input value="Cambio de protector con prueba de ajuste"></td>
+                            <td><select>
+                                    <option>4.a Jerarquía de controles</option>
+                                    <option>10.a Mejora continua</option>
+                                    <option>2.3.f PMEE</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Monitor SHT</option>
+                                </select></td>
+                            <td><input type="date" value="2026-03-31"></td>
+                            <td><input value="100 % con prueba de ajuste aprobada"></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>1 · Ruido GES-01</option>
+                                </select></td>
+                            <td><input value="Ingresar los 14 casos al PMEE auditivo"></td>
+                            <td><select>
+                                    <option>4.a Jerarquía de controles</option>
+                                    <option>10.a Mejora continua</option>
+                                    <option selected>2.3.f PMEE</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Médico ocupacional</option>
+                                </select></td>
+                            <td><input type="date" value="2026-03-31"></td>
+                            <td><input value="Sin progresión en audiometría 2026"></td>
+                        </tr>
+                        <tr>
+                            <td><select class="imp">
+                                    <option>Brecha · GES-04</option>
+                                </select></td>
+                            <td><input value="Medir humos de soldadura"></td>
+                            <td><select>
+                                    <option>2.1.d Higiene del trabajo</option>
+                                </select></td>
+                            <td><select>
+                                    <option>Monitor SHT</option>
+                                </select></td>
+                            <td><input type="date" value="2026-02-28"></td>
+                            <td><input value="Medición disponible para el informe 2026"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inline-note warn">Prioridad 2 · Cargas GES-02: <b>sin acción asignada</b>. El informe no se
+                    puede emitir hasta que cada prioridad tenga al menos una acción.</div>
+                <div class="factions"><button class="btn add">+ Agregar acción</button><button
+                        class="btn primary">Guardar plan</button></div>
+            </div>
+        </div>
 
-</main>
+        <!-- F9 -->
+        <div class="fcard" id="f9">
+            <div class="fhead"><span class="fnum">F9</span>
+                <h3>Revisión y emisión del informe</h3><span class="pill warn">Etapa 6 · Emitir</span><span
+                    class="who">Ambos firman</span>
+            </div>
+            <div class="fbody">
+                <p class="hint">Las secciones no se marcan a mano: cada una se da por elaborada cuando los formularios
+                    que la alimentan cumplen su criterio mínimo (sección 7). Así el indicador 10.b.1 refleja trabajo
+                    real.</p>
+                <div class="subt">Contenidos del informe <span class="src calc">Calculado</span></div>
+                <div class="chk"><span>1. Resumen ejecutivo <small class="meta">· se genera desde F7</small></span><span
+                        class="pill ok">Completo</span></div>
+                <div class="chk"><span>2. Población y método <small class="meta">· F1</small></span><span
+                        class="pill ok">Completo</span></div>
+                <div class="chk"><span>3. Condiciones de trabajo por GES <small class="meta">· F2 de los 5
+                            GES</small></span><span class="pill ok">5 de 5 GES</span></div>
+                <div class="chk"><span>4. Condiciones de salud por GES <small class="meta">· F3 de los 5
+                            GES</small></span><span class="pill ok">5 de 5 GES</span></div>
+                <div class="chk"><span>5. Condiciones extralaborales <small class="meta">· F4 de los 5
+                            GES</small></span><span class="pill ok">5 de 5 GES</span></div>
+                <div class="chk"><span>6. Relación exposición – salud <small class="meta">· F6 de los 5
+                            pares</small></span><span class="pill ok">5 de 5 pares</span></div>
+                <div class="chk"><span>7. Prioridades de intervención <small class="meta">· F7</small></span><span
+                        class="pill ok">Completo</span></div>
+                <div class="chk"><span>8. Conclusiones y plan de acción <small class="meta">· F8</small></span><span
+                        class="pill bad">Falta acción para prioridad 2</span></div>
+                <div class="fgrid" style="margin-top:12px">
+                    <label class="fld"><span>Indicador 10.b.1 <span class="src calc">Calculado</span></span><output
+                            class="calc">7 de 8 contenidos = 87,5 %</output></label>
+                    <label class="fld"><span>Indicador 10.b.2 (propuesto) <span
+                                class="src calc">Calculado</span></span><output class="calc">3 de 4 prioridades con
+                            acción = 75 %</output></label>
+                </div>
+                <div class="subt">Firmas <span class="src req">Obligatorio</span></div>
+                <div class="fgrid">
+                    <label class="fld"><span>Monitor SHT</span><input value="Ing. Ana Torres" disabled><small>Firma
+                            pendiente: se habilita cuando los 8 contenidos estén completos.</small></label>
+                    <label class="fld"><span>Profesional de la salud</span><input
+                            value="Dr. Luis Paredes · Reg. MSP 0000-00" disabled><small>Firma pendiente.</small></label>
+                </div>
+                <div class="subt">Entrega <span class="src dig">Digitado</span></div>
+                <div class="fgrid">
+                    <label class="fld"><span>Fecha de emisión</span><input type="date" value="2026-02-27"></label>
+                    <label class="fld"><span>Destinatarios</span>
+                        <span style="font-weight:400;display:block"><label><input type="checkbox" checked
+                                    style="width:auto"> Gerencia general</label><br><label><input type="checkbox"
+                                    checked style="width:auto"> Comité o delegado de SST</label><br><label><input
+                                    type="checkbox" style="width:auto"> Representante de los
+                                trabajadores</label></span></label>
+                    <label class="fld"><span>Constancia de recepción</span><input type="file"></label>
+                </div>
+                <div class="factions"><button class="btn">Vista previa del PDF</button><button class="btn primary"
+                        disabled title="Falta completar la sección 8">Emitir informe</button></div>
+            </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="analisis">5. Cómo se analiza (con ejemplo completo)</h2>
+        <p>El análisis tiene cuatro operaciones sencillas. No requiere software estadístico; basta una hoja de cálculo.
+        </p>
+
+        <h3>5.1 Calcular la prevalencia del efecto en cada GES</h3>
+        <span class="formula">Prevalencia (%) = trabajadores del GES con el efecto ÷ trabajadores del GES evaluados ×
+            100</span>
+        <p>Se usa «trabajadores con el efecto», no «atenciones»: una persona que consultó 5 veces por lumbalgia cuenta
+            como 1.</p>
+
+        <h3>5.2 Comparar con el grupo de referencia (razón de prevalencias)</h3>
+        <span class="formula">Razón de prevalencias (RP) = prevalencia en el GES expuesto ÷ prevalencia en el grupo de
+            referencia</span>
+        <table class="tight">
+            <tr>
+                <th>RP</th>
+                <th>Lectura sugerida</th>
+            </tr>
+            <tr>
+                <td>≈ 1</td>
+                <td>El expuesto no tiene más daño que el no expuesto. La exposición no muestra efecto visible (o el
+                    control funciona).</td>
+            </tr>
+            <tr>
+                <td>1,5 – 2</td>
+                <td>Señal débil. Vigilar y revisar con más datos el próximo año.</td>
+            </tr>
+            <tr>
+                <td>&gt; 2</td>
+                <td>Señal clara. Si además la exposición supera el VLP o el riesgo es importante/intolerable, es
+                    candidata a prioridad.</td>
+            </tr>
+        </table>
+        <p>Si el grupo de referencia tiene 0 casos, la RP no se puede calcular: se informan ambas prevalencias y se
+            interpreta la diferencia directamente.</p>
+
+        <h3>5.3 Descartar explicaciones extralaborales (estratificar)</h3>
+        <p>Si el GES expuesto es mayor, fuma más o tiene más antigüedad que el de referencia, la diferencia podría
+            deberse a eso. Se repite la comparación
+            separando por el factor (por ejemplo, &lt; 40 años y ≥ 40 años). Si la RP se mantiene alta en ambos
+            estratos, la asociación con el trabajo se sostiene.</p>
+
+        <h3>5.4 Aplicar la regla de celdas pequeñas</h3>
+        <p>Regla práctica sugerida: cuando un GES tenga menos de 10 trabajadores o una celda tenga entre 1 y 4 casos, se
+            reporta «&lt; 5» o se agrupa con
+            otro GES de exposición parecida, para que no se pueda identificar a nadie. El detalle individual queda solo
+            en el expediente (Art. 39, 45).</p>
+
+        <div class="example">
+            <span class="tag">Ejemplo · Empresa ficticia, categoría V, 320 trabajadores, año 2025</span>
+
+            <p><b>Paso 1 · Matriz integrada por GES</b> (lo que se arma al juntar los bloques A, B y C):</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>GES</th>
+                        <th class="n">n</th>
+                        <th>Exposición principal (A)</th>
+                        <th>% VLP / nivel</th>
+                        <th>Efecto observado (B)</th>
+                        <th class="n">Casos</th>
+                        <th class="n">Prev.</th>
+                        <th>Extralaboral (C)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GES-01 Prensas</td>
+                        <td class="n">85</td>
+                        <td>Ruido LAeq,8h 91 dB(A)</td>
+                        <td>Supera VLP 85 dB(A); riesgo importante</td>
+                        <td>Audiometría con trauma acústico</td>
+                        <td class="n">14</td>
+                        <td class="n">16,5 %</td>
+                        <td>Edad media 41; 56 % ≥ 40 años</td>
+                    </tr>
+                    <tr>
+                        <td>GES-02 Bodega</td>
+                        <td class="n">40</td>
+                        <td>Levantamiento de cargas, índice NIOSH 2,1</td>
+                        <td>Riesgo importante</td>
+                        <td>≥ 1 atención por M54.5 lumbalgia</td>
+                        <td class="n">9</td>
+                        <td class="n">22,5 %</td>
+                        <td>Edad media 34; 20 % IMC ≥ 30</td>
+                    </tr>
+                    <tr>
+                        <td>GES-03 Pintura</td>
+                        <td class="n">22</td>
+                        <td>Tolueno + xileno (índice de mezcla)</td>
+                        <td>35 % del VLP; moderado</td>
+                        <td>Pruebas hepáticas alteradas</td>
+                        <td class="n">&lt; 5</td>
+                        <td class="n">—</td>
+                        <td>Edad media 38</td>
+                    </tr>
+                    <tr>
+                        <td>GES-04 Mantenimiento</td>
+                        <td class="n">33</td>
+                        <td>Ruido 84 dB(A), soldadura</td>
+                        <td>Sin medición de humos 2025</td>
+                        <td>Espirometría</td>
+                        <td class="n">—</td>
+                        <td class="n">—</td>
+                        <td>18 % fumadores</td>
+                    </tr>
+                    <tr>
+                        <td>GES-05 Administración <i>(referencia)</i></td>
+                        <td class="n">60</td>
+                        <td>Psicosocial: carga de trabajo</td>
+                        <td>38 % en riesgo alto (FPSICO)</td>
+                        <td>Audiometría con trauma acústico (evaluados 58)</td>
+                        <td class="n">2</td>
+                        <td class="n">3,4 %</td>
+                        <td>Edad media 39</td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>≥ 1 atención por lumbalgia</td>
+                        <td class="n">4</td>
+                        <td class="n">6,7 %</td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>≥ 1 atención por F41/F43</td>
+                        <td class="n">6</td>
+                        <td class="n">10,0 %</td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><b>Paso 2 · Razones de prevalencia</b></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Par exposición → efecto</th>
+                        <th>Expuesto</th>
+                        <th>Referencia</th>
+                        <th class="n">RP</th>
+                        <th>Lectura</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ruido → hipoacusia</td>
+                        <td>GES-01: 14/85 = 16,5 %</td>
+                        <td>GES-05: 2/58 = 3,4 %</td>
+                        <td class="n">4,8</td>
+                        <td>Señal clara, y la exposición supera el VLP.</td>
+                    </tr>
+                    <tr>
+                        <td>Cargas → lumbalgia</td>
+                        <td>GES-02: 9/40 = 22,5 %</td>
+                        <td>GES-05: 4/60 = 6,7 %</td>
+                        <td class="n">3,4</td>
+                        <td>Señal clara; 64 días perdidos en el GES.</td>
+                    </tr>
+                    <tr>
+                        <td>Solventes → efecto hepático</td>
+                        <td>GES-03: &lt; 5 casos</td>
+                        <td>—</td>
+                        <td class="n">—</td>
+                        <td>Exposición bajo el VLP y pocos casos: control eficaz; mantener vigilancia.</td>
+                    </tr>
+                    <tr>
+                        <td>Humos de soldadura → respiratorio</td>
+                        <td>GES-04: sin medición</td>
+                        <td>—</td>
+                        <td class="n">—</td>
+                        <td>No se puede concluir: falta el dato de exposición.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p><b>Paso 3 · Estratificar por edad (ruido)</b>, porque el GES-01 es mayor que la referencia:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Estrato</th>
+                        <th>GES-01 Prensas</th>
+                        <th>GES-05 Administración</th>
+                        <th class="n">RP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>&lt; 40 años</td>
+                        <td>3/37 = 8,1 %</td>
+                        <td>0/28 = 0 %</td>
+                        <td class="n">no calculable</td>
+                    </tr>
+                    <tr>
+                        <td>≥ 40 años</td>
+                        <td>11/48 = 22,9 %</td>
+                        <td>2/30 = 6,7 %</td>
+                        <td class="n">3,4</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>La diferencia se mantiene en ambos grupos de edad: la edad no explica el exceso de hipoacusia. La
+                asociación con el ruido se sostiene.</p>
+
+            <p><b>Paso 4 · Redacción de la conclusión</b> (así debe quedar escrita en el informe):</p>
+            <div class="box">
+                <p>«En el GES-01 Prensas (85 trabajadores), con exposición a ruido de 91 dB(A) que supera el VLP, la
+                    prevalencia de trauma acústico en audiometría fue
+                    de 16,5 %, 4,8 veces la del grupo administrativo no expuesto (3,4 %). La diferencia persiste al
+                    separar por edad (RP 3,4 en mayores de 40 años), por lo
+                    que se atribuye a la exposición laboral. Los protectores auditivos actuales no están siendo eficaces
+                    (2.1.b). Se considera <b>prioridad 1</b>.»</p>
+            </div>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="priorizacion">6. Cómo se definen las prioridades</h2>
+        <p>«Concluir prioridades» necesita un criterio común, si no, cada año se prioriza por intuición. Se sugiere
+            puntuar cada par exposición → efecto con
+            seis criterios de 1 a 3 y ordenar por el total:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Criterio</th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Exposición (A)</td>
+                    <td>&lt; 50 % VLP / riesgo bajo</td>
+                    <td>50–100 % VLP / moderado</td>
+                    <td>&gt; VLP / importante o intolerable</td>
+                </tr>
+                <tr>
+                    <td>Fuerza de asociación (RP)</td>
+                    <td>&lt; 1,5</td>
+                    <td>1,5 – 2</td>
+                    <td>&gt; 2</td>
+                </tr>
+                <tr>
+                    <td>Magnitud (prevalencia en el GES)</td>
+                    <td>&lt; 5 %</td>
+                    <td>5 – 15 %</td>
+                    <td>&gt; 15 %</td>
+                </tr>
+                <tr>
+                    <td>Gravedad del daño</td>
+                    <td>Reversible y leve</td>
+                    <td>Reversible con ausentismo</td>
+                    <td>Irreversible o invalidante</td>
+                </tr>
+                <tr>
+                    <td>Trabajadores expuestos</td>
+                    <td>&lt; 10</td>
+                    <td>10 – 50</td>
+                    <td>&gt; 50</td>
+                </tr>
+                <tr>
+                    <td>Falta de control eficaz</td>
+                    <td>Control eficaz</td>
+                    <td>Parcial</td>
+                    <td>Sin control o solo EPP ineficaz</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="example">
+            <span class="tag">Ejemplo · Priorización 2025</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Par</th>
+                        <th class="n">Expos.</th>
+                        <th class="n">RP</th>
+                        <th class="n">Magn.</th>
+                        <th class="n">Grav.</th>
+                        <th class="n">Expuestos</th>
+                        <th class="n">Control</th>
+                        <th class="n">Total</th>
+                        <th>Prioridad</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ruido → hipoacusia (GES-01)</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n"><b>18</b></td>
+                        <td>1</td>
+                    </tr>
+                    <tr>
+                        <td>Cargas → lumbalgia (GES-02)</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n">2</td>
+                        <td class="n">2</td>
+                        <td class="n">2</td>
+                        <td class="n"><b>15</b></td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Psicosocial → ansiedad (GES-05)*</td>
+                        <td class="n">3</td>
+                        <td class="n">—</td>
+                        <td class="n">2</td>
+                        <td class="n">2</td>
+                        <td class="n">3</td>
+                        <td class="n">3</td>
+                        <td class="n"><b>13</b></td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Humos → respiratorio (GES-04)</td>
+                        <td colspan="7">Sin dato de exposición → acción inmediata: medir</td>
+                        <td>Brecha de información</td>
+                    </tr>
+                    <tr>
+                        <td>Solventes → hepático (GES-03)</td>
+                        <td class="n">2</td>
+                        <td class="n">1</td>
+                        <td class="n">1</td>
+                        <td class="n">3</td>
+                        <td class="n">2</td>
+                        <td class="n">1</td>
+                        <td class="n"><b>10</b></td>
+                        <td>Mantener</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="meta">* Administración es la referencia para agentes físicos y de carga, pero tiene su propia
+                exposición psicosocial. Para ese par se necesita otro grupo de comparación (por ejemplo, el promedio de
+                la empresa) o derivarlo a 10.c.</p>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="formato">7. Formato del informe</h2>
+        <p>Documento PDF firmado, de 8 a 15 páginas más anexos en hoja de cálculo. Estructura recomendada, con lo mínimo
+            que debe contener cada sección
+            para darse por elaborada:</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Sección</th>
+                    <th>Contenido mínimo (criterio verificable)</th>
+                    <th>Extensión</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Portada</td>
+                    <td>Empresa, categoría, período, fecha de corte, elaborado por (monitor + profesional de la salud),
+                        destinatarios.</td>
+                    <td>1 pág.</td>
+                </tr>
+                <tr>
+                    <td>1. Resumen ejecutivo</td>
+                    <td>Las 3 a 5 prioridades en una frase cada una, con cifra. Debe poder leerlo el gerente sin leer el
+                        resto.</td>
+                    <td>½ pág.</td>
+                </tr>
+                <tr>
+                    <td>2. Población y método</td>
+                    <td>Lista de GES con n; grupo de referencia; fuentes usadas (ítems del SISAT); cobertura de
+                        evaluaciones (%); limitaciones (datos faltantes).</td>
+                    <td>1 pág.</td>
+                </tr>
+                <tr>
+                    <td>3. Condiciones de trabajo por GES</td>
+                    <td>Para <b>cada</b> GES: peligros significativos, mediciones con % VLP, controles y su eficacia.
+                        GES sin medición declarados.</td>
+                    <td>2–3 pág.</td>
+                </tr>
+                <tr>
+                    <td>4. Condiciones de salud por GES</td>
+                    <td>Para <b>cada</b> GES: cobertura, hallazgos de exámenes dirigidos, morbilidad, ausentismo, AT,
+                        EP. Solo datos agregados.</td>
+                    <td>2–3 pág.</td>
+                </tr>
+                <tr>
+                    <td>5. Condiciones extralaborales</td>
+                    <td>Perfil por GES (edad, sexo, antigüedad, hábitos, comorbilidades) y cuáles se usaron para
+                        estratificar.</td>
+                    <td>1 pág.</td>
+                </tr>
+                <tr>
+                    <td>6. Relación exposición – salud</td>
+                    <td>Tabla de pares exposición → efecto con prevalencias y RP; estratificación cuando corresponda;
+                        interpretación de cada par.</td>
+                    <td>2 pág.</td>
+                </tr>
+                <tr>
+                    <td>7. Prioridades de intervención</td>
+                    <td>Matriz de priorización completa y lista ordenada. Brechas de información incluidas.</td>
+                    <td>1 pág.</td>
+                </tr>
+                <tr>
+                    <td>8. Conclusiones y plan de acción</td>
+                    <td>Cada prioridad con: acción, ítem del SISAT que la ejecuta, responsable, plazo, indicador de
+                        seguimiento.</td>
+                    <td>1 pág.</td>
+                </tr>
+                <tr>
+                    <td>Firmas</td>
+                    <td>Monitor SHT y profesional de la salud (no es sección de contenido, es condición de emisión).
+                    </td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>Anexos</td>
+                    <td>Hoja de cálculo con la matriz integrada y los cálculos; ninguna lista nominal de trabajadores.
+                    </td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="example">
+            <span class="tag">Ejemplo · Sección 8, plan de acción</span>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Prioridad</th>
+                        <th>Acción</th>
+                        <th>Se ejecuta en</th>
+                        <th>Responsable</th>
+                        <th>Plazo</th>
+                        <th>Cómo se verá el efecto</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 · Ruido GES-01</td>
+                        <td>Encerramiento acústico de prensas 3 y 4; cambio de protector auditivo con prueba de ajuste.
+                        </td>
+                        <td>4.a / 2.1.b</td>
+                        <td>Monitor SHT</td>
+                        <td>30/06/2026</td>
+                        <td>LAeq &lt; 85 dB(A) en remedición; sin nuevos casos en audiometría 2026.</td>
+                    </tr>
+                    <tr>
+                        <td>1 · Ruido GES-01</td>
+                        <td>Incluir a los 14 casos en PMEE auditivo.</td>
+                        <td>2.3.f</td>
+                        <td>Médico ocupacional</td>
+                        <td>31/03/2026</td>
+                        <td>100 % con audiometría de control.</td>
+                    </tr>
+                    <tr>
+                        <td>2 · Cargas GES-02</td>
+                        <td>Ayudas mecánicas (transpaleta eléctrica), rediseño de pesos por bulto, pausas activas.</td>
+                        <td>4.a / 10.a</td>
+                        <td>Monitor SHT</td>
+                        <td>31/08/2026</td>
+                        <td>Índice NIOSH &lt; 1; prevalencia de lumbalgia &lt; 10 %.</td>
+                    </tr>
+                    <tr>
+                        <td>3 · Psicosocial GES-05</td>
+                        <td>Intervención de carga de trabajo; programa de salud mental.</td>
+                        <td>8.d</td>
+                        <td>Psicólogo</td>
+                        <td>30/09/2026</td>
+                        <td>Riesgo alto &lt; 20 % en reevaluación.</td>
+                    </tr>
+                    <tr>
+                        <td>Brecha · GES-04</td>
+                        <td>Medir humos de soldadura.</td>
+                        <td>2.1.d</td>
+                        <td>Monitor SHT</td>
+                        <td>28/02/2026</td>
+                        <td>Medición disponible para el informe 2026.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="avance">8. Cómo avanzar en el ítem paso a paso</h2>
+        <p>En lugar de cinco casillas, el ítem avanza por <b>etapas</b>. Cada etapa tiene quién la hace, qué deja como
+            evidencia y qué la da por terminada.
+            Los meses son una sugerencia que permite que las prioridades alimenten el Plan Anual (T.1) y el reporte a la
+            Autoridad Sanitaria (T.3).</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Etapa</th>
+                    <th>Quién</th>
+                    <th>Cuándo (sugerido)</th>
+                    <th>Qué se hace</th>
+                    <th>Se da por terminada cuando…</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1</td>
+                    <td>Preparar</td>
+                    <td>Ambos</td>
+                    <td>Primera semana de enero</td>
+                    <td>Fijar período, fecha de corte, lista de GES y grupo de referencia; revisar la tabla de pares
+                        exposición → efecto.</td>
+                    <td>Bloque 0 y Bloque D completos.</td>
+                </tr>
+                <tr>
+                    <td>2</td>
+                    <td>Reunir condiciones de trabajo</td>
+                    <td>Monitor</td>
+                    <td>Enero</td>
+                    <td>Llenar el Bloque A desde 2.1.a, 2.1.d, 2.1.b, 2.1.c, 2.3.c.</td>
+                    <td>Todos los GES tienen exposición o la leyenda «sin medición».</td>
+                </tr>
+                <tr>
+                    <td>3</td>
+                    <td>Reunir condiciones de salud</td>
+                    <td>Prof. salud</td>
+                    <td>Enero</td>
+                    <td>Llenar los Bloques B y C desde 2.2.x, 9.b, 9.d, 9.e, 2.3.f; agrupar CIE-10.</td>
+                    <td>Todos los GES tienen cobertura y hallazgos; celdas pequeñas protegidas.</td>
+                </tr>
+                <tr>
+                    <td>4</td>
+                    <td>Cruzar y analizar</td>
+                    <td>Ambos, en reunión</td>
+                    <td>Primera quincena de febrero</td>
+                    <td>Calcular prevalencias y RP, estratificar cuando corresponda, interpretar cada par.</td>
+                    <td>Cada par tiene una conclusión escrita (incluso «sin efecto»).</td>
+                </tr>
+                <tr>
+                    <td>5</td>
+                    <td>Priorizar y planificar</td>
+                    <td>Ambos</td>
+                    <td>Febrero</td>
+                    <td>Puntuar la matriz y redactar el plan de acción.</td>
+                    <td>Cada prioridad tiene acción, ítem destino, responsable y plazo.</td>
+                </tr>
+                <tr>
+                    <td>6</td>
+                    <td>Emitir</td>
+                    <td>Ambos</td>
+                    <td>Hasta fin de febrero</td>
+                    <td>Firmar y entregar a la gerencia y al comité/delegado de SST.</td>
+                    <td>PDF firmado + constancia de recepción cargados.</td>
+                </tr>
+                <tr>
+                    <td>7</td>
+                    <td>Trasladar</td>
+                    <td>Ambos</td>
+                    <td>Marzo</td>
+                    <td>Crear las acciones en 10.a, 4.a, 2.3.f, 8.d o T.1 según corresponda; derivar a 10.c lo que
+                        requiera investigación.</td>
+                    <td>Todas las prioridades enlazadas a una acción.</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="box ok">
+            <p><b>Formularios por etapa:</b> 1 → <a href="#f1">F1</a> y <a href="#f5">F5</a> · 2 → <a href="#f2">F2</a>
+                · 3 → <a href="#f3">F3</a> y <a href="#f4">F4</a> · 4 → <a href="#f6">F6</a> · 5 → <a href="#f7">F7</a>
+                y <a href="#f8">F8</a> · 6 → <a href="#f9">F9</a> · 7 → <a href="#f8">F8</a> (las acciones se crean en
+                el ítem destino).</p>
+        </div>
+        <div class="box">
+            <p><b>Al año siguiente</b>, la sección 2 del nuevo informe debe empezar revisando el plan de acción
+                anterior: ¿se hizo la acción? ¿bajó la
+                prevalencia o la exposición? Así 10.b se convierte en un ciclo y no en un documento suelto. (La
+                tendencia en el tiempo de los indicadores se
+                detalla en 10.d; aquí basta con verificar las prioridades del año anterior.)</p>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="indicador">9. Cómo se mide el indicador</h2>
+        <p>La ficha actual es: <b>10.b.1 · % de contenidos del informe integrado anual</b> = contenidos elaborados ÷
+            contenidos exigidos (5) × 100, meta 100 %.</p>
+        <p>Correcciones propuestas para que el número refleje trabajo real:</p>
+        <ol>
+            <li><b>Cambiar los contenidos exigidos a los 8 de la sección 7</b> (secciones 1 a 8), sin contar la firma.
+                La firma pasa a ser condición para emitir.</li>
+            <li><b>Un contenido cuenta como «elaborado» solo si cumple su criterio mínimo</b> (columna «Contenido
+                mínimo» de la sección 7), no porque alguien marcó la casilla.</li>
+            <li><b>Alinear el cálculo de la pantalla con la ficha.</b> Hoy la pantalla mide informes emitidos a tiempo.
+                Si se quiere medir también la oportunidad, que sea un indicador aparte.</li>
+            <li><b>Opcional, indicador de efecto:</b>
+                <code>10.b.2 · % de prioridades del informe con acción registrada</code> = prioridades con acción
+                enlazada en 10.a / 4.a / 2.3.f / 8.d / T.1 ÷ prioridades definidas × 100, meta 100 %. Mide que el
+                informe sirvió para algo.</li>
+        </ol>
+        <div class="example">
+            <span class="tag">Ejemplo de cálculo</span>
+            <p>Informe 2025 con secciones 1 a 7 completas y la sección 8 con plan de acción para 3 de las 4 prioridades
+                (criterio no cumplido):</p>
+            <span class="formula">10.b.1 = 7 ÷ 8 × 100 = 87,5 % → no cumple la meta de 100 %; no se puede emitir.</span>
+            <p>Después de completar la acción faltante y emitir:</p>
+            <span class="formula">10.b.1 = 8 ÷ 8 × 100 = 100 % 10.b.2 = 4 ÷ 4 × 100 = 100 %</span>
+        </div>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="errores">10. Errores frecuentes</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Error</th>
+                    <th>Por qué está mal</th>
+                    <th>Qué hacer</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pegar el informe de higiene y el informe epidemiológico uno detrás del otro.</td>
+                    <td>No hay cruce; es 2.1.d + 2.3.h, no 10.b.</td>
+                    <td>Cada conclusión debe citar un dato de exposición y uno de salud en la misma frase.</td>
+                </tr>
+                <tr>
+                    <td>Contar atenciones en vez de personas.</td>
+                    <td>Un trabajador con muchas consultas infla la prevalencia.</td>
+                    <td>Contar trabajadores con ≥ 1 atención por el diagnóstico.</td>
+                </tr>
+                <tr>
+                    <td>Analizar por área.</td>
+                    <td>Mezcla expuestos con no expuestos y diluye la señal.</td>
+                    <td>Analizar por GES.</td>
+                </tr>
+                <tr>
+                    <td>No tener grupo de comparación.</td>
+                    <td>Un 16 % de hipoacusia no dice nada si no se sabe cuánto hay en no expuestos.</td>
+                    <td>Definir el grupo de referencia en la etapa 1.</td>
+                </tr>
+                <tr>
+                    <td>Atribuir todo al trabajo (o todo a la persona).</td>
+                    <td>Ignora el Art. 5.</td>
+                    <td>Revisar el Bloque C y estratificar.</td>
+                </tr>
+                <tr>
+                    <td>Omitir los GES sin datos.</td>
+                    <td>Oculta brechas.</td>
+                    <td>Declararlos y convertirlos en prioridad de información.</td>
+                </tr>
+                <tr>
+                    <td>Incluir nombres, cédulas o casos identificables.</td>
+                    <td>Viola la confidencialidad (Art. 44, 45).</td>
+                    <td>Solo agregados; celdas &lt; 5 protegidas.</td>
+                </tr>
+                <tr>
+                    <td>Prioridades sin responsable ni plazo.</td>
+                    <td>No se ejecutan y el informe del año siguiente repite lo mismo.</td>
+                    <td>Sección 8 obligatoria y enlazada a otros ítems.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- ───────────────────────────────────────────── -->
+        <h2 id="glosario">11. Glosario</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <th>GES</th>
+                    <td>Grupo de exposición similar: trabajadores con el mismo perfil de exposición (mismos agentes,
+                        intensidad y tiempo). Se define en 2.3.b.</td>
+                </tr>
+                <tr>
+                    <th>VLP</th>
+                    <td>Valor límite permisible del agente. «% del VLP» = valor medido ÷ VLP × 100.</td>
+                </tr>
+                <tr>
+                    <th>Prevalencia</th>
+                    <td>Proporción de trabajadores de un grupo que tienen el efecto en el período.</td>
+                </tr>
+                <tr>
+                    <th>Razón de prevalencias (RP)</th>
+                    <td>Cuántas veces más frecuente es el efecto en el grupo expuesto que en el de referencia.</td>
+                </tr>
+                <tr>
+                    <th>Grupo de referencia</th>
+                    <td>GES sin el agente analizado, usado para comparar.</td>
+                </tr>
+                <tr>
+                    <th>Estratificar</th>
+                    <td>Repetir la comparación por separado dentro de subgrupos (p. ej. por edad) para descartar que
+                        otro factor explique la diferencia.</td>
+                </tr>
+                <tr>
+                    <th>Condiciones de trabajo</th>
+                    <td>Art. 3 num. 5: locales y equipos, agentes físicos, químicos y biológicos y sus niveles,
+                        procedimientos de uso, y organización del trabajo, incluidos factores ergonómicos y
+                        psicosociales.</td>
+                </tr>
+                <tr>
+                    <th>Condición de salud</th>
+                    <td>Art. 3 num. 4: estado individual o colectivo de calidad de vida y bienestar del trabajador.</td>
+                </tr>
+                <tr>
+                    <th>Condiciones extralaborales</th>
+                    <td>Art. 3 num. 6: entorno familiar, social y económico, uso del tiempo libre, redes de apoyo,
+                        vivienda.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p class="meta" style="margin-top:40px">Los datos de los ejemplos son ficticios y solo ilustran el método. Las
+            reglas de celdas pequeñas, los cortes de RP, la matriz de
+            priorización y el calendario son recomendaciones de trabajo; no están fijados en el Acuerdo Ministerial.</p>
+
+    </main>
+    <script>
+        (function () {
+            const $ = (s, r) => (r || document).querySelector(s);
+            const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+            const num = (el) => parseFloat(String(el.value).replace(',', '.'));
+            const f1 = (n) => n.toLocaleString('es-EC', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+            const prot = (c) => c >= 1 && c <= 4;
+
+            function calc() {
+                // F2 · mediciones
+                $$('#tblMed tbody tr').forEach((tr) => {
+                    const v = num($('[data-v]', tr)), l = num($('[data-l]', tr)), u = $('[data-u]', tr).value.toLowerCase();
+                    const isDb = u.includes('db');
+                    const ratio = v / l;
+                    $('[data-p]', tr).textContent = isNaN(ratio) ? '—' : isDb ? 'n/a (dB)' : f1(ratio * 100) + ' %';
+                    $('[data-s]', tr).textContent = isNaN(ratio) ? '—' : ratio > 1 ? 'Supera el VLP' : (!isDb && ratio >= 0.5) ? '50–100 % del VLP' : 'Bajo el VLP';
+                });
+                // F3 · cobertura, exámenes, morbilidad
+                const n = num($('#h_n')), ev = num($('#h_ev'));
+                $('#h_cov').textContent = n ? f1((ev / n) * 100) + ' %' : '—';
+                $$('#tblEx tbody tr').forEach((tr) => {
+                    const c = num($('[data-c]', tr)), d = num($('[data-d]', tr));
+                    $('[data-r]', tr).textContent = prot(c) ? '< 5 (protegido)' : d ? f1((c / d) * 100) + ' %' : '—';
+                });
+                $$('#tblMorb tbody tr').forEach((tr) => {
+                    const c = num($('[data-c]', tr));
+                    $('[data-r]', tr).textContent = prot(c) ? '< 5 (protegido)' : n ? f1((c / n) * 100) + ' %' : '—';
+                });
+                // F6 · prevalencias y RP
+                const pe = num($('#e_c')) / num($('#e_d')), pr = num($('#r_c')) / num($('#r_d'));
+                $('#e_p').textContent = isNaN(pe) ? '—' : f1(pe * 100) + ' %';
+                $('#r_p').textContent = isNaN(pr) ? '—' : f1(pr * 100) + ' %';
+                const rp = pe / pr;
+                $('#rp').textContent = pr > 0 && isFinite(rp) ? f1(rp) : 'No calculable (referencia sin casos)';
+                $('#sug').textContent = !(pr > 0) ? 'Comparar prevalencias directamente' : rp > 2 ? 'Señal clara: candidata a prioridad' : rp >= 1.5 ? 'Señal débil: vigilar' : 'Sin efecto visible';
+                $$('#tblStrat tbody tr').forEach((tr) => {
+                    const a = num($('[data-ec]', tr)) / num($('[data-ed]', tr)), b = num($('[data-rc]', tr)) / num($('[data-rd]', tr));
+                    $('[data-srp]', tr).textContent = b > 0 ? f1(a / b) : 'No calculable · ' + f1(a * 100) + ' % vs ' + f1(b * 100) + ' %';
+                });
+                // F7 · priorización
+                const t = $$('#tblPri [data-sc]').reduce((s, el) => s + Number(el.value), 0);
+                $('#pri_t').textContent = t + ' de 18';
+                $('#pri_l').textContent = t >= 15 ? 'Alta (prioridad 1 o 2)' : t >= 12 ? 'Media' : 'Mantener vigilancia';
+            }
+            document.addEventListener('input', calc);
+            document.addEventListener('change', calc);
+            $$('.btn').forEach((b) => b.addEventListener('click', (e) => e.preventDefault()));
+            calc();
+        })();
+    </script>
 </body>
+
 </html>
