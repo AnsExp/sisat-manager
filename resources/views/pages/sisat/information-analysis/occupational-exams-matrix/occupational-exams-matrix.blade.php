@@ -10,15 +10,11 @@
 
     <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
 
-    <livewire:items-step.store addText="Agregar puesto" modal="add-workspace" submit="store">
-        <flux:select wire:model="data.workspace">
-            <flux:select.option value>Seleccione una opcion...</flux:select.option>
-            @foreach($workspaces as $workspace)
-            <flux:select.option value="{{ $workspace->id }}">{{ $workspace->name }}</flux:select.option>
-            @endforeach
-        </flux:select>
-    </livewire:items-step.store>
-
-    <livewire:items-step.table :steps="$steps" :company="$company" :activity="$activity" />
+    <livewire:items-step.table :steps="$steps" :company="$company" :activity="$activity" label="Puesto">
+        @foreach ($workspaces as $workspace)
+            <livewire:items-step.table.row :display="$workspace->name" :item-id="$workspace->id"
+                :steps="$steps" :key="$workspace->id" />
+        @endforeach
+    </livewire:items-step.table>
 
 </div>

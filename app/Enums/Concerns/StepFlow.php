@@ -2,6 +2,9 @@
 
 namespace App\Enums\Concerns;
 
+/**
+ * @property string $value
+ */
 interface StepFlow
 {
     public function label(): string;
