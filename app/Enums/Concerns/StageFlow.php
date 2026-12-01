@@ -3,15 +3,27 @@
 namespace App\Enums\Concerns;
 
 /**
- * Flujo lineal de etapas para enums de estado.
+ * Flujo lineal de etapas para enums de estado. Implementa StepFlow salvo label()
+ * y pluralLabel(); el enum que lo usa debe declarar `implements StepFlow`.
  *
  * El orden en que se declaran los casos del enum es el orden del flujo.
- * Lo usan los tableros por etapas (revisión de datos, gestión del cambio…), donde
- * cada registro guarda su etapa actual en results.status y los datos de cada etapa
- * alcanzada en results.stages.{etapa}.
+ * Cada registro guarda su etapa actual en results.status y los datos de cada
+ * etapa alcanzada en results.stages.{etapa}.
  */
 trait StageFlow
 {
+    public function first(): self
+    {
+        return self::cases()[0];
+    }
+
+    public function last(): self
+    {
+        $cases = self::cases();
+
+        return end($cases);
+    }
+
     /**
      * Etapa siguiente, o null si esta es la última.
      */

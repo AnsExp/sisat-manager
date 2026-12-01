@@ -15,6 +15,15 @@ class ModuleChecker
     /** @var array<int|string, Collection<int, SisatActivity>> */
     private static array $moduleCache = [];
 
+    /**
+     * Vacía la caché estática (pruebas o procesos de larga duración).
+     */
+    public static function flush(): void
+    {
+        self::$activityCache = [];
+        self::$moduleCache = [];
+    }
+
     public static function checkActivity(Company $company, SisatActivity $activity): bool
     {
         $companyKey = $company->getKey();

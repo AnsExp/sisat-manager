@@ -3,6 +3,7 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
 /**
  * Pasos de un ítem de protección (EPP o protección colectiva) en la evaluación de
@@ -12,7 +13,7 @@ use App\Enums\Concerns\StageFlow;
  * Un paso solo puede marcarse si el anterior está marcado, y un ítem cuenta como
  * evaluado y vigente (indicador 2.1.b.1) cuando alcanza el último paso.
  */
-enum PpeEfficiencyEvaluationStep: string
+enum PpeEfficiencyEvaluationStep: string implements StepFlow
 {
     use StageFlow;
 

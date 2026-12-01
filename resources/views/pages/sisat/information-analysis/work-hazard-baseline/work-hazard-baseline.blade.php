@@ -1,35 +1,38 @@
-@use('App\Enums\WorkHazardBaselineStep')
-
 @php
     /**
      * @var App\Models\Company $company
      * @var App\Models\SisatModule $module
      * @var App\Models\SisatActivity $activity
      */
-    $totals = $this->stepTotals;
-    $positions = $this->totalPositions;
+    $steps = $this->steps();
+    $columns = count($steps::cases()) + 2;
 @endphp
 
 <div class="space-y-6">
     <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
 
-    {{-- Puestos que alcanzaron cada paso (acumulado) sobre el total de puestos --}}
-    <div class="flex flex-wrap gap-6 text-sm">
-        <div>
-            <span class="text-zinc-500 dark:text-zinc-400">Puestos</span>
-            <span class="font-semibold">{{ $positions }}</span>
-        </div>
-        @foreach (WorkHazardBaselineStep::cases() as $step)
-            <div>
-                <span class="text-zinc-500 dark:text-zinc-400">{{ $step->pluralLabel() }}</span>
-                <span class="font-semibold">{{ $totals[$step->value] }}</span>
-                @if ($positions > 0)
-                    <span class="text-xs text-zinc-500">({{ round($totals[$step->value] / $positions * 100) }} %)</span>
-                @endif
-            </div>
-        @endforeach
-    </div>
+    <x-items-step.summary :steps="$steps" :totals="$this->totals" label="Puestos" />
 
-    <livewire:pages::sisat.information-analysis.work-hazard-baseline.table-positions :company="$company"
-        :activity="$activity" />
+    <x-items-step.table :steps="$steps" label="Puesto">
+        @forelse ($this->workspaces as $workspace)
+            <flux:table.row wire:key="workspace-{{ $workspace->id }}">
+                <flux:table.cell class="text-lg font-bold" colspan="{{ $columns }}">
+                    {{ $workspace->name }}
+                </flux:table.cell>
+            </flux:table.row>
+
+            @forelse ($workspace->positions as $position)
+                <livewire:items-step.table.row :record="$this->records[$position->id]" :steps="$steps"
+                    :display="$position->name" :key="'position-' . $position->id" />
+            @empty
+                <flux:table.row wire:key="workspace-{{ $workspace->id }}-empty">
+                    <flux:table.cell colspan="{{ $columns }}" class="text-zinc-500">Sin puestos registrados en esta área.</flux:table.cell>
+                </flux:table.row>
+            @endforelse
+        @empty
+            <flux:table.row>
+                <flux:table.cell colspan="{{ $columns }}" class="text-zinc-500">La empresa no tiene áreas ni puestos registrados.</flux:table.cell>
+            </flux:table.row>
+        @endforelse
+    </x-items-step.table>
 </div>

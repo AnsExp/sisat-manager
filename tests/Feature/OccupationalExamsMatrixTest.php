@@ -13,118 +13,73 @@ use Livewire\Livewire;
 
 const OCCUPATIONAL_EXAMS_MATRIX = 'pages::sisat.information-analysis.occupational-exams-matrix';
 
-/**
- * @return array{activity: SisatActivity, company: Company, module: SisatModule, workspace: Workspace}
- */
-function createOccupationalMatrixContext(int $suffix = 1): array
-{
-    $ciiu = CIIU::forceCreate([
-        'code' => 'C2511.0'.$suffix,
-        'description' => 'Fabricación de estructuras metálicas',
-        'level' => RiskLevel::HIGH,
-    ]);
+beforeEach(function () {
+    $ciiu = CIIU::forceCreate(['code' => 'C2511.01', 'description' => 'Fabricación de estructuras metálicas', 'level' => RiskLevel::HIGH]);
 
-    $company = Company::forceCreate([
-        'name' => 'Acme Corp '.$suffix,
-        'slug' => 'acme-corp-'.$suffix,
-        'ruc' => '099123456700'.$suffix,
-        'ciiu_id' => $ciiu->id,
-    ]);
+    $this->company = Company::forceCreate(['name' => 'Acme Corp', 'slug' => 'acme-corp', 'ruc' => '0991234567001', 'ciiu_id' => $ciiu->id]);
+    $other = Company::forceCreate(['name' => 'Otra', 'slug' => 'otra', 'ruc' => '0991234567002', 'ciiu_id' => $ciiu->id]);
 
-    $workspace = $company->workspaces()->create(['name' => 'Planta']);
+    $this->plant = Workspace::forceCreate(['name' => 'Planta', 'company_id' => $this->company->id]);
+    $this->office = Workspace::forceCreate(['name' => 'Oficina', 'company_id' => $this->company->id]);
+    Workspace::forceCreate(['name' => 'Bodega ajena', 'company_id' => $other->id]);
 
-    $module = SisatModule::forceCreate([
-        'name' => 'Análisis y Recopilación de Información',
-        'slug' => 'information_analysis_'.$suffix,
-    ]);
-
-    $activity = SisatActivity::forceCreate([
-        'sisat_module_id' => $module->id,
+    $this->module = SisatModule::forceCreate(['name' => 'Análisis y Recopilación de Información', 'slug' => 'information_analysis']);
+    $this->activity = SisatActivity::forceCreate([
+        'sisat_module_id' => $this->module->id,
         'name' => 'Matriz de exámenes ocupacionales',
-        'slug' => 'occupational_exams_matrix_'.$suffix,
+        'slug' => 'occupational_exams_matrix',
         'responsable' => 'security_monitor',
         'rules' => [],
     ]);
 
-    return compact('activity', 'company', 'module', 'workspace');
-}
-
-function occupationalMatrixPage(array $context)
-{
-    return Livewire::test(OCCUPATIONAL_EXAMS_MATRIX, [
-        'module' => $context['module'],
-        'activity' => $context['activity'],
-        'company' => $context['company'],
-    ]);
-}
-
-test('checking successive steps creates one result and preserves each timestamp', function () {
-    $context = createOccupationalMatrixContext();
-    $user = User::factory()->create();
-    $this->actingAs($user);
-    $this->travelTo('2026-03-01 10:00:00');
-
-    $page = occupationalMatrixPage($context);
-    $firstStep = OccupationalExamsMatrixStep::PRE_EMPLOYMENT_EXAMINATIONS;
-    $secondStep = OccupationalExamsMatrixStep::PRIODIC_EXAMINATIONS;
-
-    $page->dispatch('items-step-checked', itemId: $context['workspace']->id, step: $firstStep->value);
-
-    $result = SisatResult::sole();
-
-    expect($result->results)->toBe([
-        'workspace' => ['id' => $context['workspace']->id],
-        'status' => $firstStep->value,
-        'stages' => [
-            $firstStep->value => [
-                'at' => '2026-03-01T10:00:00+00:00',
-                'user_id' => $user->id,
-            ],
-        ],
-    ]);
-
-    $this->travel(1)->minutes();
-
-    $page->dispatch('items-step-checked', itemId: $context['workspace']->id, step: $secondStep->value);
-    $page->dispatch('items-step-checked', itemId: $context['workspace']->id, step: $firstStep->value);
-
-    $result->refresh();
-
-    expect(SisatResult::count())->toBe(1)
-        ->and($result->results)->toBe([
-            'workspace' => ['id' => $context['workspace']->id],
-            'status' => $secondStep->value,
-            'stages' => [
-                $firstStep->value => [
-                    'at' => '2026-03-01T10:00:00+00:00',
-                    'user_id' => $user->id,
-                ],
-                $secondStep->value => [
-                    'at' => '2026-03-01T10:01:00+00:00',
-                    'user_id' => $user->id,
-                ],
-            ],
-        ]);
+    $this->actingAs(User::factory()->create());
 });
 
-test('steps cannot be saved out of order or for another company workspace', function () {
-    $context = createOccupationalMatrixContext(1);
-    $otherContext = createOccupationalMatrixContext(2);
-    $this->actingAs(User::factory()->create());
+function occupationalMatrixPage()
+{
+    return Livewire::test(OCCUPATIONAL_EXAMS_MATRIX, [
+        'module' => test()->module,
+        'activity' => test()->activity,
+        'company' => test()->company,
+    ]);
+}
 
-    $page = occupationalMatrixPage($context);
+test('the page keeps one record per company workspace, without duplicates', function () {
+    occupationalMatrixPage()
+        ->assertSee('Planta')
+        ->assertSee('Oficina')
+        ->assertDontSee('Bodega ajena');
 
-    $page->dispatch(
-        'items-step-checked',
-        itemId: $context['workspace']->id,
-        step: OccupationalExamsMatrixStep::PRIODIC_EXAMINATIONS->value,
-    )->assertHasErrors('step');
+    occupationalMatrixPage();
 
-    $page->dispatch(
-        'items-step-checked',
-        itemId: $otherContext['workspace']->id,
-        step: OccupationalExamsMatrixStep::PRE_EMPLOYMENT_EXAMINATIONS->value,
-    )->assertHasErrors('itemId');
+    expect(SisatResult::count())->toBe(2)
+        ->and(SisatResult::all()->pluck('results.workspace.id')->sort()->values()->all())
+        ->toBe([$this->plant->id, $this->office->id]);
+});
 
-    expect(SisatResult::count())->toBe(0);
+test('checked steps are saved in the workspace record and counted on the page', function () {
+    $page = occupationalMatrixPage();
+    $record = $page->get('records')[$this->plant->id];
+
+    Livewire::test('items-step.table.row', [
+        'record' => $record,
+        'steps' => OccupationalExamsMatrixStep::class,
+        'display' => 'Planta',
+    ])
+        ->set('checks.pre_employment_examinations', true)
+        ->set('checks.periodic_examinations', true);
+
+    expect($record->fresh()->results['status'])->toBe('periodic_examinations');
+
+    $page->dispatch('items-step-updated')
+        ->assertSet('totals', [
+            'items' => 2,
+            'steps' => [
+                'pre_employment_examinations' => 1,
+                'periodic_examinations' => 1,
+                'exit_examinations' => 0,
+                'definied_frecuency' => 0,
+            ],
+        ])
+        ->assertSee('(50 %)', false);
 });

@@ -24,7 +24,7 @@ new class extends Component
         return SisatActivity::findBySlug('management_planning')
             ->results()
             ->where('company_id', $this->company->id)
-            ->orderBy('created_at','desc')
+            ->orderBy('created_at', 'desc')
             ->paginate(10);
     }
 
@@ -33,16 +33,18 @@ new class extends Component
         $result = SisatResult::find($idResult);
         $path = $result->results['path'];
         $storage = Storage::disk('local');
-        if (!$storage->exists($path)) {
+        if (! $storage->exists($path)) {
             Flux::toast('No se encontró el archivo dentro del sistema.');
+
             return;
         }
         Flux::toast('Se descargó un archivo.');
+
         return response()->streamDownload(
             function () use ($storage, $path): void {
                 echo $storage->get($path);
             },
-            "document.pdf"
+            'document.pdf'
         );
     }
 };

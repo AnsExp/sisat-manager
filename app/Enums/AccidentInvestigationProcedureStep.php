@@ -3,8 +3,9 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
-enum AccidentInvestigationProcedureStep: string
+enum AccidentInvestigationProcedureStep: string implements StepFlow
 {
     use StageFlow;
 

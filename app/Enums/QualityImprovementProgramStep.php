@@ -3,8 +3,9 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
-enum QualityImprovementProgramStep: string
+enum QualityImprovementProgramStep: string implements StepFlow
 {
     use StageFlow;
 

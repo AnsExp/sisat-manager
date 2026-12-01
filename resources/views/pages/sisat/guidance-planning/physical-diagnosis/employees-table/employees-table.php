@@ -29,8 +29,7 @@ new class extends Component
     }
 
     #[On('upload-document')]
-    public function uploadDocument() {
-    }
+    public function uploadDocument() {}
 
     #[Computed]
     public function data()
@@ -41,12 +40,14 @@ new class extends Component
             ->paginate(10);
     }
 
-    public function modalGenerate(int $employeeId) {
+    public function modalGenerate(int $employeeId)
+    {
         $this->currentEmployee = Employee::find($employeeId);
         Flux::modal('generate-occupational-certificate')->show();
     }
 
-    public function modalUpdate(int $employeeId) {
+    public function modalUpdate(int $employeeId)
+    {
         $this->currentEmployee = Employee::find($employeeId);
         Flux::modal('upload-certificate')->show();
     }

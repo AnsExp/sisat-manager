@@ -1,53 +1,19 @@
 <?php
 
-use App\Models\Company;
-use App\Models\SisatActivity;
-use App\Models\SisatModule;
-use App\Models\SisatResult;
-use App\Modules\ActivityCalculator;
-use Livewire\Attributes\On;
+use App\Enums\ProcessMappingStep;
+use App\Livewire\Concerns\StepBoardPage;
 use Livewire\Component;
 
+/**
+ * Mapeo de procesos de la actividad laboral y métodos de trabajo (literal 1.a).
+ * Tablero de pasos sobre ítems que el usuario ingresa en este módulo.
+ */
 new class extends Component
 {
-    public $processes;
+    use StepBoardPage;
 
-    public Company $company;
-
-    public SisatModule $module;
-
-    public SisatActivity $activity;
-
-    public float $percentageCompleted = 0.0;
-
-    public function mount(SisatModule $module, SisatActivity $activity, Company $company)
+    public function steps(): string
     {
-        $this->module = $module;
-        $this->company = $company;
-        $this->activity = $activity;
-
-        $this->processUpdate();
-
-        $this->percentageCompleted = ActivityCalculator::calculate($company, $activity);
-
-    }
-
-    #[On('processes-update')]
-    public function processUpdate()
-    {
-        $this->processes = $this->activity
-            ->results()
-            ->where('company_id', $this->company->id)
-            ->orderBy('results->label')
-            ->get();
-    }
-
-    public function toggleProcess(int $processId, bool $checked)
-    {
-        $process = SisatResult::find($processId);
-        $results = $process->results;
-        $results['checked'] = $checked;
-        $process->results = $results;
-        $process->save();
+        return ProcessMappingStep::class;
     }
 };

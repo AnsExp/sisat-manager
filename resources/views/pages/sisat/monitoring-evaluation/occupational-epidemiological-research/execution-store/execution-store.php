@@ -4,7 +4,6 @@ use App\Enums\OccupationalEpidemiologicalResearchStatus;
 use App\Models\SisatResult;
 use Flux\Flux;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\On;
 use Livewire\Component;

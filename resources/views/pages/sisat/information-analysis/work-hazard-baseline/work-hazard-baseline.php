@@ -1,75 +1,48 @@
 <?php
 
 use App\Enums\WorkHazardBaselineStep;
-use App\Models\Company;
-use App\Models\Position;
-use App\Models\SisatActivity;
-use App\Models\SisatModule;
+use App\Livewire\Concerns\StepBoardPage;
+use App\Models\SisatResult;
+use App\Support\StepChecklist;
+use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
  * Línea base de identificación de peligros, evaluación de riesgos y medidas de
- * control (literal 2.1.a). Cada puesto avanza por: peligros identificados →
- * riesgos evaluados → medidas definidas → vigente.
+ * control (literal 2.1.a). Tablero de pasos sobre los puestos de la empresa,
+ * agrupados por área; los puestos vienen de otro módulo. Cada puesto avanza por:
+ * peligros identificados → riesgos evaluados → medidas definidas → vigente.
  */
 new class extends Component
 {
-    public Company $company;
+    use StepBoardPage;
 
-    public SisatModule $module;
-
-    public SisatActivity $activity;
-
-    public function mount(SisatModule $module, SisatActivity $activity, Company $company)
+    public function steps(): string
     {
-        $this->module = $module;
-        $this->company = $company;
-        $this->activity = $activity;
+        return WorkHazardBaselineStep::class;
     }
 
-    /**
-     * Total de puestos de la empresa: denominador del indicador 2.1.a.1.
-     */
     #[Computed]
-    public function totalPositions(): int
+    public function workspaces(): Collection
     {
-        return Position::whereIn('workspace_id', $this->company->workspaces()->select('id'))->count();
+        return $this->company
+            ->workspaces()
+            ->with(['positions' => fn ($query) => $query->orderBy('name')])
+            ->orderBy('name')
+            ->get();
     }
 
     /**
-     * Cuántos puestos alcanzaron cada paso, de forma acumulada: un puesto vigente
-     * cuenta también en los pasos anteriores. % vigente = vigentes ÷ total de puestos.
+     * Un registro por puesto, indexado por id del puesto.
      *
-     * @return array<string, int> ['identified' => n, 'evaluated' => n, 'controls_defined' => n, 'current' => n]
+     * @return Collection<int, SisatResult>
      */
     #[Computed]
-    public function stepTotals(): array
+    public function records(): Collection
     {
-        $positionIds = Position::whereIn('workspace_id', $this->company->workspaces()->select('id'))->pluck('id');
+        $positionIds = $this->workspaces->flatMap->positions->pluck('id');
 
-        // Solo puestos que siguen existiendo en la empresa.
-        $currentSteps = $this->activity
-            ->results()
-            ->where('company_id', $this->company->id)
-            ->pluck('results')
-            ->filter(fn ($results) => $positionIds->contains($results['position']['id'] ?? null))
-            ->map(fn ($results) => WorkHazardBaselineStep::tryFrom($results['status'] ?? ''))
-            ->filter();
-
-        $totals = [];
-
-        foreach (WorkHazardBaselineStep::cases() as $step) {
-            $totals[$step->value] = $currentSteps->filter(fn ($current) => $current->hasReached($step))->count();
-        }
-
-        return $totals;
-    }
-
-    #[On('baseline-updated')]
-    public function reloadTotals(): void
-    {
-        unset($this->stepTotals);
+        return StepChecklist::recordsFor($this->activity, $this->company, 'position', $positionIds);
     }
 };

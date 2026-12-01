@@ -1,20 +1,26 @@
-<div>
-    <flux:table>
-        <flux:table.columns>
+{{--
+    Tabla genérica de un tablero de pasos (componente Blade, sin estado).
 
-            <flux:table.column align="center">{{ $label }}</flux:table.column>
+    <x-items-step.table :steps="MiEnum::class" label="Puesto">
+        <livewire:items-step.table.row ... />   (una por ítem)
+    </x-items-step.table>
 
-            @foreach ($steps as $step)
-                <flux:table.column wire:key="column-{{ $step->value }}" align="center">
-                    {{ $step->label() }}
-                </flux:table.column>
-            @endforeach
+    Para filas de grupo (por ejemplo, el área de los puestos) usa colspan="{{ count(MiEnum::cases()) + 2 }}".
+--}}
+@props(['steps', 'label'])
 
-            <flux:table.column />
-        </flux:table.columns>
+<flux:table>
+    <flux:table.columns>
+        <flux:table.column>{{ $label }}</flux:table.column>
 
-        <flux:table.rows>
-            {{ $slot }}
-        </flux:table.rows>
-    </flux:table>
-</div>
+        @foreach ($steps::cases() as $step)
+            <flux:table.column align="center">{{ $step->label() }}</flux:table.column>
+        @endforeach
+
+        <flux:table.column />
+    </flux:table.columns>
+
+    <flux:table.rows>
+        {{ $slot }}
+    </flux:table.rows>
+</flux:table>

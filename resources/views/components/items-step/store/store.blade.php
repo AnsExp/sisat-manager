@@ -5,7 +5,7 @@
         <flux:button size="sm" variant="primary">{{ $addText }}</flux:button>
     </flux:modal.trigger>
 
-    <flux:modal :name="$modal">
+    <flux:modal :name="$modal" class="md:w-96">
         {{-- Con slot: campos, reglas y guardado los define el padre. Sin slot: input simple. --}}
         <form class="space-y-4" wire:submit.prevent="{{ $extended ? '$parent.' . $submit : 'save' }}">
             <flux:heading>{{ $addText }}</flux:heading>
@@ -14,7 +14,7 @@
             @if ($extended)
                 {{ $slot }}
             @else
-                <flux:input wire:model="name" placeholder="Ej.: Agregar ítem" />
+                <flux:input wire:model="name" :label="$fieldLabel" :placeholder="$placeholder" />
             @endif
 
             <div class="flex justify-end gap-2">
@@ -25,5 +25,4 @@
             </div>
         </form>
     </flux:modal>
-
 </div>

@@ -11,6 +11,14 @@ class ActivityCalculator
     /** @var array<string, float> */
     private static array $calculateCache = [];
 
+    /**
+     * Vacía la caché estática (pruebas o procesos de larga duración).
+     */
+    public static function flush(): void
+    {
+        self::$calculateCache = [];
+    }
+
     public static function calculate(Company $company, SisatActivity $activity): float
     {
         $moduleCode = Str::studly($activity->module->slug);

@@ -5,6 +5,11 @@ namespace App\Enums;
 use App\Enums\Concerns\StageFlow;
 use App\Enums\Concerns\StepFlow;
 
+/**
+ * Pasos de la matriz de exámenes ocupacionales (literal 2.2.a), por área.
+ *
+ * Orden: exámenes de ingreso → periódicos → de retiro → frecuencia definida.
+ */
 enum OccupationalExamsMatrixStep: string implements StepFlow
 {
     use StageFlow;
@@ -17,26 +22,20 @@ enum OccupationalExamsMatrixStep: string implements StepFlow
     public function label(): string
     {
         return match ($this) {
-            self::PRE_EMPLOYMENT_EXAMINATIONS => 'Examenes de ingreso',
-            self::PRIODIC_EXAMINATIONS => 'Examenes periodicos',
-            self::EXIT_EXAMINATIONS => 'Examenes de retiro',
+            self::PRE_EMPLOYMENT_EXAMINATIONS => 'Exámenes de ingreso',
+            self::PRIODIC_EXAMINATIONS => 'Exámenes periódicos',
+            self::EXIT_EXAMINATIONS => 'Exámenes de retiro',
             self::DEFINIED_FRECUENCY => 'Frecuencia definida',
-            default => 'Sin definir',
         };
     }
 
-    public function first(): StepFlow
+    public function pluralLabel(): string
     {
-        return self::PRE_EMPLOYMENT_EXAMINATIONS;
-    }
-
-    public function last(): StepFlow
-    {
-        return self::DEFINIED_FRECUENCY;
-    }
-
-    public function allSteps(): array
-    {
-        return self::cases();
+        return match ($this) {
+            self::PRE_EMPLOYMENT_EXAMINATIONS => 'Con exámenes de ingreso',
+            self::PRIODIC_EXAMINATIONS => 'Con exámenes periódicos',
+            self::EXIT_EXAMINATIONS => 'Con exámenes de retiro',
+            self::DEFINIED_FRECUENCY => 'Con frecuencia definida',
+        };
     }
 }

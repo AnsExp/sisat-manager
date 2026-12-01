@@ -3,16 +3,15 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
 /**
- * Pasos de un ítem de protección (EPP o protección colectiva) en la evaluación de
- * su eficacia (literal 2.1.b).
+ * Pasos de un agente higiénico (físico, químico o biológico) en la evaluación de
+ * higiene del trabajo (literal 2.1.d).
  *
- * Orden: requerido en la matriz → eficacia evaluada → entregado a expuestos → vigente.
- * Un paso solo puede marcarse si el anterior está marcado, y un ítem cuenta como
- * evaluado y vigente (indicador 2.1.b.1) cuando alcanza el último paso.
+ * Orden: requiere medición → medición vigente → resultado ≤ VLP → seguimiento de medidas.
  */
-enum IndustrialHygieneEvaluationStep: string
+enum IndustrialHygieneEvaluationStep: string implements StepFlow
 {
     use StageFlow;
 
@@ -24,23 +23,23 @@ enum IndustrialHygieneEvaluationStep: string
     public function label(): string
     {
         return match ($this) {
-            self::MEASUREMENT_REQUIRED => 'Requiere medicion',
-            self::CURRENT_MEASUREMENT => 'Medicion vigente',
-            self::RESULT_OEL => 'Resultado <= VLP',
-            self::FOLLOW_UP_MEASUREMENTS => 'Segimiento de medidas',
+            self::MEASUREMENT_REQUIRED => 'Requiere medición',
+            self::CURRENT_MEASUREMENT => 'Medición vigente',
+            self::RESULT_OEL => 'Resultado ≤ VLP',
+            self::FOLLOW_UP_MEASUREMENTS => 'Seguimiento de medidas',
         };
     }
 
     /**
-     * Nombre para los conteos («3 ítems con eficacia evaluada»).
+     * Nombre para los conteos («3 agentes con medición vigente»).
      */
     public function pluralLabel(): string
     {
         return match ($this) {
-            self::MEASUREMENT_REQUIRED => 'Requeridos en matriz',
-            self::CURRENT_MEASUREMENT => 'Con eficacia evaluada',
-            self::RESULT_OEL => 'Entregados a expuestos',
-            self::FOLLOW_UP_MEASUREMENTS => 'Vigentes',
+            self::MEASUREMENT_REQUIRED => 'Requieren medición',
+            self::CURRENT_MEASUREMENT => 'Con medición vigente',
+            self::RESULT_OEL => 'Con resultado ≤ VLP',
+            self::FOLLOW_UP_MEASUREMENTS => 'Con seguimiento de medidas',
         };
     }
 }

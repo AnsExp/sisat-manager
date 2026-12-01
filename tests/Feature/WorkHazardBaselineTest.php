@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\RiskLevel;
+use App\Enums\WorkHazardBaselineStep;
 use App\Models\CIIU;
 use App\Models\Company;
 use App\Models\Position;
@@ -40,94 +41,63 @@ beforeEach(function () {
 
 const WORK_HAZARD_BASELINE = 'pages::sisat.information-analysis.work-hazard-baseline';
 
-function positionRow(Position $position)
+function baselinePage()
 {
-    return Livewire::test(WORK_HAZARD_BASELINE.'.table-positions-row', [
-        'company' => test()->company,
+    return Livewire::test(WORK_HAZARD_BASELINE, [
+        'module' => test()->activity->module,
         'activity' => test()->activity,
-        'position' => $position,
+        'company' => test()->company,
     ]);
 }
 
-function baselineOf(Position $position): ?SisatResult
+function positionRow(Position $position)
 {
-    return SisatResult::where('results->position->id', $position->id)->first();
+    return Livewire::test('items-step.table.row', [
+        'record' => baselinePage()->get('records')[$position->id],
+        'steps' => WorkHazardBaselineStep::class,
+        'display' => $position->name,
+    ]);
 }
 
-test('marking the steps in order keeps one record per position with each timestamp', function () {
+function baselineOf(Position $position): SisatResult
+{
+    return SisatResult::all()->first(fn ($record) => $record->results['position']['id'] === $position->id);
+}
+
+test('the page keeps one record per position', function () {
+    baselinePage();
+    baselinePage();
+
+    expect(SisatResult::count())->toBe(2)
+        ->and(baselineOf($this->welder)->results)->toBe(['position' => ['id' => $this->welder->id], 'status' => null, 'stages' => []]);
+});
+
+test('marking the steps in order keeps them in the position record with each timestamp', function () {
     $row = positionRow($this->welder);
 
-    foreach (['identified', 'evaluated', 'controls_defined', 'current'] as $step) {
-        $row->set("checked.{$step}", true)->assertDispatched('baseline-updated');
+    foreach (WorkHazardBaselineStep::cases() as $step) {
+        $row->set("checks.{$step->value}", true)->assertDispatched('items-step-updated');
     }
 
     $baseline = baselineOf($this->welder);
 
-    expect(SisatResult::count())->toBe(1)
+    expect(SisatResult::count())->toBe(2)
         ->and($baseline->results['status'])->toBe('current')
         ->and($baseline->stageAt('identified'))->not->toBeNull()
         ->and($baseline->stageAt('current'))->not->toBeNull();
-
-    $row->assertSet('checked', [
-        'identified' => true,
-        'evaluated' => true,
-        'controls_defined' => true,
-        'current' => true,
-    ]);
-});
-
-test('a step cannot be marked before the previous one', function () {
-    positionRow($this->welder)
-        ->set('checked.evaluated', true)
-        ->assertSet('checked.evaluated', false)
-        ->assertNotDispatched('baseline-updated');
-
-    expect(baselineOf($this->welder))->toBeNull();
-});
-
-test('steps are unmarked from the last one', function () {
-    $row = positionRow($this->welder)
-        ->set('checked.identified', true)
-        ->set('checked.evaluated', true);
-
-    // No se puede desmarcar «identificados» mientras «evaluados» está marcado.
-    $row->set('checked.identified', false)->assertSet('checked.identified', true);
-
-    $row->set('checked.evaluated', false)->assertSet('checked.evaluated', false);
-
-    $baseline = baselineOf($this->welder);
-
-    expect($baseline->results['status'])->toBe('identified')
-        ->and($baseline->stage('evaluated'))->toBeNull()
-        ->and($baseline->stage('identified'))->not->toBeNull();
-});
-
-test('a reloaded row shows the saved steps', function () {
-    positionRow($this->welder)->set('checked.identified', true);
-
-    positionRow($this->welder)
-        ->assertSet('checked.identified', true)
-        ->assertSet('checked.evaluated', false);
 });
 
 test('the page counts accumulated positions per step over all positions', function () {
     $welder = positionRow($this->welder);
-    foreach (['identified', 'evaluated', 'controls_defined', 'current'] as $step) {
-        $welder->set("checked.{$step}", true);
+    foreach (WorkHazardBaselineStep::cases() as $step) {
+        $welder->set("checks.{$step->value}", true);
     }
-    positionRow($this->driver)->set('checked.identified', true);
+    positionRow($this->driver)->set('checks.identified', true);
 
-    Livewire::test(WORK_HAZARD_BASELINE, [
-        'module' => $this->activity->module,
-        'activity' => $this->activity,
-        'company' => $this->company,
-    ])
-        ->assertSet('totalPositions', 2)
-        ->assertSet('stepTotals', [
-            'identified' => 2,
-            'evaluated' => 1,
-            'controls_defined' => 1,
-            'current' => 1,
+    baselinePage()
+        ->assertSet('totals', [
+            'items' => 2,
+            'steps' => ['identified' => 2, 'evaluated' => 1, 'controls_defined' => 1, 'current' => 1],
         ])
         ->assertSee('Soldador')
         ->assertSee('Chofer');

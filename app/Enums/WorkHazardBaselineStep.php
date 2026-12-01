@@ -3,6 +3,7 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
 /**
  * Pasos de la línea base de peligros y riesgos de un puesto de trabajo (literal 2.1.a).
@@ -11,7 +12,7 @@ use App\Enums\Concerns\StageFlow;
  * Un paso solo puede marcarse si el anterior está marcado, y un puesto cuenta como
  * «con matriz IPER vigente» (indicador 2.1.a.1) cuando alcanza el último paso.
  */
-enum WorkHazardBaselineStep: string
+enum WorkHazardBaselineStep: string implements StepFlow
 {
     use StageFlow;
 

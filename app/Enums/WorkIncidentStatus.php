@@ -3,13 +3,14 @@
 namespace App\Enums;
 
 use App\Enums\Concerns\StageFlow;
+use App\Enums\Concerns\StepFlow;
 
 /**
  * Etapas de un caso de AT / EP / incidente en la revisión de datos (literal 1.e).
  *
  * Flujo: registrado → clasificado → analizado.
  */
-enum WorkIncidentStatus: string
+enum WorkIncidentStatus: string implements StepFlow
 {
     use StageFlow;
 

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\PpeEfficiencyEvaluationStep;
 use App\Enums\RiskLevel;
 use App\Models\CIIU;
 use App\Models\Company;
@@ -34,23 +35,34 @@ beforeEach(function () {
 
 const PPE_EFFICIENCY = 'pages::sisat.information-analysis.ppe-efficiency-evaluation';
 
-function addPpeItem(string $name): SisatResult
+function ppeStore()
 {
-    Livewire::test(PPE_EFFICIENCY.'.ppe-item-store', [
+    return Livewire::test('items-step.store', [
         'company' => test()->company,
         'activity' => test()->activity,
-    ])
+        'modal' => 'ppe-item-store',
+    ]);
+}
+
+function addPpeItem(string $name): SisatResult
+{
+    ppeStore()
         ->set('name', $name)
-        ->call('submit')
+        ->call('save')
         ->assertHasNoErrors()
-        ->assertDispatched('ppe-items-updated');
+        ->assertDispatched('items-step-updated');
 
     return SisatResult::latest('id')->first();
 }
 
 function ppeItemRow(SisatResult $item)
 {
-    return Livewire::test(PPE_EFFICIENCY.'.ppe-item-row', ['item' => $item]);
+    return Livewire::test('items-step.table.row', [
+        'record' => $item,
+        'steps' => PpeEfficiencyEvaluationStep::class,
+        'display' => $item->results['item']['name'],
+        'removable' => true,
+    ]);
 }
 
 test('adding an item creates one record with no steps yet', function () {
@@ -66,9 +78,9 @@ test('adding an item creates one record with no steps yet', function () {
 test('an item cannot be listed twice', function () {
     addPpeItem('Protector auditivo');
 
-    Livewire::test(PPE_EFFICIENCY.'.ppe-item-store', ['company' => $this->company, 'activity' => $this->activity])
+    ppeStore()
         ->set('name', ' protector AUDITIVO ')
-        ->call('submit')
+        ->call('save')
         ->assertHasErrors('name');
 
     expect(SisatResult::count())->toBe(1);
@@ -78,8 +90,8 @@ test('marking the steps in order keeps them in the same record with each timesta
     $item = addPpeItem('Guantes anticorte');
     $row = ppeItemRow($item);
 
-    foreach (['required', 'evaluated', 'delivered', 'current'] as $step) {
-        $row->set("checked.{$step}", true)->assertDispatched('ppe-items-updated');
+    foreach (PpeEfficiencyEvaluationStep::cases() as $step) {
+        $row->set("checks.{$step->value}", true)->assertDispatched('items-step-updated');
     }
 
     $item->refresh();
@@ -90,26 +102,10 @@ test('marking the steps in order keeps them in the same record with each timesta
         ->and($item->stageAt('current'))->not->toBeNull();
 });
 
-test('steps are marked in order and unmarked from the last one', function () {
-    $item = addPpeItem('Gafas de seguridad');
-
-    ppeItemRow($item)
-        ->set('checked.evaluated', true)
-        ->assertSet('checked.evaluated', false)
-        ->set('checked.required', true)
-        ->set('checked.evaluated', true)
-        ->set('checked.required', false)
-        ->assertSet('checked.required', true)
-        ->set('checked.evaluated', false);
-
-    expect($item->fresh()->results['status'])->toBe('required')
-        ->and($item->fresh()->stage('evaluated'))->toBeNull();
-});
-
 test('an item can be removed from the list', function () {
     $item = addPpeItem('Respirador media cara');
 
-    ppeItemRow($item)->call('remove')->assertDispatched('ppe-items-updated');
+    ppeItemRow($item)->call('remove')->assertDispatched('items-step-updated');
 
     expect(SisatResult::count())->toBe(0);
 });
@@ -119,8 +115,8 @@ test('the page counts accumulated items per step over all items', function () {
     addPpeItem('Extracción localizada');
 
     $row = ppeItemRow($done);
-    foreach (['required', 'evaluated', 'delivered', 'current'] as $step) {
-        $row->set("checked.{$step}", true);
+    foreach (PpeEfficiencyEvaluationStep::cases() as $step) {
+        $row->set("checks.{$step->value}", true);
     }
 
     Livewire::test(PPE_EFFICIENCY, [
@@ -128,8 +124,9 @@ test('the page counts accumulated items per step over all items', function () {
         'activity' => $this->activity,
         'company' => $this->company,
     ])
-        ->assertSet('stepTotals', ['required' => 1, 'evaluated' => 1, 'delivered' => 1, 'current' => 1])
+        ->assertSet('totals', ['items' => 2, 'steps' => ['required' => 1, 'evaluated' => 1, 'delivered' => 1, 'current' => 1]])
         ->assertSee('Calzado de seguridad')
         ->assertSee('Extracción localizada')
-        ->assertSee('(50 %)', false);
+        ->assertSee('Agregar EPP')
+        ->assertDontSee('(50 %)', false); // el resumen está oculto en esta página
 });

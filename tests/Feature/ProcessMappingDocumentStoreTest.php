@@ -6,33 +6,16 @@ use App\Models\Company;
 use App\Models\SisatActivity;
 use App\Models\SisatModule;
 use App\Models\SisatResult;
-use App\Models\User;
-use App\Modules\ActivityCalculator;
-use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Str;
-use Livewire\Livewire;
 
+/**
+ * El mapeo de procesos (1.a) pasó a ser un tablero de pasos; la carga del mapa
+ * ya no tiene componente propio. Estas pruebas cubren la migración de los
+ * procesos guardados con el formato anterior.
+ */
 beforeEach(function () {
-    Storage::fake('local');
-
-    $ciiu = CIIU::forceCreate([
-        'code' => 'C2511.01',
-        'description' => 'Fabricación de estructuras metálicas',
-        'level' => RiskLevel::HIGH,
-    ]);
-
-    $this->company = Company::forceCreate([
-        'name' => 'Acme Corp',
-        'slug' => 'acme-corp',
-        'ruc' => '0991234567001',
-        'ciiu_id' => $ciiu->id,
-    ]);
-
-    $module = SisatModule::forceCreate([
-        'name' => '1. Orientación y Planificación',
-        'slug' => 'guidance_planning',
-    ]);
+    $ciiu = CIIU::forceCreate(['code' => 'C2511.01', 'description' => 'Fabricación de estructuras metálicas', 'level' => RiskLevel::HIGH]);
+    $this->company = Company::forceCreate(['name' => 'Acme Corp', 'slug' => 'acme-corp', 'ruc' => '0991234567001', 'ciiu_id' => $ciiu->id]);
+    $module = SisatModule::forceCreate(['name' => '1. Orientación y Planificación', 'slug' => 'guidance_planning']);
 
     $this->activity = SisatActivity::forceCreate([
         'sisat_module_id' => $module->id,
@@ -42,56 +25,45 @@ beforeEach(function () {
         'rules' => [],
     ]);
 
-    $this->actingAs(User::factory()->create());
+    $this->migration = require database_path('migrations/2026_12_01_000000_move_process_mapping_results_to_step_checklist.php');
 });
 
-test('storing a document updates the process record and re-keys the table row on processes-update', function () {
-    Livewire::test('pages::sisat.guidance-planning.process-mapping.process-store', [
-        'company' => $this->company,
-        'activity' => $this->activity,
-    ])
-        ->set('name', 'Soldadura')
-        ->call('submit')
-        ->assertHasNoErrors()
-        ->assertDispatched('processes-update');
-
-    $result = SisatResult::latest('id')->first();
-    $initialKey = $result->id.'-'.md5(json_encode($result->results));
-
-    $table = Livewire::test('pages::sisat.guidance-planning.process-mapping.processes-table', [
-        'company' => $this->company,
-        'activity' => $this->activity,
+function legacyProcess(string $name, ?string $path): SisatResult
+{
+    return test()->activity->results()->create([
+        'company_id' => test()->company->id,
+        'results' => ['map' => ['path' => $path, 'sha256' => $path ? str_repeat('a', 64) : null], 'name' => $name],
     ]);
+}
 
-    $table->assertSee('Subir mapa')
-        ->assertSeeHtml('wire:key="'.$initialKey.'"');
+test('legacy processes move to the step checklist format keeping their map', function () {
+    $withMap = legacyProcess('Soldadura', 'guidance_planning/process_mapping/mapa.pdf');
+    $withoutMap = legacyProcess('Bodega', null);
 
-    $file = UploadedFile::fake()->create('mapa-soldadura.pdf', 20, 'application/pdf');
+    $this->migration->up();
 
-    Livewire::test('pages::sisat.guidance-planning.process-mapping.document-store', [
-        'activity' => $this->activity,
-    ])
-        ->call('documentStore', $result->id)
-        ->set('document', $file)
-        ->call('submit')
-        ->assertHasNoErrors()
-        ->assertSet('document', null)
-        ->assertDispatched('processes-update');
+    expect($withMap->fresh()->results)
+        ->toMatchArray([
+            'item' => ['name' => 'Soldadura'],
+            'status' => 'map',
+            'map' => ['path' => 'guidance_planning/process_mapping/mapa.pdf', 'sha256' => str_repeat('a', 64)],
+        ])
+        ->and($withMap->fresh()->stageAt('map'))->not->toBeNull()
+        ->and($withoutMap->fresh()->results)->toMatchArray([
+            'item' => ['name' => 'Bodega'],
+            'status' => null,
+            'stages' => [],
+        ]);
+});
 
-    $result->refresh();
-    $sha = $result->results['map']['sha256'];
-    $updatedKey = $result->id.'-'.md5(json_encode($result->results));
+test('the migration can be rolled back to the previous format', function () {
+    $process = legacyProcess('Soldadura', 'guidance_planning/process_mapping/mapa.pdf');
 
-    expect($result->results['map']['path'])->not->toBeNull()
-        ->and($sha)->toHaveLength(64)
-        ->and($updatedKey)->not->toBe($initialKey);
+    $this->migration->up();
+    $this->migration->down();
 
-    Storage::disk('local')->assertExists($result->results['map']['path']);
-
-    $table->dispatch('processes-update')
-        ->assertDontSee('Subir mapa')
-        ->assertSee(Str::limit($sha, 16, '…'))
-        ->assertSeeHtml('wire:key="'.$updatedKey.'"');
-
-    expect(ActivityCalculator::calculate($this->company, $this->activity))->toBe(1.0);
+    expect($process->fresh()->results)->toBe([
+        'name' => 'Soldadura',
+        'map' => ['path' => 'guidance_planning/process_mapping/mapa.pdf', 'sha256' => str_repeat('a', 64)],
+    ]);
 });
