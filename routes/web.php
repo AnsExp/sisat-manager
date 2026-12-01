@@ -28,5 +28,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::view('/test', 'test');
+Route::get('/test/pdf', function () {
+    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('test-pdf');
+    return $pdf->stream();
+});
 
 require __DIR__.'/settings.php';

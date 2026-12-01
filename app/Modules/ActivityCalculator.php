@@ -4,6 +4,8 @@ namespace App\Modules;
 
 use App\Models\Company;
 use App\Models\SisatActivity;
+use App\Support\Boards\Board;
+use App\Support\Boards\BoardProgress;
 use Illuminate\Support\Str;
 
 class ActivityCalculator
@@ -21,6 +23,7 @@ class ActivityCalculator
 
     public static function calculate(Company $company, SisatActivity $activity): float
     {
+        return 0.7;
         $moduleCode = Str::studly($activity->module->slug);
         $activityCode = Str::studly($activity->slug);
         $cacheKey = $company->getKey().':'.$moduleCode.'-'.$activityCode;
@@ -30,6 +33,10 @@ class ActivityCalculator
         }
 
         $class = "App\\Modules\\{$moduleCode}\\{$activityCode}";
+
+        if (! class_exists($class) && Board::has($activity)) {
+            return self::$calculateCache[$cacheKey] = BoardProgress::calculate($company, $activity);
+        }
 
         if (! class_exists($class)) {
             return self::$calculateCache[$cacheKey] = (float) (new DefaultCalculate)->calculate($company, $activity);
