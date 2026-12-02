@@ -14,8 +14,6 @@
 |
 */
 
-use Illuminate\Support\Str;
-
 if (! function_exists('slugify')) {
     /**
      * Genera un slug URL-friendly a partir de una cadena de texto.
@@ -25,7 +23,7 @@ if (! function_exists('slugify')) {
      */
     function slugify(string $text, string $separator = '-'): string
     {
-        return Str::slug($text, $separator);
+        return Illuminate\Support\Str::slug($text, $separator);
     }
 }
 

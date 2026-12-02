@@ -1,5 +1,8 @@
 @php
     /**
+     * @var App\Models\Company $company
+     * @var App\Models\SisatModule $module
+     * @var App\Models\SisatActivity $activity
      * @var App\Models\Employee $employee
      * @var App\Enums\EvaluationType $evaluationType
      * @var App\Enums\WorkAptitude $workAptitude

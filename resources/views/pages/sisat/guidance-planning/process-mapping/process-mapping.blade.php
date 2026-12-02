@@ -5,6 +5,4 @@
         :company="$company" :activity="$activity" add-text="Agregar proceso" field-label="Proceso / área"
         placeholder="Ej.: Producción - corte" summary-label="Procesos" />
 
-    <flux:button size="sm" variant="primary" wire:click="export">Exportar</flux:button>
-
 </div>

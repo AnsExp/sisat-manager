@@ -3,22 +3,16 @@
 use App\Models\Company;
 use App\Models\SisatActivity;
 use App\Models\SisatModule;
+use Illuminate\Support\Facades\View;
 use Livewire\Component;
 
 new class extends Component
 {
-    private Company $company;
+    public Company $company;
 
-    private SisatModule $module;
+    public SisatModule $module;
 
-    private SisatActivity $activity;
-
-    public function mount(Company $company, SisatModule $module, SisatActivity $activity)
-    {
-        $this->module = $module;
-        $this->company = $company;
-        $this->activity = $activity;
-    }
+    public SisatActivity $activity;
 
     public function render()
     {
@@ -44,5 +38,30 @@ new class extends Component
 
         return view('pages.sisat.module.module', $data)
             ->title($this->company->name);
+    }
+
+    public function documentExists()
+    {
+        return true;
+        $slug = str_replace('_', '-', $this->activity->slug);
+
+        return View::exists("documents.activities.{$slug}");
+    }
+
+    public function downloadActivityDocument()
+    {
+        return download_pdf('documents.activities.process-mapping', [
+            'company' => $this->company,
+            'module' => $this->module,
+            'activity' => $this->activity,
+        ], "{$this->company->slug}-[{$this->activity->slug}].pdf");
+        $slug = str_replace('_', '-', $this->activity->slug);
+        if (View::exists("documents.activities.{$slug}")) {
+            return download_pdf("documents.activities.{$slug}", [
+                'company' => $this->company,
+                'module' => $this->module,
+                'activity' => $this->activity,
+            ], "{$this->company->slug}-[{$this->activity->slug}].pdf");
+        }
     }
 };
