@@ -1,5 +1,9 @@
 <?php
 
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
 /*
 |--------------------------------------------------------------------------
 | Helpers generales
@@ -14,6 +18,13 @@
 |
 */
 
+if (! function_exists('storage')) {
+    function storage()
+    {
+        return Storage::disk('local');
+    }
+}
+
 if (! function_exists('slugify')) {
     /**
      * Genera un slug URL-friendly a partir de una cadena de texto.
@@ -23,7 +34,7 @@ if (! function_exists('slugify')) {
      */
     function slugify(string $text, string $separator = '-'): string
     {
-        return Illuminate\Support\Str::slug($text, $separator);
+        return Str::slug($text, $separator);
     }
 }
 
@@ -44,11 +55,21 @@ if (! function_exists('download_pdf')) {
         $orientation = $data['orientation'] ?? 'portrait';
 
         return response()->streamDownload(
-            fn () => print (Barryvdh\DomPDF\Facade\Pdf::loadView($view, $data)
+            fn () => print (Pdf::loadView($view, $data)
                 ->setPaper($paper, $orientation)
                 ->output()),
             $filename ?? 'document.pdf',
             ['Content-Type' => 'application/pdf'],
+        );
+    }
+}
+
+if (! function_exists('download')) {
+    function download(string $path, ?string $filename = null) {
+        $storage = storage();
+        return response()->streamDownload(
+            fn () => print ($storage->get($path)),
+            $filename ?? basename($path),
         );
     }
 }

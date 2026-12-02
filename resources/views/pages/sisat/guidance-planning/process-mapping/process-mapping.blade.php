@@ -1,8 +1,13 @@
 <div class="space-y-6">
+
     <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
 
-    <x-items-step.entered-board :steps="$this->steps()" :records="$this->records" :totals="$this->totals"
-        :company="$company" :activity="$activity" add-text="Agregar proceso" field-label="Proceso / área"
-        placeholder="Ej.: Producción - corte" summary-label="Procesos" />
+    <flux:modal.trigger name="process-mapping">
+        <flux:button size="sm" variant="primary">Nuevo proyecto</flux:button>
+    </flux:modal.trigger>
+
+    <livewire:pages::sisat.guidance-planning.process-mapping.store :company="$company" :activity="$activity" />
+    <livewire:pages::sisat.guidance-planning.process-mapping.process-map :company="$company" :activity="$activity" />
+    <livewire:pages::sisat.guidance-planning.process-mapping.table :company="$company" :activity="$activity" />
 
 </div>
