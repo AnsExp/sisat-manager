@@ -68,6 +68,18 @@ test('each step board activity page renders', function (string $moduleSlug, stri
         ->assertSee($expected);
 })->with('step board activities');
 
+test('process mapping exports a PDF download', function () {
+    $activity = stepBoardActivity('guidance_planning', 'process_mapping');
+
+    Livewire::test('pages::sisat.guidance-planning.process-mapping', [
+        'module' => $activity->module,
+        'activity' => $activity,
+        'company' => $this->company,
+    ])
+        ->call('export')
+        ->assertFileDownloaded('mapeo-procesos.pdf', null, 'application/pdf');
+});
+
 test('GES entered in 2.3.b become the items of the GES based activities', function () {
     $groups = stepBoardActivity('information_analysis', 'exposure_groups_identification');
     $agents = stepBoardActivity('information_analysis', 'exposure_agents_analysis');

@@ -38,3 +38,19 @@ if (! function_exists('sha256')) {
         return hash('sha256', $text);
     }
 }
+
+if (! function_exists('download_pdf')) {
+    function download_pdf(string $view, array $data = [], ?string $filename = null)
+    {
+        $paper = $data['paper'] ?? 'a4';
+        $orientation = $data['orientation'] ?? 'portrait';
+
+        return response()->streamDownload(
+            fn () => print (Barryvdh\DomPDF\Facade\Pdf::loadView($view, $data)
+                ->setPaper($paper, $orientation)
+                ->output()),
+            $filename ?? 'document.pdf',
+            ['Content-Type' => 'application/pdf'],
+        );
+    }
+}
