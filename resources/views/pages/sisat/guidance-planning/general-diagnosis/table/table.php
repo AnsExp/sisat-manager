@@ -2,6 +2,7 @@
 
 use App\Models\Company;
 use App\Models\SisatActivity;
+use App\Support\GeneralDiagnosisQuery;
 use Illuminate\Support\Facades\Log;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
@@ -23,35 +24,19 @@ new class extends Component
         $this->resetPage();
     }
 
-    #[On('upload-document')]
-    public function uploadDocument() {}
-
     #[Computed]
+    #[On('upload-document')]
     public function data()
     {
-        $query = $this->company
-            ->employees()
-            ->orderBy('first_name');
+        $diagnosis = new GeneralDiagnosisQuery($this->company, $this->activity);
 
-        if ($this->filter === 'all') {
-            return $query->paginate(10);
-        }
+        $query = match ($this->filter) {
+            'diagnosis' => $diagnosis->diagnosed(),
+            'without_diagnosis' => $diagnosis->undiagnosed(),
+            default => $diagnosis->employees(),
+        };
 
-        $results = SisatActivity::findBySlug('general_diagnosis')
-            ?->results()
-            ->where('company_id', $this->company->id);
-
-        $diagnosedEmployeeIds = $results
-            ? $results->get()->pluck('results.employee.id')->filter()->unique()
-            : collect();
-
-        if ($this->filter === 'diagnosis') {
-            $query->whereIn('id', $diagnosedEmployeeIds);
-        } elseif ($this->filter === 'without_diagnosis' || $this->filter === 'whitout_diagnosis') {
-            $query->whereNotIn('id', $diagnosedEmployeeIds);
-        }
-
-        return $query->paginate(10);
+        return $query->orderBy('employees.first_name')->paginate(10);
     }
 
     public function employeeHasDocument(int $employeeId)

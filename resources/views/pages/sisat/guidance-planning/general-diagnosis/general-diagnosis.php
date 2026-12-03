@@ -3,12 +3,14 @@
 use App\Models\Company;
 use App\Models\SisatActivity;
 use App\Models\SisatModule;
+use App\Support\GeneralDiagnosisQuery;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 new class extends Component
 {
-    public int $employeesDiagnose = 0;
+    /** @var array{total: int, considered: int, diagnosed: int, undiagnosed: int, withdrawn: int, expiring: int} */
+    public array $stats = [];
 
     public Company $company;
 
@@ -21,20 +23,17 @@ new class extends Component
         $this->module = $module;
         $this->company = $company;
         $this->activity = $activity;
-        $this->calculateEmployeesDiagnose();
+        $this->calculateStats();
     }
 
     #[On('upload-document')]
     public function uploadDocument()
     {
-        $this->calculateEmployeesDiagnose();
+        $this->calculateStats();
     }
 
-    private function calculateEmployeesDiagnose()
+    private function calculateStats()
     {
-        $this->employeesDiagnose = $this->activity
-            ->results()
-            ->where('company_id', $this->company->id)
-            ->count();
+        $this->stats = (new GeneralDiagnosisQuery($this->company, $this->activity))->stats();
     }
 };

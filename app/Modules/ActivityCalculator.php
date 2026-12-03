@@ -23,7 +23,6 @@ class ActivityCalculator
 
     public static function calculate(Company $company, SisatActivity $activity): float
     {
-        return 0.7;
         $moduleCode = Str::studly($activity->module->slug);
         $activityCode = Str::studly($activity->slug);
         $cacheKey = $company->getKey().':'.$moduleCode.'-'.$activityCode;

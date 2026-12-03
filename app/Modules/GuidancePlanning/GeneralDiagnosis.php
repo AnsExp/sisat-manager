@@ -5,19 +5,21 @@ namespace App\Modules\GuidancePlanning;
 use App\Models\Company;
 use App\Models\SisatActivity;
 use App\Modules\ActivityItem;
+use App\Support\GeneralDiagnosisQuery;
 
 class GeneralDiagnosis implements ActivityItem
 {
+    /**
+     * Porcentaje de trabajadores considerados (sin retirados) con diagnostico vigente.
+     */
     public function calculate(Company $company, SisatActivity $activity)
     {
-        $results = $activity->results()->where('company_id', $company->id)->get();
-        $total = $results->count();
-        $employees = $company->employees()->count();
+        $stats = (new GeneralDiagnosisQuery($company, $activity))->stats();
 
-        if ($employees === 0) {
+        if ($stats['considered'] === 0) {
             return 0;
         }
 
-        return $total / $employees;
+        return $stats['diagnosed'] / $stats['considered'];
     }
 }

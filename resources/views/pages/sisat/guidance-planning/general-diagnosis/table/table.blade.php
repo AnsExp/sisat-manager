@@ -21,7 +21,7 @@
         </flux:table.columns>
         <flux:table.rows>
             @foreach ($this->data as $employee)
-                <livewire:pages::sisat.guidance-planning.general-diagnosis.table.row :activity="$activity" :employee="$employee" />
+                <livewire:pages::sisat.guidance-planning.general-diagnosis.table.row :activity="$activity" :employee="$employee" :key="$employee->id" />
             @endforeach
         </flux:table.rows>
     </flux:table>
