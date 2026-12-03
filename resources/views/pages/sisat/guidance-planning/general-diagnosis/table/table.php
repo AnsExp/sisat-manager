@@ -14,12 +14,9 @@ new class extends Component
 
     public Company $company;
 
-    public string $filter = 'all';
+    public SisatActivity $activity;
 
-    public function mount(Company $company)
-    {
-        $this->company = $company;
-    }
+    public string $filter = 'all';
 
     public function updatedFilter()
     {

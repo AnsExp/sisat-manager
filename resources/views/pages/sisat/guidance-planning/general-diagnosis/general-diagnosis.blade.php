@@ -5,7 +5,9 @@
 @endphp
 
 <div class="space-y-6">
+
     <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
+
     <div class="flex gap-4">
         <flux:card>
             <flux:card.body>
@@ -24,6 +26,9 @@
             </flux:card.body>
         </flux:card>
     </div>
-    <livewire:pages::sisat.guidance-planning.general-diagnosis.employees-table :company="$company" />
-    <livewire:pages::sisat.guidance-planning.general-diagnosis.document-store :activity="$activity" />
+
+    <livewire:pages::sisat.guidance-planning.general-diagnosis.table :activity="$activity" :company="$company" />
+    <livewire:pages::sisat.guidance-planning.general-diagnosis.documents :activity="$activity" :company="$company" />
+    <livewire:pages::sisat.guidance-planning.general-diagnosis.store :activity="$activity" />
+
 </div>
