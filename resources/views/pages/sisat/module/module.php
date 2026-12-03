@@ -42,7 +42,6 @@ new class extends Component
 
     public function documentExists()
     {
-        return true;
         $slug = str_replace('_', '-', $this->activity->slug);
 
         return View::exists("documents.activities.{$slug}");
@@ -50,11 +49,6 @@ new class extends Component
 
     public function downloadActivityDocument()
     {
-        return download_pdf('documents.activities.process-mapping', [
-            'company' => $this->company,
-            'module' => $this->module,
-            'activity' => $this->activity,
-        ], "{$this->company->slug}-[{$this->activity->slug}].pdf");
         $slug = str_replace('_', '-', $this->activity->slug);
         if (View::exists("documents.activities.{$slug}")) {
             return download_pdf("documents.activities.{$slug}", [
