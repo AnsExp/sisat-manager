@@ -3,9 +3,9 @@
 use App\Models\Company;
 use App\Models\Employee;
 use App\Models\SisatActivity;
+use App\Models\SisatResult;
 use Flux\Flux;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -53,26 +53,15 @@ new class extends Component
 
     public function download(int $idResult)
     {
-        if ($this->employee === null) {
-            return;
-        }
+        $storage = storage();
+        $result = SisatResult::find($idResult);
 
-        $result = $this->activity
-            ->results()
-            ->where('company_id', $this->company->id)
-            ->where('results->employee->id', $this->employee->id)
-            ->find($idResult);
-
-        $evaluation = $result?->results['evaluation'] ?? null;
-        $path = $evaluation['path'] ?? null;
-        $storage = Storage::disk('local');
-
-        if ($path === null || ! $storage->exists($path)) {
+        if (! $storage->exists($result->results['evaluation']['path'] ?? '')) {
             Flux::toast('No se encontró el archivo dentro del sistema.', variant: 'danger');
 
             return;
         }
 
-        return $storage->download($path, $evaluation['filename'] ?? basename($path));
+        return download($result->results['evaluation']['path'], $result->results['evaluation']['filename']);
     }
 };
