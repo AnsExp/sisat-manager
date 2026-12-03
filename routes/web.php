@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\Company;
+use App\Models\SisatActivity;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -28,8 +31,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::view('/test', 'test');
+
 Route::get('/test/pdf', function () {
-    $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('test-pdf');
+    $company = Company::find(5);
+    $activity = SisatActivity::findBySlug('general_diagnosis');
+    $module = $activity->module;
+    $pdf = Pdf::loadView('documents.activities.general-diagnosis', compact('company', 'module', 'activity'));
+
     return $pdf->stream();
 });
 

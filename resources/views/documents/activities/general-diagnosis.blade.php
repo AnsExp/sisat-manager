@@ -1,3 +1,20 @@
+@php
+
+    use App\Enums\CompanyCategory;
+    use App\Enums\Gender;
+
+    /**
+     * @var App\Models\Company $company
+     * @var App\Models\SisatModule $module
+     * @var App\Models\SisatActivity $activity
+     */
+
+    $totalEmployees = $company->employees()->count();
+    $totalEmployeesMale = $company->employees()->where('gender', Gender::MALE->value)->count();
+    $totalEmployeesFemale = $company->employees()->where('gender', Gender::FEMALE->value)->count();
+
+@endphp
+
 <!DOCTYPE html>
 <html lang="es">
 
@@ -11,7 +28,8 @@
             font-size: 8.5pt;
         }
 
-        th {
+        th,
+        .th {
             background-color: #d7e3f6;
             text-align: left;
         }
@@ -74,7 +92,8 @@
                 </td>
                 <td style="width: 50%;" rowspan="2">
                     <p style="text-align: center; font-weight: bold;">DIAGNÓSTICO GENERAL DE SALUD EN EL TRABAJO</p>
-                    <p style="text-align: center; font-size: 8pt; color: gray;">SISTEMA DE GESTIÓN DE SEGURIDAD Y SALUD EN EL TRABAJO</p>
+                    <p style="text-align: center; font-size: 8pt; color: gray;">SISTEMA DE GESTIÓN DE SEGURIDAD Y SALUD
+                        EN EL TRABAJO</p>
                 </td>
                 <th style="width: 25%;">Código: SISAT-C2-INF-001<br>Versión: 01</th>
             </tr>
@@ -96,19 +115,19 @@
         <tbody>
             <tr>
                 <th>Razón Social / Institución:</th>
-                <td>[Nombre o Razón Social]</td>
+                <td>{{ $company->name }}</td>
                 <th>RUC:</th>
-                <td>[Número de RUC]</td>
+                <td>{{ $company->ruc }}</td>
             </tr>
             <tr>
                 <th>Actividad Económica (CIIU):</th>
-                <td>[Código CIIU y descripción]</td>
+                <td>{{ $company->ciiu->code }}</td>
                 <th>Categoría SISAT:</th>
-                <td>[Cat. I / II / III / IV / V]</td>
+                <td>{{ CompanyCategory::fromCompany($company)->label() }}</td>
             </tr>
             <tr>
                 <th>Dirección del Centro de Trabajo:</th>
-                <td>[Provincia, cantón, parroquia, calles]</td>
+                <td>{{ $company->address }}</td>
                 <th>Período Evaluado:</th>
                 <td>[Ej. Enero – Diciembre 2026]</td>
             </tr>
@@ -122,7 +141,7 @@
                 <th>Médico Ocupacional Responsable:</th>
                 <td>[Nombre completo y Nro. Senescyt/ACESS]</td>
                 <th>Total Trabajadores:</th>
-                <td>[N° total activos]</td>
+                <td>{{ $totalEmployees }}</td>
             </tr>
         </tbody>
     </table>
@@ -136,7 +155,8 @@
     </table>
 
     <p>
-        Distribución estadística de la población activa evaluada mediante el Formulario de Evaluación Médica Ocupacional (FEMO) y registros de Talento Humano:
+        Distribución estadística de la población activa evaluada mediante el Formulario de Evaluación Médica Ocupacional
+        (FEMO) y registros de Talento Humano:
     </p>
 
     <table>
@@ -150,51 +170,97 @@
             <tr>
                 <td>Sexo</td>
                 <td>Masculino</td>
-                <td>[n]</td>
-                <td>[%]</td>
+                <td>{{ $totalEmployeesMale }}</td>
+                <td>{{ number_format(($totalEmployeesMale / $totalEmployees) * 100, 2) }}%</td>
             </tr>
             <tr>
                 <th>Sexo</th>
                 <th>Femenino</th>
-                <th>[n]</th>
-                <th>[%]</th>
+                <th>{{ $totalEmployeesFemale }}</th>
+                <th>{{ number_format(($totalEmployeesFemale / $totalEmployees) * 100, 2) }}%</th>
             </tr>
             <tr>
                 <td>Grupo Etario</td>
                 <td>18 a 29 años</td>
-                <td>[n]</td>
-                <td>[%]</td>
+                <td>
+                    @php
+                        $count = $company
+                            ->employees()
+                            ->whereNotNull('birthday')
+                            ->whereBetween('birthday', [
+                                now()->subYears(29)->toDateString(),
+                                now()->subYears(18)->toDateString()
+                            ])
+                            ->count();
+                    @endphp
+                    {{ $count }}
+                </td>
+                <td>{{ number_format(($count / $totalEmployees) * 100, 2) }}%</td>
             </tr>
             <tr>
                 <th>Grupo Etario</th>
                 <th>30 a 44 años</th>
-                <th>[n]</th>
-                <th>[%]</th>
+                <th>
+                    @php
+                        $count = $company
+                            ->employees()
+                            ->whereNotNull('birthday')
+                            ->whereBetween('birthday', [
+                                now()->subYears(44)->toDateString(),
+                                now()->subYears(30)->toDateString()
+                            ])
+                            ->count();
+                    @endphp
+                    {{ $count }}
+                </th>
+                <th>{{ number_format(($count / $totalEmployees) * 100, 2) }}%</th>
             </tr>
             <tr>
                 <td>Grupo Etario</td>
                 <td>45 a 59 años</td>
-                <td>[n]</td>
-                <td>[%]</td>
+                <td>
+                    @php
+                        $count = $company
+                            ->employees()
+                            ->whereNotNull('birthday')
+                            ->whereBetween('birthday', [
+                                now()->subYears(59)->toDateString(),
+                                now()->subYears(45)->toDateString()
+                            ])
+                            ->count();
+                    @endphp
+                    {{ $count }}
+                </td>
+                <td>{{ number_format(($count / $totalEmployees) * 100, 2) }}%</td>
             </tr>
             <tr>
                 <th>Grupo Etario</th>
                 <th>60 años o más</th>
-                <th>[n]</th>
-                <th>[%]</th>
+                <th>
+                    @php
+                        $count = $company
+                            ->employees()
+                            ->whereNotNull('birthday')
+                            ->whereDate('birthday', '<=', now()->subYears(60)->toDateString())
+                            ->count();
+                    @endphp
+                    {{ $count }}
+                </th>
+                <th>{{ number_format(($count / $totalEmployees) * 100, 2) }}%</th>
             </tr>
-            <tr>
-                <td>Área / Tipo de Labor</td>
-                <td>Administrativo</td>
-                <td>[n]</td>
-                <td>[%]</td>
-            </tr>
-            <tr>
-                <th>Área / Tipo de Labor</th>
-                <th>Operativo / Técnico / Producción</th>
-                <th>[n]</th>
-                <th>[%]</th>
-            </tr>
+            @foreach ($company->workspaces()->orderBy('name')->get() as $workspace)
+                @foreach ($workspace->positions()->orderBy('name')->get() as $position)
+                    @php
+                        $employeesInPositionCount = $position->employees()->count();
+                    @endphp
+                    <tr>
+                        <td @class(['th' => !$loop->odd])>Área / Cargo</td>
+                        <td @class(['th' => !$loop->odd])>{{ $workspace->name }} / {{ $position->name }}</td>
+                        <td @class(['th' => !$loop->odd])>{{ $employeesInPositionCount }}</td>
+                        <td @class(['th' => !$loop->odd])>{{ number_format(($employeesInPositionCount / $totalEmployees) * 100, 2) }}%</td>
+                    </tr>
+                @endforeach
+            @endforeach
             <tr>
                 <td>Grupos de Atención Prioritaria</td>
                 <td>Embarazadas / Lactancia / Discapacidad / Enf. Catastrófica</td>
@@ -219,7 +285,8 @@
     </table>
 
     <p>
-        Relación de puestos de trabajo según perfil de exposición a factores de riesgo ocupacional (Componentes 2 y 7 SISAT):
+        Relación de puestos de trabajo según perfil de exposición a factores de riesgo ocupacional (Componentes 2 y 7
+        SISAT):
     </p>
 
     <table>
@@ -228,7 +295,8 @@
                 <th class="accent">Código y Nombre del GES</th>
                 <th class="accent">Áreas / Puestos Incluidos</th>
                 <th class="accent">N° Trab.</th>
-                <th class="accent">Factores de Riesgo Predominantes (Físico, Químico, Biológico, Ergonómico, Psicosocial, Mecánico)</th>
+                <th class="accent">Factores de Riesgo Predominantes (Físico, Químico, Biológico, Ergonómico,
+                    Psicosocial, Mecánico)</th>
             </tr>
             <tr>
                 <td>GES-01: Administrativo</td>
@@ -240,7 +308,8 @@
                 <th>GES-02: Operativo / Planta</th>
                 <th>Producción, Bodega, Mantenimiento, Limpieza</th>
                 <th>[n]</th>
-                <th>Físico (ruido, vibración, temperatura), Mecánico (maquinaria, herramientas), Ergonómico (cargas)</th>
+                <th>Físico (ruido, vibración, temperatura), Mecánico (maquinaria, herramientas), Ergonómico (cargas)
+                </th>
             </tr>
             <tr>
                 <td>GES-03: Logística / Campo</td>
@@ -553,19 +622,24 @@
     </table>
 
     <p>
-        1. Vigilancia Epidemiológica Prioritaria: [Ej. Implementar programa de vigilancia ergonómica, higiene postural y pausas activas dirigido al GES-02 debido a la prevalencia de trastornos musculoesqueléticos].
+        1. Vigilancia Epidemiológica Prioritaria: [Ej. Implementar programa de vigilancia ergonómica, higiene postural y
+        pausas activas dirigido al GES-02 debido a la prevalencia de trastornos musculoesqueléticos].
     </p>
 
     <p>
-        2. Prevención de Enfermedades Crónicas No Transmisibles: [Ej. Ejecutar campañas trimestrales de control de presión arterial, nutrición saludable y actividad física para el personal con sobrepeso, dislipidemia o hipertensión].
+        2. Prevención de Enfermedades Crónicas No Transmisibles: [Ej. Ejecutar campañas trimestrales de control de
+        presión arterial, nutrición saludable y actividad física para el personal con sobrepeso, dislipidemia o
+        hipertensión].
     </p>
 
     <p>
-        3. Gestión de Aptitud y Restricciones Laborales: [Ej. Realizar seguimiento médico trimestral a los trabajadores catalogados como 'Apto en observación' y verificar el cumplimiento de reubicaciones o adaptaciones de puesto].
+        3. Gestión de Aptitud y Restricciones Laborales: [Ej. Realizar seguimiento médico trimestral a los trabajadores
+        catalogados como 'Apto en observación' y verificar el cumplimiento de reubicaciones o adaptaciones de puesto].
     </p>
 
     <p>
-        4. Cumplimiento Documental SISAT: [Ej. Completar las evaluaciones médicas periódicas pendientes y mantener actualizado el archivo clínico confidencial conforme al Acuerdo Ministerial MSP Nro. 00004-2026].
+        4. Cumplimiento Documental SISAT: [Ej. Completar las evaluaciones médicas periódicas pendientes y mantener
+        actualizado el archivo clínico confidencial conforme al Acuerdo Ministerial MSP Nro. 00004-2026].
     </p>
 
     <table>

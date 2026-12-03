@@ -22,6 +22,10 @@ class Workspace extends Model
         return $this->belongsTo(Company::class);
     }
 
+    /**
+     * Summary of positions
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Position, Workspace>
+     */
     public function positions()
     {
         return $this->hasMany(Position::class);

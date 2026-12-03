@@ -65,8 +65,10 @@ if (! function_exists('download_pdf')) {
 }
 
 if (! function_exists('download')) {
-    function download(string $path, ?string $filename = null) {
+    function download(string $path, ?string $filename = null)
+    {
         $storage = storage();
+
         return response()->streamDownload(
             fn () => print ($storage->get($path)),
             $filename ?? basename($path),

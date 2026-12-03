@@ -24,6 +24,10 @@ use Illuminate\Support\Carbon;
 #[Fillable(['name', 'slug', 'ciiu_id', 'ruc', 'address', 'email'])]
 class Company extends Model
 {
+    /**
+     * Summary of workspaces
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany<Workspace, Company>
+     */
     public function workspaces()
     {
         return $this->hasMany(Workspace::class);
