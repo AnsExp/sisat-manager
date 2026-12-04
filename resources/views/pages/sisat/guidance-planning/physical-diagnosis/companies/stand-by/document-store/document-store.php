@@ -17,13 +17,6 @@ new class extends Component
 
     public ?TemporaryUploadedFile $document = null;
 
-    public SisatActivity $activity;
-
-    public function mount(SisatActivity $activity)
-    {
-        $this->activity = $activity;
-    }
-
     #[On('document-store')]
     public function documentStore(int $employeeId)
     {
@@ -41,17 +34,13 @@ new class extends Component
     public function submit()
     {
         $this->validate();
-        $path = sprintf(
-            '/%s/%s/%s.%s',
-            $this->activity->module->slug,
-            $this->activity->slug,
-            uniqid(),
-            $this->document->extension(),
-        );
+        $document = $this->document;
+        $uuid = uniqid();
+        $path = 'guidance_planning/physical_diagnosis/'.$uuid.'.'.$document->getClientOriginalExtension();
         $storage = Storage::disk('local');
-        $storage->put($path, $this->document->getContent());
+        $storage->put($path, $document->getContent());
         $this->document = null;
-        $this->activity->results()->create([
+        SisatActivity::findBySlug('physical_diagnosis')->results()->create([
             'company_id' => $this->employee->company_id,
             'results' => [
                 'employee' => [

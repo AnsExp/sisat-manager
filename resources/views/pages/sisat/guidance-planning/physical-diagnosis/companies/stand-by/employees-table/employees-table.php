@@ -40,7 +40,7 @@ new class extends Component
             return $query->paginate(10);
         }
 
-        $results = SisatActivity::findBySlug('general_diagnosis')
+        $results = SisatActivity::findBySlug('physical_diagnosis')
             ?->results()
             ->where('company_id', $this->company->id);
 
@@ -59,7 +59,7 @@ new class extends Component
 
     public function employeeHasDocument(int $employeeId)
     {
-        return SisatActivity::findBySlug('general_diagnosis')
+        return SisatActivity::findBySlug('physical_diagnosis')
             ->results()
             ->where('company_id', $this->company->id)
             ->where('results->employee->id', $employeeId)

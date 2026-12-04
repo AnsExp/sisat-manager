@@ -36,11 +36,11 @@ new class extends Component
         $this->validate();
         $document = $this->document;
         $uuid = uniqid();
-        $path = 'guidance_planning/general_diagnosis/'.$uuid.'.'.$document->getClientOriginalExtension();
+        $path = 'guidance_planning/mental_diagnosis/'.$uuid.'.'.$document->getClientOriginalExtension();
         $storage = Storage::disk('local');
         $storage->put($path, $document->getContent());
         $this->document = null;
-        SisatActivity::findBySlug('general_diagnosis')->results()->create([
+        SisatActivity::findBySlug('mental_diagnosis')->results()->create([
             'company_id' => $this->employee->company_id,
             'results' => [
                 'employee' => [

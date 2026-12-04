@@ -6,8 +6,6 @@ use App\Enums\EvaluationType;
 use App\Models\Company;
 use App\Models\SisatActivity;
 use Carbon\CarbonInterface;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Query\Builder as QueryBuilder;
 
 /**
  * Reglas del diagnostico general de los trabajadores de una empresa, segun el
@@ -37,7 +35,7 @@ final class GeneralDiagnosisQuery
      * Trabajadores considerados (sin retirados), con las columnas del ultimo
      * examen disponibles como latest.employee_id, latest.type y latest.created_at.
      */
-    public function employees(): Builder
+    public function employees()
     {
         return $this->company
             ->employees()
@@ -49,12 +47,12 @@ final class GeneralDiagnosisQuery
                 ->orWhere('latest.type', '!=', EvaluationType::WITHDRAWAL->value));
     }
 
-    public function diagnosed(): Builder
+    public function diagnosed()
     {
         return $this->employees()->where('latest.created_at', '>', self::validSince());
     }
 
-    public function undiagnosed(): Builder
+    public function undiagnosed()
     {
         return $this->employees()->where(fn ($q) => $q
             ->whereNull('latest.employee_id')
@@ -106,7 +104,7 @@ final class GeneralDiagnosisQuery
     /**
      * Ultimo resultado de la actividad por trabajador (PostgreSQL DISTINCT ON).
      */
-    private function latestResults(): QueryBuilder
+    private function latestResults()
     {
         return $this->activity
             ->results()
