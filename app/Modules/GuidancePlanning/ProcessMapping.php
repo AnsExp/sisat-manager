@@ -2,13 +2,29 @@
 
 namespace App\Modules\GuidancePlanning;
 
-use App\Enums\ProcessMappingStep;
-use App\Modules\StepChecklistCalculate;
+use App\Models\Company;
+use App\Models\SisatActivity;
+use App\Modules\ActivityItem;
 
-class ProcessMapping extends StepChecklistCalculate
+class ProcessMapping implements ActivityItem
 {
-    protected function steps(): string
+    public function calculate(Company $company, SisatActivity $activity)
     {
-        return ProcessMappingStep::class;
+        $totalResults = $activity
+            ->results()
+            ->where('company_id', $company->id)
+            ->count();
+
+        if ($totalResults === 0) {
+            return 1;
+        }
+
+        $results = $activity
+            ->results()
+            ->where('company_id', $company->id)
+            ->whereNotNull('results->process_map')
+            ->count();
+
+        return $results / $totalResults;
     }
 }
