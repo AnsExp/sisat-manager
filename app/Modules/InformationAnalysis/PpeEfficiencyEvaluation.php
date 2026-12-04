@@ -11,12 +11,4 @@ class PpeEfficiencyEvaluation extends StepChecklistCalculate
     {
         return PpeEfficiencyEvaluationStep::class;
     }
-
-    /**
-     * Sin registros se considera cumplida (criterio que ya tenía la actividad).
-     */
-    protected function whenEmpty(): float
-    {
-        return 1;
-    }
 }
