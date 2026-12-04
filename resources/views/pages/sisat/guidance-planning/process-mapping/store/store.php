@@ -41,6 +41,7 @@ new class extends Component
 
             Flux::toast('Se ha creado un nuevo proceso: '.$this->name);
             Flux::modal('process-mapping')->close();
+            $this->dispatch('process-mapping-update');
 
             $this->reset('name');
         });
