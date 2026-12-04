@@ -11,12 +11,4 @@ class WorkHazardBaseline extends StepChecklistCalculate
     {
         return WorkHazardBaselineStep::class;
     }
-
-    /**
-     * Sin registros se considera cumplida (criterio que ya tenía la actividad).
-     */
-    protected function whenEmpty(): float
-    {
-        return 1;
-    }
 }
