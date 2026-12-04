@@ -2,11 +2,12 @@
     <flux:modal name="process-mapping">
         <form class="space-y-4" wire:submit.prevent="submit">
             {{-- Etapa actual → etapa nueva --}}
-            <flux:heading>
-                Nuevo proceso
-            </flux:heading>
+            <div>
+                <flux:heading size="lg">Nuevo proceso</flux:heading>
+                <flux:subheading>Describe la actividad o método de trabajo que se mapeará.</flux:subheading>
+            </div>
 
-            <flux:input labbel="Nuevo proceso" wire:model="name" placeholder="Ej.: Mover producto" />
+            <flux:input label="Nombre del proceso" wire:model="name" placeholder="Ej.: Mover producto" />
 
             <div class="flex justify-end gap-2">
                 <flux:modal.close>

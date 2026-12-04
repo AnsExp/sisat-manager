@@ -28,4 +28,3 @@
         Apoyo: {{ $activity->support?->label() ?? '-' }}
     </flux:subheading>
 </div>
-<flux:separator variant="subtle" />
