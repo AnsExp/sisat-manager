@@ -3,6 +3,7 @@
 use App\Models\Company;
 use App\Models\SisatActivity;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 /**
@@ -36,5 +37,11 @@ new class extends Component
             ->results()
             ->where('company_id', $this->company->id)
             ->paginate(10);
+    }
+
+    #[On('inspection-stored')]
+    public function reload(): void
+    {
+        unset($this->data);
     }
 };
