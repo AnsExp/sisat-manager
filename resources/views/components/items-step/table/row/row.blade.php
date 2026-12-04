@@ -15,7 +15,9 @@
         </flux:table.cell>
     @endforeach
 
-    <flux:table.cell align="end">
+    <flux:table.cell class="flex gap-2" align="end">
+        <flux:button size="xs" variant="ghost" icon="document"
+            wire:click="$dispatch('document-store',{idResult:{{ $record->id }}})" />
         @if ($removable)
             <flux:button size="xs" variant="ghost" icon="trash" wire:click="remove"
                 wire:confirm="¿Eliminar este ítem y sus pasos marcados?" />

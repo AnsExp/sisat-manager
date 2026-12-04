@@ -1,10 +1,10 @@
 {{--
-    Tablero de pasos completo para ítems que el usuario ingresa en el módulo:
-    botón «Agregar», resumen y tabla con una fila (eliminable) por ítem.
+Tablero de pasos completo para ítems que el usuario ingresa en el módulo:
+botón «Agregar», resumen y tabla con una fila (eliminable) por ítem.
 
-    <x-items-step.entered-board :steps="$this->steps()" :records="$this->records" :totals="$this->totals"
-        :company="$company" :activity="$activity" add-text="Agregar brigada" field-label="Brigada"
-        placeholder="Ej.: Primeros auxilios" summary-label="Brigadas" />
+<x-items-step.entered-board :steps="$this->steps()" :records="$this->records" :totals="$this->totals"
+    :company="$company" :activity="$activity" add-text="Agregar brigada" field-label="Brigada"
+    placeholder="Ej.: Primeros auxilios" summary-label="Brigadas" />
 --}}
 @props([
     'steps',
@@ -28,6 +28,7 @@
     <div class="flex flex-wrap items-center justify-between gap-4">
         <livewire:items-step.store :company="$company" :activity="$activity" :add-text="$addText"
             :field-label="$fieldLabel" :placeholder="$placeholder" :modal="$modal" />
+        <livewire:items-step.document :company="$company" :activity="$activity" :steps="$steps" />
 
         @if ($summary)
             <x-items-step.summary :steps="$steps" :totals="$totals" :label="$summaryLabel" />
