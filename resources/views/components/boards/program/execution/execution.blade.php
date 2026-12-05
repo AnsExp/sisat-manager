@@ -1,5 +1,5 @@
 <div>
-    <flux:modal name="program-board-execution" class="md:w-104">
+    <flux:modal name="program-board-execution">
         <form class="space-y-4" wire:submit.prevent="submit">
             <div>
                 <flux:heading>Registrar ejecución</flux:heading>
@@ -11,7 +11,7 @@
 
             <div class="grid grid-cols-2 gap-4">
                 <flux:input label="Participantes" type="number" min="0" wire:model="participants" />
-                <flux:input label="Convocados" type="number" min="1" wire:model="invited" />
+                <flux:input label="Convocados" type="number" min="1" wire:model="invited" readonly disabled />
             </div>
 
             <flux:input label="Evidencia (PDF, opcional)" type="file" accept="application/pdf" wire:model="document" />
