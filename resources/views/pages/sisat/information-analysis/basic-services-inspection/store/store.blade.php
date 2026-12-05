@@ -7,6 +7,11 @@
     <flux:modal :closable="false" name="inspection-store">
         <form class="space-y-4" wire:submit.prevent="submit">
             <flux:input label="Nuevo seguimiento" wire:model="name" />
+            <flux:input
+                label="Desde cuándo se empieza a contar"
+                type="month"
+                wire:model="start"
+            />
             <div class="flex justify-end gap-2">
                 <flux:modal.close>
                     <flux:button variant="ghost" size="sm">Cancelar</flux:button>
