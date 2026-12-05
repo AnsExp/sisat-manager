@@ -15,9 +15,8 @@ new class extends Component
 
     public float $progress = 0;
 
-    public function mount(Company $company)
+    public function mount()
     {
-        $this->company = $company;
         $this->modules = SisatModule::all();
         $this->init();
     }

@@ -1,85 +1,53 @@
 @php
     /**
      * @var App\Models\Company $company
+     * @var App\Models\SisatModule $module
+     * @var App\Models\SisatActivity $activity
      * @var Illuminate\Support\Collection<int,App\Models\SisatModule> $modules
      */
 @endphp
 
-<div class="space-y-6">
-    <div class="relative w-full">
-        <flux:heading size="xl" level="1">{{ $company->name }}</flux:heading>
-        <flux:subheading size="lg" class="flex flex-row gap-3">
-            <p>RUC: {{ $company->ruc }}</p>
-            <p>·</p>
-            <p>{{ $company->employees()->count() }} empleados</p>
-            <p>·</p>
-            <p>CIIU: {{ $company->ciiu->code }}</p>
-            <p>·</p>
-            <p>Riesgo {{ $company->ciiu->level->label() }}</p>
-        </flux:subheading>
-        <flux:text class="mb-6">
-            {{ $company->ciiu->description }}
-        </flux:text>
-        <flux:separator variant="subtle" />
+<div class="mx-auto w-full max-w-7xl space-y-8">
+    <div class="grid items-stretch gap-4 lg:grid-cols-[minmax(0,1.45fr)_minmax(18rem,0.85fr)]">
+        <livewire:pages::companies.show.heading :company="$company" />
+        <livewire:pages::companies.show.progress :company="$company" :modules="$modules" />
     </div>
 
-    @php
-        $formattedProgress = number_format((float) $progress, 2, ',', '.');
-        $clampedProgress = max(0, min(100, (float) $progress));
-
-        [$badgeColor, $barColor, $statusLabel] = match (true) {
-            $clampedProgress >= 80 => ['emerald', 'bg-emerald-500', 'Óptimo'],
-            $clampedProgress >= 50 => ['amber', 'bg-amber-500', 'En progreso'],
-            default => ['rose', 'bg-rose-500', 'Bajo'],
-        };
-    @endphp
-
-    <div class="space-y-2">
-        <div class="flex items-center justify-between gap-3">
-            <flux:heading size="lg" level="2" class="font-mono tabular-nums tracking-tight">
-                {{ $formattedProgress }}%
-            </flux:heading>
-
-            <flux:badge size="sm" :color="$badgeColor" inset="top bottom">
-                {{ $statusLabel }}
-            </flux:badge>
+    <section class="space-y-4">
+        <div class="space-y-1">
+            <flux:heading size="lg" level="2">Objetivos a cumplir</flux:heading>
+            <flux:subheading>Avance por módulo y actividad.</flux:subheading>
         </div>
 
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-            <div class="h-full rounded-full transition-all duration-500 {{ $barColor }}"
-                style="width: {{ $clampedProgress }}%"></div>
+        <div class="space-y-3">
+            @foreach ($modules as $module)
+                <livewire:pages::companies.show.sisat-module :company="$company" :module="$module" />
+            @endforeach
         </div>
-    </div>
+    </section>
 
-    <flux:heading size="lg" level="2">Objetivos a cumplir</flux:heading>
-    <div class="space-y-2">
-        @foreach ($modules as $module)
-            <livewire:pages::companies.show.sisat-module :company="$company" :module="$module" />
-        @endforeach
-    </div>
-    <div class="flex justify-between items-center">
-        <div>
-            <flux:heading size="lg" level="2">Estructura Organizacional y Personal</flux:heading>
-            <flux:subheading>Gestiona las áreas de trabajo, cargos y nómina asignada para evaluaciones.
-            </flux:subheading>
+    <section class="space-y-4">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div class="space-y-1">
+                <flux:heading size="lg" level="2">Estructura organizacional y personal</flux:heading>
+                <flux:subheading>Gestiona las áreas de trabajo, cargos y nómina asignada para evaluaciones.</flux:subheading>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <flux:modal.trigger name="form-workspace">
+                    <flux:button size="sm" icon="plus">Área</flux:button>
+                </flux:modal.trigger>
+                <flux:modal.trigger name="form-position">
+                    <flux:button size="sm" icon="plus">Cargo</flux:button>
+                </flux:modal.trigger>
+                <flux:modal.trigger name="form-employee">
+                    <flux:button size="sm" icon="plus" variant="primary">Empleado</flux:button>
+                </flux:modal.trigger>
+            </div>
         </div>
-        <div class="flex gap-2">
-            <flux:modal.trigger name="form-workspace">
-                <flux:button size="sm" icon="plus">Área</flux:button>
-            </flux:modal.trigger>
-            <flux:modal.trigger name="form-position">
-                <flux:button size="sm" icon="plus">Cargo</flux:button>
-            </flux:modal.trigger>
-            <flux:modal.trigger name="form-employee">
-                <flux:button size="sm" icon="plus" variant="primary">Empleado</flux:button>
-            </flux:modal.trigger>
-        </div>
-    </div>
-    <flux:card body="inset" variant="outline">
-        <flux:card.body>
-            <livewire:pages::companies.show.company-employees :company="$company" />
-        </flux:card.body>
-    </flux:card>
+
+        <livewire:pages::companies.show.company-employees :company="$company" />
+    </section>
+
     <livewire:pages::companies.show.form-workspace :company="$company" />
     <livewire:pages::companies.show.form-position :company="$company" />
     <livewire:pages::companies.show.form-employee :company="$company" />
