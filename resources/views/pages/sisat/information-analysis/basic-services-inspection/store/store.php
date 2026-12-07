@@ -17,14 +17,24 @@ new class extends Component
 
     public string $name = '';
 
-    public function rules()
+    public string $start = '';
+
+    public function mount(Company $company, SisatActivity $activity): void
+    {
+        $this->company = $company;
+        $this->activity = $activity;
+        $this->start = now()->format('Y-m');
+    }
+
+    public function rules(): array
     {
         return [
             'name' => ['required', 'string', 'min:3', 'max:255'],
+            'start' => ['required', 'date_format:Y-m'],
         ];
     }
 
-    public function submit()
+    public function submit(): void
     {
         $this->validate();
 
@@ -36,6 +46,7 @@ new class extends Component
                     'results' => [
                         'item' => [
                             'name' => $this->name,
+                            'start' => $this->start,
                         ],
                         'schedule' => [
                             //
@@ -56,6 +67,7 @@ new class extends Component
                 ]);
 
             $this->reset('name');
+            $this->start = now()->format('Y-m');
             $this->dispatch('inspection-stored');
 
             Flux::modal('inspection-store')->close();

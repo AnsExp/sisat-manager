@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\SisatResult;
+use Flux\Flux;
 use Illuminate\Support\Facades\Date;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -14,6 +15,14 @@ new class extends Component
 {
     public SisatResult $result;
 
+    public int $year;
+
+    public function mount(SisatResult $result, ?int $year = null): void
+    {
+        $this->result = $result;
+        $this->year = $year ?? now()->year;
+    }
+
     /**
      * @return list<array{month: string, label: string, evaluated: bool, future: bool}>
      */
@@ -21,24 +30,35 @@ new class extends Component
     public function months(): array
     {
         $current = now()->format('Y-m');
+        $start = $this->result->results['item']['start']
+            ?? $this->result->created_at?->format('Y-m')
+            ?? now()->format('Y-m');
         $labels = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'];
 
-        return array_map(function (string $label, int $i) use ($current) {
-            $month = sprintf('%04d-%02d', now()->year, $i + 1);
+        return array_map(function (string $label, int $i) use ($current, $start) {
+            $month = sprintf('%04d-%02d', $this->year, $i + 1);
 
             return [
                 'month' => $month,
                 'label' => $label,
                 'evaluated' => $this->monthEvaluated($month),
-                'future' => $month > $current,
+                'future' => $this->year > now()->year || $month > $current,
+                'before_start' => $month < $start,
             ];
         }, $labels, array_keys($labels));
     }
 
     public function toggle(string $month): void
     {
-        // Solo meses del año en curso que ya llegaron.
-        if (! preg_match('/^\d{4}-\d{2}$/', $month) || $month > now()->format('Y-m') || ! str_starts_with($month, (string) now()->year)) {
+        $start = $this->result->results['item']['start']
+            ?? $this->result->created_at?->format('Y-m')
+            ?? now()->format('Y-m');
+
+        // Solo meses del año en curso que ya llegaron y pertenecen al seguimiento.
+        if (! preg_match('/^\d{4}-\d{2}$/', $month)
+            || $month < $start
+            || $month > now()->format('Y-m')
+            || ! str_starts_with($month, (string) $this->year)) {
             return;
         }
 
@@ -70,5 +90,12 @@ new class extends Component
         }
 
         return false;
+    }
+
+    public function delete()
+    {
+        $this->result->delete();
+        $this->dispatch('inspection-stored');
+        Flux::toast("Se ha eliminado el elemento {$this->result->results['item']['name']}");
     }
 };
