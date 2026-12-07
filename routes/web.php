@@ -18,7 +18,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::prefix('/companies')->group(function () {
 
         Route::livewire('/', 'pages::companies.index')->name('companies.index');
-        Route::livewire('/{company}', 'pages::companies.show')->name('companies.show');
+        Route::livewire('/{company:slug}', 'pages::companies.show')->name('companies.show');
 
     });
 

@@ -11,9 +11,11 @@
 
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="schedule-board-store">
-            <flux:button size="sm" variant="primary">Agregar {{ Str::lower($config['item']) }}</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="schedule-board-store">
+                <flux:button size="sm" variant="primary">Agregar {{ Str::lower($config['item']) }}</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         <div class="flex flex-wrap gap-6 text-sm">
             <div>
@@ -95,11 +97,9 @@
                     </flux:table.cell>
                 </flux:table.row>
             @empty
-                <flux:table.row>
-                    <flux:table.cell colspan="14" class="text-zinc-500">
-                        Aún no hay ítems en el cronograma. Usa «Agregar {{ Str::lower($config['item']) }}».
-                    </flux:table.cell>
-                </flux:table.row>
+                <x-empty-state.row :colspan="14" icon="calendar"
+                    title="El cronograma está vacío"
+                    :description="'Usa «Agregar ' . Str::lower($config['item']) . '» para crear el primer ítem.'" />
             @endforelse
         </flux:table.rows>
     </flux:table>

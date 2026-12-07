@@ -15,9 +15,13 @@
         <flux:table.column></flux:table.column>
     </flux:table.columns>
     <flux:table.rows>
-        @foreach ($this->data as $employee)
+        @forelse ($this->data as $employee)
             <livewire:pages::sisat.records-maintenance.health-records-updating.table-employees-row :employee="$employee"
                 :activity="$activity" :key="$employee->id" />
-        @endforeach
+        @empty
+            <x-empty-state.row :colspan="6" icon="users"
+                title="Aún no hay trabajadores"
+                description="Registra trabajadores en la ficha de la empresa para llevar sus registros de salud." />
+        @endforelse
     </flux:table.rows>
 </flux:table>

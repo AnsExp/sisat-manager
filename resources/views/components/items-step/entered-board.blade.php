@@ -40,11 +40,9 @@ botón «Agregar», resumen y tabla con una fila (eliminable) por ítem.
             <livewire:items-step.table.row :record="$record" :steps="$steps" :display="$record->results['item']['name']"
                 removable :key="'items-step-' . $record->id" />
         @empty
-            <flux:table.row>
-                <flux:table.cell colspan="{{ count($steps::cases()) + 2 }}" class="text-zinc-500">
-                    Aún no hay registros. Usa «{{ $addText }}» para crear la lista.
-                </flux:table.cell>
-            </flux:table.row>
+            <x-empty-state.row :colspan="count($steps::cases()) + 2" icon="queue-list"
+                title="Aún no hay registros"
+                :description="'Usa «' . $addText . '» para crear la lista.'" />
         @endforelse
     </x-items-step.table>
 </div>

@@ -9,9 +9,11 @@
 
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="controls-board-store">
-            <flux:button variant="primary" size="sm">Nueva medida</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="controls-board-store">
+                <flux:button size="sm" variant="primary">Nueva medida</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         <div class="text-sm">
             <span class="text-zinc-500 dark:text-zinc-400">Medidas implementadas</span>
@@ -82,9 +84,9 @@
                     </flux:table.cell>
                 </flux:table.row>
             @empty
-                <flux:table.row>
-                    <flux:table.cell colspan="8" class="text-zinc-500">Aún no hay medidas de control. Usa «Nueva medida».</flux:table.cell>
-                </flux:table.row>
+                <x-empty-state.row :colspan="8" icon="shield-check"
+                    title="Aún no hay medidas de control"
+                    description="Usa «Nueva medida» para registrar la primera." />
             @endforelse
         </flux:table.rows>
     </flux:table>

@@ -56,11 +56,9 @@
                             </flux:table.cell>
                         </flux:table.row>
                     @empty
-                        <flux:table.row>
-                            <flux:table.cell colspan="5" class="text-center">
-                                El trabajador no tiene documentos registrados.
-                            </flux:table.cell>
-                        </flux:table.row>
+                        <x-empty-state.row :colspan="5" icon="document-text"
+                            title="Sin documentos"
+                            description="Este trabajador aún no tiene documentos. Súbelos desde la tabla de trabajadores." />
                     @endforelse
                 </flux:table.rows>
             </flux:table>

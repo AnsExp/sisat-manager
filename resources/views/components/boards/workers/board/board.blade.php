@@ -16,7 +16,9 @@
     @endif
 
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:button variant="primary" size="sm" wire:click="open">{{ $config['action'] }}</flux:button>
+        <x-sisat-header-action>
+            <flux:button size="sm" variant="primary" wire:click="open">{{ $config['action'] }}</flux:button>
+        </x-sisat-header-action>
 
         <flux:input wire:model.live.debounce.300ms="search" size="sm" icon="magnifying-glass"
             placeholder="Buscar trabajador, cédula o puesto" class="max-w-64" />
@@ -87,11 +89,14 @@
                     </flux:table.cell>
                 </flux:table.row>
             @empty
-                <flux:table.row>
-                    <flux:table.cell colspan="{{ count($config['fields']) + 4 }}" class="text-zinc-500">
-                        {{ $config['population'] ? 'Aún no hay registros. Usa «' . $config['action'] . '».' : 'Sin resultados.' }}
-                    </flux:table.cell>
-                </flux:table.row>
+                @php
+                    [$emptyTitle, $emptyText] = match (true) {
+                        $search !== '' || $filter !== 'all' => ['Sin resultados', 'Prueba con otra búsqueda o filtro.'],
+                        (bool) $config['population'] => ['Aún no hay registros', 'Usa «' . $config['action'] . '» para registrar el primero.'],
+                        default => ['Aún no hay trabajadores', 'Registra trabajadores en la ficha de la empresa.'],
+                    };
+                @endphp
+                <x-empty-state.row :colspan="count($config['fields']) + 4" icon="users" :title="$emptyTitle" :description="$emptyText" />
             @endforelse
         </flux:table.rows>
     </flux:table>

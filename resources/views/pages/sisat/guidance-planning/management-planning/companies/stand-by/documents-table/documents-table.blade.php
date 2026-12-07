@@ -6,7 +6,7 @@
             <flux:table.column></flux:table.column>
         </flux:table.columns>
         <flux:table.rows>
-            @foreach ($this->data as $result)
+            @forelse ($this->data as $result)
                 <flux:table.row>
                     <flux:table.cell>
                         {{ $result->created_at }}
@@ -28,7 +28,11 @@
                         </div>
                     </flux:table.cell>
                 </flux:table.row>
-            @endforeach
+            @empty
+                <x-empty-state.row :colspan="3" icon="document-text"
+                    title="Aún no hay documentos"
+                    description="Usa «Subir Documento» para cargar el primero." />
+            @endforelse
         </flux:table.rows>
     </flux:table>
 </div>

@@ -2,9 +2,8 @@
 
 use App\Models\Employee;
 use Flux\Flux;
-use Illuminate\Support\Facades\Log;
-use Illuminate\Support\Facades\Storage;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -12,7 +11,6 @@ new class extends Component {
 
     use WithPagination;
 
-    public string $filter = 'all';
     public Employee $employee;
 
     public function mount(Employee $employee)
@@ -23,26 +21,35 @@ new class extends Component {
     #[Computed]
     public function data()
     {
-        $query = $this->employee->documents()->getQuery();
-        if ($this->filter !== 'all') {
-            $query->where('document_type', $this->filter);
-        }
-        return $query->paginate(10);
+        return $this->employee->documents()->latest()->paginate(10);
     }
 
-    public function download(string $path)
+    /**
+     * Tras subir un documento, vuelve a la primera página para verlo (los más recientes van primero).
+     */
+    #[On('upload-document')]
+    public function documentUploaded()
     {
-        $storage = Storage::disk('local');
-        if (!$storage->exists($path)) {
+        $this->resetPage();
+    }
+
+    public function download(int $documentId)
+    {
+        // Solo documentos de este trabajador: nunca una ruta enviada por el navegador
+        $document = $this->employee->documents()->findOrFail($documentId);
+        $storage = storage();
+
+        if (! $storage->exists($document->filepath)) {
             Flux::toast('No se encontró el archivo dentro del sistema.');
+
             return;
         }
-        Flux::toast('Se descargó un archivo.');
+
         return response()->streamDownload(
-            function () use ($storage, $path): void {
-                echo $storage->get($path);
+            function () use ($storage, $document): void {
+                echo $storage->get($document->filepath);
             },
-            "{$this->employee->id_card}.pdf"
+            $document->filename ?: "{$this->employee->id_card}.pdf"
         );
     }
 };

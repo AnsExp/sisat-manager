@@ -28,11 +28,9 @@
             <livewire:items-step.table.row :record="$records[$id]" :steps="$steps" :display="$display"
                 :key="'items-step-' . $records[$id]->id" />
         @empty
-            <flux:table.row>
-                <flux:table.cell colspan="{{ count($steps::cases()) + 2 }}" class="text-zinc-500">
-                    {{ $emptyText }}
-                </flux:table.cell>
-            </flux:table.row>
+            <x-empty-state.row :colspan="count($steps::cases()) + 2" icon="queue-list"
+                title="Aún no hay registros"
+                :description="$emptyText" />
         @endforelse
     </x-items-step.table>
 </div>

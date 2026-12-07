@@ -12,9 +12,11 @@
 
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="program-board-store">
-            <flux:button variant="primary" size="sm">Programar actividad</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="program-board-store">
+                <flux:button size="sm" variant="primary">Programar actividad</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         <div class="flex flex-wrap gap-6 text-sm">
             <div title="Ejecutadas ÷ programadas hasta el mes en curso">
@@ -83,11 +85,9 @@
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="6" class="text-zinc-500">
-                            No hay actividades programadas en {{ $year }}. Usa «Programar actividad».
-                        </flux:table.cell>
-                    </flux:table.row>
+                    <x-empty-state.row :colspan="6" icon="calendar-days"
+                        :title="'No hay actividades programadas en ' . $year"
+                        description="Usa «Programar actividad» para planificar la primera." />
                 @endforelse
             </flux:table.rows>
         </flux:table>

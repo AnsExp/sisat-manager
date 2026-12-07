@@ -7,9 +7,11 @@
 
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="case-board-store">
-            <flux:button variant="primary" size="sm">Registrar {{ Str::lower($config['item']) }}</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="case-board-store">
+                <flux:button size="sm" variant="primary">Registrar {{ Str::lower($config['item']) }}</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         {{-- Casos que alcanzaron cada etapa (acumulado) --}}
         <div class="flex flex-wrap gap-6 text-sm">

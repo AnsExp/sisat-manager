@@ -15,10 +15,14 @@
             <flux:table.column></flux:table.column>
         </flux:table.columns>
         <flux:table.rows>
-            @foreach ($this->data as $result)
+            @forelse ($this->data as $result)
                 <livewire:pages::sisat.monitoring-evaluation.occupational-epidemiological-research.occupational-epidemiological-research-table-row
                     :result="$result" :key="$result->id" />
-            @endforeach
+            @empty
+                <x-empty-state.row :colspan="6" icon="calendar-days"
+                    title="Aún no hay actividades programadas"
+                    description="Usa «Programar actividad» para planificar la primera." />
+            @endforelse
         </flux:table.rows>
     </flux:table>
 </div>

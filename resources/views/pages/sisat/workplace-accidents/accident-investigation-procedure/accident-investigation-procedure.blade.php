@@ -10,12 +10,12 @@
 @endphp
 
 <div class="space-y-6">
-    <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
-
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="incident-store">
-            <flux:button variant="primary" size="sm">Nuevo evento</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="incident-store">
+                <flux:button size="sm" variant="primary">Nuevo evento</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         {{-- Casos que alcanzaron cada etapa (acumulado) --}}
         <div class="flex flex-wrap gap-6 text-sm">

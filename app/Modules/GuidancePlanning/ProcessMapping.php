@@ -16,7 +16,7 @@ class ProcessMapping implements ActivityItem
             ->count();
 
         if ($totalResults === 0) {
-            return 1;
+            return 0;
         }
 
         $results = $activity

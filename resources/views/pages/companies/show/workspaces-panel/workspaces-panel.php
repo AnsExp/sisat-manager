@@ -11,9 +11,4 @@ new class extends Component
     {
         $this->company = $company;
     }
-
-    public function delimitData(string $filter, int $value)
-    {
-        $this->dispatch('delimit-data', $filter, $value);
-    }
 };

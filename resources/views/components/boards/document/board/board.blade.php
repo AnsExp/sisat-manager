@@ -90,9 +90,9 @@
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="5" class="text-zinc-500">Aún no se subió ninguna versión.</flux:table.cell>
-                    </flux:table.row>
+                    <x-empty-state.row :colspan="5" icon="document-arrow-up"
+                        title="Aún no hay versiones"
+                        description="Sube la primera versión del documento para iniciar su revisión." />
                 @endforelse
             </flux:table.rows>
         </flux:table>

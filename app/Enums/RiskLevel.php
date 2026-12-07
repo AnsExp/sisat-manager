@@ -17,4 +17,16 @@ enum RiskLevel: string
             default => 'No especificado',
         };
     }
+
+    /**
+     * Flux badge color for this level.
+     */
+    public function color(): string
+    {
+        return match ($this) {
+            RiskLevel::LOW => 'green',
+            RiskLevel::MEDIUM => 'amber',
+            RiskLevel::HIGH => 'red',
+        };
+    }
 }

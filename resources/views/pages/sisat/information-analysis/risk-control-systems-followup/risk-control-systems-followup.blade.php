@@ -14,12 +14,12 @@
 @endphp
 
 <div class="space-y-6">
-    <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
-
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="control-system-store">
-            <flux:button size="sm" variant="primary">Agregar sistema de control</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="control-system-store">
+                <flux:button size="sm" variant="primary">Agregar sistema de control</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         {{-- Indicadores del año mostrado --}}
         <div class="flex flex-wrap gap-6 text-sm">
@@ -110,11 +110,9 @@
                         </flux:table.cell>
                     </flux:table.row>
                 @empty
-                    <flux:table.row>
-                        <flux:table.cell colspan="14" class="text-zinc-500">
-                            Aún no hay sistemas de control. Usa «Agregar sistema de control» para crear la lista.
-                        </flux:table.cell>
-                    </flux:table.row>
+                    <x-empty-state.row :colspan="14" icon="shield-check"
+                        title="Aún no hay sistemas de control"
+                        description="Usa «Agregar sistema de control» para crear la lista y programar sus verificaciones." />
                 @endforelse
             </flux:table.rows>
         </flux:table>

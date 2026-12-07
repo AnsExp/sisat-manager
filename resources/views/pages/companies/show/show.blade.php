@@ -6,58 +6,42 @@
 @endphp
 
 <div class="space-y-6">
-    <div class="relative w-full">
-        <flux:heading size="xl" level="1">{{ $company->name }}</flux:heading>
-        <flux:subheading size="lg" class="flex flex-row gap-3">
-            <p>RUC: {{ $company->ruc }}</p>
-            <p>·</p>
-            <p>{{ $company->employees()->count() }} empleados</p>
-            <p>·</p>
-            <p>CIIU: {{ $company->ciiu->code }}</p>
-            <p>·</p>
-            <p>Riesgo {{ $company->ciiu->level->label() }}</p>
-        </flux:subheading>
-        <flux:text class="mb-6">
-            {{ $company->ciiu->description }}
-        </flux:text>
-        <flux:separator variant="subtle" />
-    </div>
+    <livewire:pages::companies.show.company-header :company="$company" :progress="$progress" />
 
+    {{-- Objetivos: el buscador filtra actividades en el navegador (ignora mayúsculas y tildes) --}}
     @php
-        $formattedProgress = number_format((float) $progress, 2, ',', '.');
-        $clampedProgress = max(0, min(100, (float) $progress));
-
-        [$badgeColor, $barColor, $statusLabel] = match (true) {
-            $clampedProgress >= 80 => ['emerald', 'bg-emerald-500', 'Óptimo'],
-            $clampedProgress >= 50 => ['amber', 'bg-amber-500', 'En progreso'],
-            default => ['rose', 'bg-rose-500', 'Bajo'],
-        };
+        $activityNames = $modules->flatMap(
+            fn($module) => App\Modules\ModuleChecker::activitiesForModule($company, $module)->pluck('name'),
+        );
     @endphp
-
-    <div class="space-y-2">
-        <div class="flex items-center justify-between gap-3">
-            <flux:heading size="lg" level="2" class="font-mono tabular-nums tracking-tight">
-                {{ $formattedProgress }}%
-            </flux:heading>
-
-            <flux:badge size="sm" :color="$badgeColor" inset="top bottom">
-                {{ $statusLabel }}
-            </flux:badge>
+    <div class="space-y-4" x-data="{
+        search: '',
+        names: @js($activityNames),
+        normalize: (text) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase(),
+        matches(name) { return this.normalize(name).includes(this.normalize(this.search.trim())) },
+        get searching() { return this.search.trim() !== '' },
+    }">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+                <flux:heading size="lg" level="2">Objetivos a cumplir</flux:heading>
+                <flux:subheading>Avance de cada módulo según sus actividades.</flux:subheading>
+            </div>
+            <flux:input x-model="search" icon="magnifying-glass" size="sm" placeholder="Buscar actividad"
+                class="max-w-64" clearable />
         </div>
 
-        <div class="h-2.5 w-full overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-700">
-            <div class="h-full rounded-full transition-all duration-500 {{ $barColor }}"
-                style="width: {{ $clampedProgress }}%"></div>
+        <div class="space-y-2">
+            @foreach ($modules as $module)
+                <livewire:pages::companies.show.sisat-module :company="$company" :module="$module" />
+            @endforeach
+        </div>
+
+        <div x-show="searching && !names.some(name => matches(name))" style="display: none"
+            class="rounded-lg border border-dashed border-zinc-300 py-8 text-center dark:border-zinc-600">
+            <flux:text>No se encontraron actividades para «<span x-text="search.trim()"></span>».</flux:text>
         </div>
     </div>
-
-    <flux:heading size="lg" level="2">Objetivos a cumplir</flux:heading>
-    <div class="space-y-2">
-        @foreach ($modules as $module)
-            <livewire:pages::companies.show.sisat-module :company="$company" :module="$module" />
-        @endforeach
-    </div>
-    <div class="flex justify-between items-center">
+    <div class="flex flex-wrap items-end justify-between gap-4">
         <div>
             <flux:heading size="lg" level="2">Estructura Organizacional y Personal</flux:heading>
             <flux:subheading>Gestiona las áreas de trabajo, cargos y nómina asignada para evaluaciones.
@@ -75,11 +59,9 @@
             </flux:modal.trigger>
         </div>
     </div>
-    <flux:card body="inset" variant="outline">
-        <flux:card.body>
-            <livewire:pages::companies.show.company-employees :company="$company" />
-        </flux:card.body>
-    </flux:card>
+    <div class="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
+        <livewire:pages::companies.show.company-employees :company="$company" />
+    </div>
     <livewire:pages::companies.show.form-workspace :company="$company" />
     <livewire:pages::companies.show.form-position :company="$company" />
     <livewire:pages::companies.show.form-employee :company="$company" />

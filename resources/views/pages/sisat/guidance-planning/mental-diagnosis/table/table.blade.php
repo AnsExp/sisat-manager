@@ -20,9 +20,13 @@
             <flux:table.column>Diagnostico</flux:table.column>
         </flux:table.columns>
         <flux:table.rows>
-            @foreach ($this->data as $employee)
+            @forelse ($this->data as $employee)
                 <livewire:pages::sisat.guidance-planning.mental-diagnosis.table.row :activity="$activity" :employee="$employee" :key="$employee->id" />
-            @endforeach
+            @empty
+                <x-empty-state.row :colspan="4" icon="users"
+                    :title="$filter === 'all' ? 'Aún no hay trabajadores' : 'Ningún trabajador en este filtro'"
+                    :description="$filter === 'all' ? 'Registra trabajadores en la ficha de la empresa para empezar a cargar diagnósticos.' : 'Prueba con otro filtro para ver más trabajadores.'" />
+            @endforelse
         </flux:table.rows>
     </flux:table>
 

@@ -13,8 +13,6 @@
 
 <div class="space-y-6">
 
-    <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
-
     @php
         $indicators = [
             ['label' => 'Considerados', 'value' => $stats['considered'], 'icon' => 'users', 'color' => 'text-zinc-800 dark:text-white', 'iconColor' => 'text-zinc-400',

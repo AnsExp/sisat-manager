@@ -62,7 +62,7 @@
                         @endif
                     </flux:card>
                 @empty
-                    <p class="text-xs text-zinc-500">Sin casos en esta etapa.</p>
+                    <div class="rounded-lg border border-dashed border-zinc-200 px-3 py-6 text-center text-xs text-zinc-400 dark:border-zinc-700 dark:text-zinc-500">Sin casos en esta etapa</div>
                 @endforelse
 
                 @if ($this->incidents->hasPages())

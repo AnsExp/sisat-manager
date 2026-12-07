@@ -15,7 +15,6 @@ return new class extends Migration {
             $table->foreignId('employee_id')->nullable(false)->constrained('employees');
             $table->string('filename')->nullable(false);
             $table->string('filepath')->nullable(false);
-            $table->string('document_type')->nullable(false);
             $table->string('sha256')->nullable(false);
             $table->timestamps();
         });

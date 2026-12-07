@@ -8,9 +8,11 @@
 
 <div class="space-y-6">
     <div class="flex flex-wrap items-center justify-between gap-4">
-        <flux:modal.trigger name="report-board-period">
-            <flux:button variant="primary" size="sm">Agregar período</flux:button>
-        </flux:modal.trigger>
+        <x-sisat-header-action>
+            <flux:modal.trigger name="report-board-period">
+                <flux:button size="sm" variant="primary">Agregar período</flux:button>
+            </flux:modal.trigger>
+        </x-sisat-header-action>
 
         <div class="text-sm">
             <span class="text-zinc-500 dark:text-zinc-400">Informes emitidos</span>
@@ -32,7 +34,8 @@
                     <flux:badge size="sm" :color="$issued ? 'green' : 'amber'">{{ $issued ? 'Emitido' : 'En elaboración' }}</flux:badge>
                 </button>
             @empty
-                <flux:text class="text-sm">Aún no hay períodos. Usa «Agregar período».</flux:text>
+                <x-empty-state icon="calendar" title="Aún no hay períodos" class="min-h-32! py-6!"
+                    description="Usa «Agregar período» para crear el primero." />
             @endforelse
         </div>
 
@@ -74,6 +77,12 @@
                     </flux:callout>
                 @endif
             </div>
+        @elseif ($this->reports->isNotEmpty())
+            <x-empty-state icon="cursor-arrow-rays" title="Selecciona un período"
+                description="Elige un período de la lista para completar o revisar su informe." />
+        @else
+            <x-empty-state icon="document-chart-bar" title="El informe aún no tiene contenido"
+                description="Cuando agregues un período, aquí podrás completar sus secciones y emitirlo." />
         @endif
     </flux:card>
 

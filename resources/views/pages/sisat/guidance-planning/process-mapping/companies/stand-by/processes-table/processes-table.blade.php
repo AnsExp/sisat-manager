@@ -8,9 +8,13 @@
         </flux:table.columns>
 
         <flux:table.rows>
-            @foreach ($this->data as $result)
+            @forelse ($this->data as $result)
                 <livewire:pages::sisat.guidance-planning.process-mapping.processes-table-row :result="$result" />
-            @endforeach
+            @empty
+                <x-empty-state.row :colspan="4" icon="squares-2x2"
+                    title="Aún no hay procedimientos"
+                    description="Usa «Agregar procedimiento» para registrar el primero." />
+            @endforelse
         </flux:table.rows>
     </flux:table>
 </div>

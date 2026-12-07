@@ -1,9 +1,11 @@
 <div>
     @php($extended = $slots->has('default'))
 
-    <flux:modal.trigger :name="$modal">
-        <flux:button size="sm" variant="primary">{{ $addText }}</flux:button>
-    </flux:modal.trigger>
+    <x-sisat-header-action>
+        <flux:modal.trigger :name="$modal">
+            <flux:button size="sm" variant="primary">{{ $addText }}</flux:button>
+        </flux:modal.trigger>
+    </x-sisat-header-action>
 
     <flux:modal :name="$modal" class="md:w-96">
         {{-- Con slot: campos, reglas y guardado los define el padre. Sin slot: input simple. --}}

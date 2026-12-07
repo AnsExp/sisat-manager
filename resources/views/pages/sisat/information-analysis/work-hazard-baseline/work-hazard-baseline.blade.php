@@ -9,8 +9,6 @@
 @endphp
 
 <div class="space-y-6">
-    <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
-
     <x-items-step.summary :steps="$steps" :totals="$this->totals" label="Puestos" />
     <livewire:items-step.document :company="$company" :activity="$activity" :steps="$steps" />
 
@@ -32,10 +30,9 @@
                 </flux:table.row>
             @endforelse
         @empty
-            <flux:table.row>
-                <flux:table.cell colspan="{{ $columns }}" class="text-zinc-500">La empresa no tiene áreas ni puestos
-                    registrados.</flux:table.cell>
-            </flux:table.row>
+            <x-empty-state.row :colspan="$columns" icon="building-office"
+                title="La empresa no tiene áreas ni puestos"
+                description="Registra áreas y cargos en la ficha de la empresa para levantar la línea base." />
         @endforelse
     </x-items-step.table>
 </div>

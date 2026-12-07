@@ -2,8 +2,7 @@
 
 use App\Models\Company;
 use App\Models\SisatModule;
-use App\Modules\ActivityCalculator;
-use App\Modules\ModuleChecker;
+use App\Modules\CompanyCompliance;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 
@@ -24,18 +23,7 @@ new class extends Component
 
     private function init()
     {
-        $progressAccumulated = 0;
-        $countAccumulated = 0;
-        foreach ($this->modules as $module) {
-            foreach (ModuleChecker::activitiesForModule($this->company, $module) as $activity) {
-                $progressAccumulated += ActivityCalculator::calculate($this->company, $activity);
-                $countAccumulated++;
-            }
-        }
-        if ($countAccumulated === 0) {
-            return;
-        }
-        $this->progress = ($progressAccumulated / $countAccumulated) * 100;
+        $this->progress = CompanyCompliance::progress($this->company, $this->modules);
     }
 
     public function render()

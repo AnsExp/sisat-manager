@@ -1,8 +1,10 @@
 <div>
 
-    <flux:modal.trigger name="inspection-store">
-        <flux:button size="sm" variant="primary">Agregar seguimiento</flux:button>
-    </flux:modal.trigger>
+    <x-sisat-header-action>
+        <flux:modal.trigger name="inspection-store">
+            <flux:button size="sm" variant="primary">Agregar seguimiento</flux:button>
+        </flux:modal.trigger>
+    </x-sisat-header-action>
 
     <flux:modal :closable="false" name="inspection-store">
         <form class="space-y-4" wire:submit.prevent="submit">

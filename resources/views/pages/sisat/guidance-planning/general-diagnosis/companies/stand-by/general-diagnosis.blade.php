@@ -5,7 +5,6 @@
 @endphp
 
 <div class="space-y-6">
-    <x-sisat-header :company="$company" :module="$module" :activity="$activity" />
     <div class="flex gap-4">
         <flux:card>
             <flux:card.body>
