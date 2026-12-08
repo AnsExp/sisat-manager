@@ -51,4 +51,9 @@ class SisatActivity extends Model
     {
         return self::where('slug', $slug)->first();
     }
+
+    public function documents()
+    {
+        return $this->morphMany(Document::class, 'documentable');
+    }
 }

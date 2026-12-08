@@ -54,7 +54,7 @@ class Employee extends Model
 
     public function documents()
     {
-        return $this->hasMany(Document::class);
+        return $this->morphMany(Document::class, 'documentable');
     }
 
     public function display_name(bool $lastnamesFirst = false)

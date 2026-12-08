@@ -39,23 +39,4 @@ new class extends Component
         return view('pages.sisat.module.module', $data)
             ->title($this->company->name);
     }
-
-    public function documentExists()
-    {
-        $slug = str_replace('_', '-', $this->activity->slug);
-
-        return View::exists("documents.activities.{$this->activity->module->slug}.{$slug}");
-    }
-
-    public function downloadActivityDocument()
-    {
-        $slug = str_replace('_', '-', $this->activity->slug);
-        if (View::exists("documents.activities.{$this->activity->module->slug}.{$slug}")) {
-            return download_pdf("documents.activities.{$this->activity->module->slug}.{$slug}", [
-                'company' => $this->company,
-                'module' => $this->module,
-                'activity' => $this->activity,
-            ], "{$this->company->slug}-[{$this->activity->slug}].pdf");
-        }
-    }
 };

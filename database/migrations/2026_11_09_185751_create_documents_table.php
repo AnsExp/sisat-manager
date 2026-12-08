@@ -12,7 +12,8 @@ return new class extends Migration {
     {
         Schema::create('documents', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('employee_id')->nullable(false)->constrained('employees');
+            $table->morphs('documentable');
+            $table->string('key')->nullable(true);
             $table->string('filename')->nullable(false);
             $table->string('filepath')->nullable(false);
             $table->string('sha256')->nullable(false);

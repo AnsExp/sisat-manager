@@ -1,7 +1,7 @@
 {{--
-    Cuando cualquier otro componente de la página termina de guardar (commit),
-    se vuelve a calcular el avance para que el indicador esté siempre al día.
-    Varios guardados seguidos se agrupan en un solo recálculo.
+Cuando cualquier otro componente de la página termina de guardar (commit),
+se vuelve a calcular el avance para que el indicador esté siempre al día.
+Varios guardados seguidos se agrupan en un solo recálculo.
 --}}
 <div x-data="{
     init() {

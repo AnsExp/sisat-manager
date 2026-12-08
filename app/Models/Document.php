@@ -8,18 +8,20 @@ use Illuminate\Support\Carbon;
 
 /**
  * @property int $id
- * @property Employee $employee
+ * @property string $documentable_type
+ * @property int $documentable_id
+ * @property string $key
  * @property string $filename
  * @property string $filepath
  * @property string $sha256
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
  */
-#[Fillable(['filename', 'filepath', 'sha256'])]
+#[Fillable(['key', 'filename', 'filepath', 'sha256'])]
 class Document extends Model
 {
-    public function employee()
+    public function documentable()
     {
-        return $this->belongsTo(Employee::class);
+        return $this->morphTo();
     }
 }
