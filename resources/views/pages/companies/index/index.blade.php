@@ -23,7 +23,8 @@
         <div class="flex items-center justify-between rounded-lg border border-zinc-200 px-5 py-4 dark:border-zinc-700">
             <div>
                 <flux:text size="sm">Total de empresas</flux:text>
-                <flux:heading size="xl" class="mt-1 tabular-nums">{{ number_format($metrics['companies']) }}</flux:heading>
+                <flux:heading size="xl" class="mt-1 tabular-nums">{{ number_format($metrics['companies']) }}
+                </flux:heading>
             </div>
             <flux:icon name="building-office-2" class="size-6 text-zinc-400 dark:text-zinc-500" />
         </div>
@@ -56,8 +57,8 @@
                 <flux:table.columns>
                     <flux:table.column>Empresa</flux:table.column>
                     <flux:table.column>Riesgo</flux:table.column>
-                    <flux:table.column align="end">Empleados</flux:table.column>
-                    <flux:table.column>Email</flux:table.column>
+                    <flux:table.column>Empleados</flux:table.column>
+                    <flux:table.column>Categoria</flux:table.column>
                     <flux:table.column></flux:table.column>
                 </flux:table.columns>
                 <flux:table.rows>
@@ -65,7 +66,8 @@
                         <flux:table.row :key="$company->id">
                             <flux:table.cell>
                                 <div class="min-w-0">
-                                    <div class="truncate font-medium text-zinc-800 dark:text-white">{{ $company->name }}</div>
+                                    <div class="truncate font-medium text-zinc-800 dark:text-white">{{ $company->name }}
+                                    </div>
                                     <div class="font-mono text-xs text-zinc-500">{{ $company->ruc }}</div>
                                 </div>
                             </flux:table.cell>
@@ -74,8 +76,9 @@
                                     {{ $company->ciiu->level->label() }}
                                 </flux:badge>
                             </flux:table.cell>
-                            <flux:table.cell align="end" class="tabular-nums">{{ $company->employees_count }}</flux:table.cell>
-                            <flux:table.cell>{{ $company->email ?? '—' }}</flux:table.cell>
+                            <flux:table.cell>{{ $company->employees_count }}
+                            </flux:table.cell>
+                            <flux:table.cell>{{ $this->category($company) }}</flux:table.cell>
                             <flux:table.cell>
                                 <div class="flex justify-end gap-1">
                                     <flux:tooltip content="Ver">
@@ -87,7 +90,9 @@
                                             wire:click="$dispatch('load-data',{id:{{ $company->id }}})" />
                                     </flux:tooltip>
                                     <flux:tooltip content="Eliminar">
-                                        <flux:button variant="ghost" size="xs" icon="trash" inset="top bottom" color="red" wire:click="delete({{ $company->id }})" wire:confirm="¿Esta seguro de eliminar la compañía {{ $company->name }}? Esta acción es irreversible" />
+                                        <flux:button variant="ghost" size="xs" icon="trash" inset="top bottom" color="red"
+                                            wire:click="delete({{ $company->id }})"
+                                            wire:confirm="¿Esta seguro de eliminar la compañía {{ $company->name }}? Esta acción es irreversible" />
                                     </flux:tooltip>
                                 </div>
                             </flux:table.cell>
@@ -95,7 +100,9 @@
                     @empty
                         <flux:table.row>
                             <flux:table.cell colspan="5" class="py-10 text-center">
-                                <flux:text>{{ $search ? 'No se encontraron empresas.' : 'Aún no hay empresas registradas.' }}</flux:text>
+                                <flux:text>
+                                    {{ $search ? 'No se encontraron empresas.' : 'Aún no hay empresas registradas.' }}
+                                </flux:text>
                             </flux:table.cell>
                         </flux:table.row>
                     @endforelse

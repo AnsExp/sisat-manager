@@ -19,6 +19,12 @@
                     <flux:badge size="sm" :color="$company->ciiu->level->color()">
                         Riesgo {{ str($company->ciiu->level->label())->lower() }}
                     </flux:badge>
+                    <flux:badge size="sm" color="zinc">
+                        {{ $this->category()?->label() ?? 'Sin categoría' }}
+                    </flux:badge>
+                    <flux:modal.trigger name="form-store">
+                        <flux:button size="xs" variant="ghost" icon="pencil" />
+                    </flux:modal.trigger>
                 </div>
 
                 <flux:text class="max-w-3xl">{{ $company->ciiu->description }}</flux:text>
@@ -40,13 +46,14 @@
             </div>
         </div>
 
-        <dl class="grid grid-cols-2 gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-4 dark:border-zinc-700 dark:bg-zinc-700">
+        <dl
+            class="grid grid-cols-2 gap-px border-t border-zinc-200 bg-zinc-200 lg:grid-cols-4 dark:border-zinc-700 dark:bg-zinc-700">
             @foreach ([
-                ['label' => 'RUC', 'value' => $company->ruc, 'mono' => true],
-                ['label' => 'CIIU', 'value' => $company->ciiu->code, 'mono' => true],
-                ['label' => 'Empleados', 'value' => number_format($company->employees()->count()), 'mono' => false],
-                ['label' => 'Áreas de trabajo', 'value' => number_format($company->workspaces()->count()), 'mono' => false],
-            ] as $item)
+                    ['label' => 'RUC', 'value' => $company->ruc, 'mono' => true],
+                    ['label' => 'CIIU', 'value' => $company->ciiu->code, 'mono' => true],
+                    ['label' => 'Empleados', 'value' => number_format($company->employees()->count()), 'mono' => false],
+                    ['label' => 'Áreas de trabajo', 'value' => number_format($company->workspaces()->count()), 'mono' => false],
+                ] as $item)
                 <div class="bg-white px-5 py-3 dark:bg-zinc-800">
                     <dt class="text-xs text-zinc-500 dark:text-zinc-400">{{ $item['label'] }}</dt>
                     <dd @class(['mt-0.5 font-medium text-zinc-800 tabular-nums dark:text-white', 'font-mono' => $item['mono']])>

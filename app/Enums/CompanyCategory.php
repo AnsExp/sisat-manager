@@ -50,7 +50,8 @@ enum CompanyCategory
             $employeesCount >= 50 && $employeesCount <= 99 => self::CATEGORY_III,
             $employeesCount >= 100 && $employeesCount <= 199 => self::CATEGORY_IV,
             $employeesCount >= 200 => self::CATEGORY_V,
-            default => throw new DomainException("La empresa {$company->name} no contempla en ninguna categoría."),
+            default => null,
+            // default => throw new DomainException("La empresa {$company->name} no contempla en ninguna categoría."),
         };
     }
 }

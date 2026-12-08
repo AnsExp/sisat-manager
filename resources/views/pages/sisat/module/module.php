@@ -44,7 +44,7 @@ new class extends Component
     {
         $slug = str_replace('_', '-', $this->activity->slug);
 
-        return View::exists("documents.activities.{$slug}");
+        return View::exists("documents.activities.{$this->activity->module->slug}.{$slug}");
     }
 
     public function downloadActivityDocument()

@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\CompanyCategory;
 use App\Enums\RiskLevel;
 use App\Models\Company;
 use Livewire\Attributes\Computed;
@@ -50,6 +51,11 @@ new #[Title('Empresas')] class extends Component
             'levels' => collect([RiskLevel::HIGH, RiskLevel::MEDIUM, RiskLevel::LOW])
                 ->mapWithKeys(fn (RiskLevel $level) => [$level->value => $byLevel[$level->value] ?? 0]),
         ];
+    }
+
+    public function category(Company $company)
+    {
+        return CompanyCategory::fromCompany($company)?->label() ?? '-';
     }
 
     public function delete(int $id)

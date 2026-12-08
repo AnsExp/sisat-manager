@@ -3,14 +3,12 @@
 use App\Models\CIIU;
 use App\Models\Company;
 use Flux\Flux;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 new class extends Component
 {
-
     public ?CIIU $ciiuSelected = null;
 
     public ?Company $company = null;
@@ -25,6 +23,13 @@ new class extends Component
 
     public string $address = '';
 
+    public function mount(?Company $company = null)
+    {
+        $this->company = $company;
+        if ($this->company) {
+            $this->init();
+        }
+    }
 
     protected function rules()
     {
@@ -51,14 +56,19 @@ new class extends Component
             $this->email = '';
             $this->address = '';
         } elseif ($this->company = Company::find($id)) {
-            $this->ruc = $this->company->ruc;
-            $this->name = $this->company->name;
-            $this->email = $this->company->email;
-            $this->address = $this->company->address;
-            $this->ciiuSelected = $this->company->ciiu;
-            $this->ciiu = $this->company->ciiu->code;
+            $this->init();
         }
         Flux::modal('form-store')->show();
+    }
+
+    private function init()
+    {
+        $this->ruc = $this->company->ruc;
+        $this->name = $this->company->name;
+        $this->email = $this->company->email;
+        $this->address = $this->company->address;
+        $this->ciiuSelected = $this->company->ciiu;
+        $this->ciiu = $this->company->ciiu->code;
     }
 
     public function submit()
@@ -69,27 +79,27 @@ new class extends Component
 
         if ($this->company) {
             $this->company->update([
-                'name' => $this->formData['name'],
-                'ruc' => $this->formData['ruc'],
-                'address' => $this->formData['address'],
-                'email' => $this->formData['email'],
+                'name' => $this->name,
+                'ruc' => $this->ruc,
+                'address' => $this->address,
+                'email' => $this->email,
             ]);
             Flux::toast(
                 variant: 'success',
                 heading: 'Empresa actualizada',
-                text: "La empresas {$this->formData['name']} se ha actualizado exitosamente.",
+                text: "La empresas {$this->name} se ha actualizado exitosamente.",
             );
         } else {
             Company::create([
-                'name' => $this->formData['name'],
-                'ruc' => $this->formData['ruc'],
-                'address' => $this->formData['address'],
-                'email' => $this->formData['email'],
+                'name' => $this->name,
+                'ruc' => $this->ruc,
+                'address' => $this->address,
+                'email' => $this->email,
             ]);
             Flux::toast(
                 variant: 'success',
                 heading: 'Empresa creada',
-                text: "La empresas {$this->formData['name']} se registro exitosamente.",
+                text: "La empresas {$this->name} se registro exitosamente.",
             );
         }
 

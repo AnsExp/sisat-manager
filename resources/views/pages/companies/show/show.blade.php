@@ -6,7 +6,8 @@
 @endphp
 
 <div class="space-y-6">
-    <livewire:pages::companies.show.company-header :company="$company" :progress="$progress" />
+    <livewire:pages::companies.show.company-header :company="$company" :progress="$progress"
+        :key="'company-header-' . $version" />
 
     {{-- Objetivos: el buscador filtra actividades en el navegador (ignora mayúsculas y tildes) --}}
     @php
@@ -32,7 +33,8 @@
 
         <div class="space-y-2">
             @foreach ($modules as $module)
-                <livewire:pages::companies.show.sisat-module :company="$company" :module="$module" />
+                <livewire:pages::companies.show.sisat-module :company="$company" :module="$module"
+                    :key="'sisat-module-' . $module->id . '-' . $version" />
             @endforeach
         </div>
 
@@ -60,9 +62,12 @@
         </div>
     </div>
     <div class="overflow-hidden rounded-lg border border-zinc-200 dark:border-zinc-700">
-        <livewire:pages::companies.show.company-employees :company="$company" />
+        <livewire:pages::companies.show.company-employees :company="$company"
+            :key="'company-employees-' . $version" />
     </div>
     <livewire:pages::companies.show.form-workspace :company="$company" />
     <livewire:pages::companies.show.form-position :company="$company" />
     <livewire:pages::companies.show.form-employee :company="$company" />
+
+    <livewire:pages::companies.index.form-store :company="$company" />
 </div>
