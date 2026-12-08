@@ -50,8 +50,8 @@ new class extends Component
     public function downloadActivityDocument()
     {
         $slug = str_replace('_', '-', $this->activity->slug);
-        if (View::exists("documents.activities.{$slug}")) {
-            return download_pdf("documents.activities.{$slug}", [
+        if (View::exists("documents.activities.{$this->activity->module->slug}.{$slug}")) {
+            return download_pdf("documents.activities.{$this->activity->module->slug}.{$slug}", [
                 'company' => $this->company,
                 'module' => $this->module,
                 'activity' => $this->activity,
